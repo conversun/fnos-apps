@@ -13,6 +13,6 @@ CI 使用 `scripts/apps/cangzhou/meta.env`，本地运行
 使用测试数据进行备份、快照浏览、在线及离线恢复；SFTP 需核对主机密钥。
 升级前等待任务完成。远端仓库和密码需独立保存。
 
-许可审计：0.4.11 仓库未提供项目级 LICENSE，GitHub license 字段为 null；
-包内 `KOPIA-LICENSE` 仅适用于 Kopia，不能据此推定藏舟的许可。
-本契约只指向官方原包；对外再分发前需确认作者授权。本次未发布安装包。
+许可审计：上游于 2026-11-28 添加项目级 MIT LICENSE（commit aff3ca50），作者已在 #360 确认；
+包内 `KOPIA-LICENSE` 适用于 Kopia 自身。已解除自动构建暂停，CI 原样再分发官方 FPK。
+CI 跟随上游 `/releases/latest`（正式版），不跟随 Pre-release 测试版。
