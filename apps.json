@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T16:05:32Z",
+  "generated_at": "2026-11-29T16:20:39Z",
   "source": {
     "name": "conversun/fnos-apps",
     "url": "https://github.com/conversun/fnos-apps"
@@ -76,8 +76,8 @@
       "display_name": "Aellus·局域网传输",
       "description": "局域网文件互传工具（官方 fpk 直通版）：手机 / 电脑浏览器访问 NAS 地址即可上传、浏览与下载文件，零流量、不经中转服务器；保存目录在飞牛应用设置中授权，删除与路径修改仅限飞牛桌面内操作，远程设备只读防误删。",
       "version": "1.0.6",
-      "fpk_version": "1.0.6",
-      "release_tag": "aellus/v1.0.6",
+      "fpk_version": "1.0.6-r1",
+      "release_tag": "aellus/v1.0.6-r1",
       "service_port": 5115,
       "homepage_url": "https://github.com/YGQ8988/Aellus",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/aellus/fnos/ICON_256.PNG",
@@ -85,7 +85,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-10-29T08:02:46Z",
+      "updated_at": "2026-11-29T16:20:03Z",
       "download_count": 4300,
       "app_type": "native",
       "category": "network"
@@ -339,7 +339,7 @@
         "arm"
       ],
       "updated_at": "2026-11-17T08:03:34Z",
-      "download_count": 4057,
+      "download_count": 4058,
       "app_type": "native",
       "category": "media"
     },
@@ -402,7 +402,7 @@
         "arm"
       ],
       "updated_at": "2026-11-29T16:05:14Z",
-      "download_count": 0,
+      "download_count": 2,
       "app_type": "native",
       "category": "system"
     },
@@ -2194,9 +2194,9 @@
       "file_prefix": "memos",
       "display_name": "Memos",
       "description": "轻量级自托管笔记服务,支持Markdown,适合个人知识管理和日常记录。",
-      "version": "0.31.0",
-      "fpk_version": "0.31.0",
-      "release_tag": "memos/v0.31.0",
+      "version": "26.11.3",
+      "fpk_version": "26.11.3",
+      "release_tag": "memos/v26.11.3",
       "service_port": 5230,
       "homepage_url": "https://www.usememos.com",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/memos/fnos/ICON_256.PNG",
@@ -2204,7 +2204,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-09-21T08:02:46Z",
+      "updated_at": "2026-11-29T16:20:04Z",
       "download_count": 285,
       "app_type": "native",
       "category": "content"
@@ -2689,7 +2689,7 @@
         "arm"
       ],
       "updated_at": "2026-11-18T08:03:19Z",
-      "download_count": 2374,
+      "download_count": 2375,
       "app_type": "docker",
       "category": "system"
     },
@@ -2940,7 +2940,7 @@
         "arm"
       ],
       "updated_at": "2026-11-25T08:03:13Z",
-      "download_count": 1382,
+      "download_count": 1383,
       "app_type": "docker",
       "category": "system"
     },
@@ -3728,8 +3728,8 @@
       "display_name": "tinyMediaManager",
       "description": "影视文件元数据管理工具，支持从 TheMovieDB、IMDb 刮削元数据，为 Kodi、Emby、Jellyfin、Plex 创建 NFO 文件，自动重命名和整理。含内置 JRE，通过虚拟显示运行。",
       "version": "5.3.5",
-      "fpk_version": "5.3.5",
-      "release_tag": "tinymediamanager/v5.3.5",
+      "fpk_version": "5.3.5-r1",
+      "release_tag": "tinymediamanager/v5.3.5-r1",
       "service_port": 5800,
       "homepage_url": "https://www.tinymediamanager.org",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/tinymediamanager/fnos/ICON_256.PNG",
@@ -3737,7 +3737,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-10-31T08:02:46Z",
+      "updated_at": "2026-11-29T16:19:58Z",
       "download_count": 2939,
       "app_type": "docker",
       "category": "media"
@@ -3905,7 +3905,7 @@
         "arm"
       ],
       "updated_at": "2026-11-27T08:02:55Z",
-      "download_count": 758,
+      "download_count": 759,
       "app_type": "docker",
       "category": "system"
     },
