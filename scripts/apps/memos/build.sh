@@ -22,9 +22,20 @@ case "$ZIP_ARCH" in
     ;;
 esac
 
-DOWNLOAD_URL="https://github.com/memospot/memos-builds/releases/download/v${VERSION}/memos-v${VERSION}-linux-${MEMOS_ARCH}.tar.gz"
-echo "Downloading: $DOWNLOAD_URL"
-curl -fL -o memos.tar.gz "$DOWNLOAD_URL"
+# Upstream dropped the "v" from tags and asset names in 26.11.x; keep the
+# prefixed form as a fallback for older versions requested explicitly.
+BASE_URL="https://github.com/memospot/memos-builds/releases/download"
+DOWNLOADED=false
+for CANDIDATE in \
+  "${BASE_URL}/${VERSION}/memos-${VERSION}-linux-${MEMOS_ARCH}.tar.gz" \
+  "${BASE_URL}/v${VERSION}/memos-v${VERSION}-linux-${MEMOS_ARCH}.tar.gz"; do
+  echo "Downloading: $CANDIDATE"
+  if curl -fL --retry 3 --retry-delay 5 -o memos.tar.gz "$CANDIDATE"; then
+    DOWNLOADED=true
+    break
+  fi
+done
+[ "$DOWNLOADED" = true ] || { echo "Failed to download memos ${VERSION} for ${MEMOS_ARCH}" >&2; exit 1; }
 
 mkdir -p app_root/bin app_root/ui
 tar -xzf memos.tar.gz -C app_root
