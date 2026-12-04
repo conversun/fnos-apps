@@ -231,8 +231,8 @@
       "description": "网络网关，集成 DDNS、反向代理、证书与内网穿透",
       "source_url": "https://github.com/wangwanjie/gately/releases",
       "github_repo": "wangwanjie/gately",
-      "latest_version": "0.7.2",
-      "updated_at": "2026-12-02T17:17:41Z"
+      "latest_version": "0.7.4",
+      "updated_at": "2026-12-04T02:54:33Z"
     }
   ]
 }
