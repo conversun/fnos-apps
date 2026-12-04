@@ -126,7 +126,12 @@ echo "service_postconfig"
 
 check_docker()
 {
-	FILE_PATH="${TRIM_APPDEST}/app/docker-compose.yaml"
+	# This repo ships compose files at <app>/docker/docker-compose.yaml inside
+	# app.tgz (see scripts/apps/<app>/build.sh). The former <app>/app/ path only
+	# matched an older layout; apps that use the shared main/common (immich,
+	# koel) therefore never set DOCKER_NAME and looked stopped to App Center.
+	FILE_PATH="${TRIM_APPDEST}/docker/docker-compose.yaml"
+	[ -f "$FILE_PATH" ] || FILE_PATH="${TRIM_APPDEST}/app/docker-compose.yaml"
 	if [ -f "$FILE_PATH" ]; then
 		DOCKER_NAME=$(cat $FILE_PATH | grep "container_name" | awk -F ':' '{print $2}' | xargs)
 		echo "DOCKER_NAME is set to: $DOCKER_NAME"
