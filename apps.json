@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T08:04:36Z",
+  "generated_at": "2026-12-06T08:03:14Z",
   "source": {
     "name": "conversun/fnos-apps",
     "url": "https://github.com/conversun/fnos-apps"
@@ -23,7 +23,7 @@
         "arm"
       ],
       "updated_at": "2026-08-17T08:06:32Z",
-      "download_count": 525,
+      "download_count": 532,
       "app_type": "native",
       "category": "system"
     },
@@ -44,7 +44,7 @@
         "arm"
       ],
       "updated_at": "2026-12-02T08:03:09Z",
-      "download_count": 3411,
+      "download_count": 3583,
       "app_type": "docker",
       "category": "system"
     },
@@ -65,7 +65,7 @@
         "arm"
       ],
       "updated_at": "2026-12-03T08:03:18Z",
-      "download_count": 2590,
+      "download_count": 2755,
       "app_type": "docker",
       "category": "system"
     },
@@ -107,7 +107,7 @@
         "arm"
       ],
       "updated_at": "2026-10-22T08:02:47Z",
-      "download_count": 5129,
+      "download_count": 5131,
       "app_type": "native",
       "category": "download"
     },
@@ -128,7 +128,7 @@
         "arm"
       ],
       "updated_at": "2026-12-01T08:03:00Z",
-      "download_count": 2902,
+      "download_count": 3102,
       "app_type": "docker",
       "category": "content"
     },
@@ -171,7 +171,7 @@
         "arm"
       ],
       "updated_at": "2026-12-01T08:03:04Z",
-      "download_count": 2480,
+      "download_count": 2635,
       "app_type": "docker",
       "category": "system"
     },
@@ -192,7 +192,7 @@
         "arm"
       ],
       "updated_at": "2026-12-03T08:03:10Z",
-      "download_count": 2758,
+      "download_count": 2904,
       "app_type": "docker",
       "category": "ai"
     },
@@ -213,7 +213,7 @@
         "arm"
       ],
       "updated_at": "2026-11-30T08:02:45Z",
-      "download_count": 2795,
+      "download_count": 2948,
       "app_type": "docker",
       "category": "download"
     },
@@ -255,7 +255,7 @@
         "arm"
       ],
       "updated_at": "2026-11-18T08:03:08Z",
-      "download_count": 3870,
+      "download_count": 4035,
       "app_type": "docker",
       "category": "content"
     },
@@ -318,7 +318,7 @@
         "arm"
       ],
       "updated_at": "2026-11-13T08:02:43Z",
-      "download_count": 6602,
+      "download_count": 7022,
       "app_type": "native",
       "category": "system"
     },
@@ -339,7 +339,7 @@
         "arm"
       ],
       "updated_at": "2026-11-17T08:03:34Z",
-      "download_count": 6584,
+      "download_count": 6995,
       "app_type": "native",
       "category": "media"
     },
@@ -360,7 +360,7 @@
         "arm"
       ],
       "updated_at": "2026-11-05T08:02:49Z",
-      "download_count": 3276,
+      "download_count": 3472,
       "app_type": "docker",
       "category": "content"
     },
@@ -402,7 +402,7 @@
         "arm"
       ],
       "updated_at": "2026-12-02T08:03:15Z",
-      "download_count": 2043,
+      "download_count": 2425,
       "app_type": "native",
       "category": "system"
     },
@@ -423,7 +423,7 @@
         "arm"
       ],
       "updated_at": "2026-11-16T08:08:23Z",
-      "download_count": 9270,
+      "download_count": 9879,
       "app_type": "native",
       "category": "system"
     },
@@ -454,9 +454,9 @@
       "file_prefix": "chromium",
       "display_name": "Chromium",
       "description": "Chromium 浏览器的 Docker 容器版本，通过网页即可远程访问，内置中文字体支持。",
-      "version": "26.11.4",
-      "fpk_version": "26.11.4",
-      "release_tag": "chromium/v26.11.4",
+      "version": "26.12.1",
+      "fpk_version": "26.12.1",
+      "release_tag": "chromium/v26.12.1",
       "service_port": 5802,
       "homepage_url": "https://github.com/jlesage/docker-chromium",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/chromium/fnos/ICON_256.PNG",
@@ -464,7 +464,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-11-27T08:02:45Z",
+      "updated_at": "2026-12-06T08:02:31Z",
       "download_count": 2032,
       "app_type": "docker",
       "category": "browser"
@@ -485,7 +485,7 @@
         "x86"
       ],
       "updated_at": "2026-11-19T08:02:57Z",
-      "download_count": 1286,
+      "download_count": 1384,
       "app_type": "docker",
       "category": "system"
     },
@@ -506,7 +506,7 @@
         "arm"
       ],
       "updated_at": "2026-12-03T08:03:19Z",
-      "download_count": 9765,
+      "download_count": 10431,
       "app_type": "native",
       "category": "network"
     },
@@ -527,7 +527,7 @@
         "arm"
       ],
       "updated_at": "2026-11-29T08:02:37Z",
-      "download_count": 2617,
+      "download_count": 2807,
       "app_type": "docker",
       "category": "system"
     },
@@ -548,7 +548,7 @@
         "arm"
       ],
       "updated_at": "2026-12-05T08:02:43Z",
-      "download_count": 2270,
+      "download_count": 2437,
       "app_type": "docker",
       "category": "network"
     },
@@ -569,7 +569,7 @@
         "arm"
       ],
       "updated_at": "2026-08-17T07:35:37Z",
-      "download_count": 327,
+      "download_count": 328,
       "app_type": "native",
       "category": "download"
     },
@@ -590,7 +590,7 @@
         "arm"
       ],
       "updated_at": "2026-11-11T02:43:17Z",
-      "download_count": 7927,
+      "download_count": 8511,
       "app_type": "native",
       "category": "download"
     },
@@ -611,7 +611,7 @@
         "arm"
       ],
       "updated_at": "2026-11-15T08:02:49Z",
-      "download_count": 3163,
+      "download_count": 3328,
       "app_type": "docker",
       "category": "system"
     },
@@ -632,7 +632,7 @@
         "arm"
       ],
       "updated_at": "2026-11-19T08:02:54Z",
-      "download_count": 4714,
+      "download_count": 5021,
       "app_type": "docker",
       "category": "ai"
     },
@@ -674,7 +674,7 @@
         "arm"
       ],
       "updated_at": "2026-11-28T02:29:19Z",
-      "download_count": 4301,
+      "download_count": 4641,
       "app_type": "docker",
       "category": "ai"
     },
@@ -695,7 +695,7 @@
         "arm"
       ],
       "updated_at": "2026-12-04T08:02:52Z",
-      "download_count": 1260,
+      "download_count": 1455,
       "app_type": "docker",
       "category": "system"
     },
@@ -705,9 +705,9 @@
       "file_prefix": "danmu-api",
       "display_name": "Danmu API",
       "description": "弹幕 API 服务器：支持爱优腾芒哔咪人韩巴狐乐西埋帆红弹幕直接获取，兼容弹弹play 搜索/详情/弹幕接口规范，提供日志记录与 Web 管理界面",
-      "version": "1.22.1",
-      "fpk_version": "1.22.1",
-      "release_tag": "danmu-api/v1.22.1",
+      "version": "1.22.2",
+      "fpk_version": "1.22.2",
+      "release_tag": "danmu-api/v1.22.2",
       "service_port": 9321,
       "homepage_url": "https://github.com/huangxd-/danmu_api",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/danmu-api/fnos/ICON_256.PNG",
@@ -715,7 +715,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-11-30T08:02:43Z",
+      "updated_at": "2026-12-06T08:02:39Z",
       "download_count": 3067,
       "app_type": "docker",
       "category": "content"
@@ -737,7 +737,7 @@
         "arm"
       ],
       "updated_at": "2026-11-22T08:02:45Z",
-      "download_count": 3978,
+      "download_count": 4243,
       "app_type": "native",
       "category": "system"
     },
@@ -758,7 +758,7 @@
         "arm"
       ],
       "updated_at": "2026-11-19T02:40:46Z",
-      "download_count": 364,
+      "download_count": 369,
       "app_type": "native",
       "category": "ai"
     },
@@ -800,7 +800,7 @@
         "arm"
       ],
       "updated_at": "2026-11-23T08:02:51Z",
-      "download_count": 3606,
+      "download_count": 3763,
       "app_type": "docker",
       "category": "system"
     },
@@ -821,7 +821,7 @@
         "arm"
       ],
       "updated_at": "2026-12-01T08:03:00Z",
-      "download_count": 5117,
+      "download_count": 5570,
       "app_type": "docker",
       "category": "system"
     },
@@ -842,7 +842,7 @@
         "arm"
       ],
       "updated_at": "2026-11-11T03:04:19Z",
-      "download_count": 3422,
+      "download_count": 3645,
       "app_type": "native",
       "category": "network"
     },
@@ -863,7 +863,7 @@
         "arm"
       ],
       "updated_at": "2026-08-17T08:46:32Z",
-      "download_count": 307,
+      "download_count": 309,
       "app_type": "native",
       "category": "network"
     },
@@ -894,9 +894,9 @@
       "file_prefix": "ente",
       "display_name": "Ente",
       "description": "端到端加密照片备份和存储服务，Google Photos 的隐私替代方案。",
-      "version": "latest-2026.12.05",
-      "fpk_version": "latest-2026.12.05",
-      "release_tag": "ente/vlatest-2026.12.05",
+      "version": "latest-2026.12.06",
+      "fpk_version": "latest-2026.12.06",
+      "release_tag": "ente/vlatest-2026.12.06",
       "service_port": 8510,
       "homepage_url": "https://ente.io",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/ente/fnos/ICON_256.PNG",
@@ -904,7 +904,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-05T08:02:37Z",
+      "updated_at": "2026-12-06T08:02:36Z",
       "download_count": 1170,
       "app_type": "docker",
       "category": "media",
@@ -927,7 +927,7 @@
         "arm"
       ],
       "updated_at": "2026-11-22T08:02:49Z",
-      "download_count": 7079,
+      "download_count": 7505,
       "app_type": "native",
       "category": "system"
     },
@@ -937,9 +937,9 @@
       "file_prefix": "faststrm",
       "display_name": "FastStrm",
       "description": "基于 115 生活事件生成 STRM，支持直链/代理路由、Emby 通知与可选反向代理（官方 FPK 直通）。",
-      "version": "1.5.8",
-      "fpk_version": "1.5.8",
-      "release_tag": "faststrm/v1.5.8",
+      "version": "1.5.9",
+      "fpk_version": "1.5.9",
+      "release_tag": "faststrm/v1.5.9",
       "service_port": 8090,
       "homepage_url": "https://github.com/wabisabi926/faststrm",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/faststrm/fnos/ICON_256.PNG",
@@ -947,8 +947,8 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-11-11T03:04:23Z",
-      "download_count": 4002,
+      "updated_at": "2026-12-06T08:02:40Z",
+      "download_count": 4245,
       "app_type": "native",
       "category": "media"
     },
@@ -969,7 +969,7 @@
         "arm"
       ],
       "updated_at": "2026-10-27T09:30:00Z",
-      "download_count": 8252,
+      "download_count": 8264,
       "app_type": "native",
       "category": "content"
     },
@@ -1032,7 +1032,7 @@
         "arm"
       ],
       "updated_at": "2026-11-27T08:02:55Z",
-      "download_count": 2961,
+      "download_count": 3147,
       "app_type": "docker",
       "category": "browser"
     },
@@ -1053,7 +1053,7 @@
         "arm"
       ],
       "updated_at": "2026-11-19T02:40:16Z",
-      "download_count": 2335,
+      "download_count": 2493,
       "app_type": "docker",
       "category": "network"
     },
@@ -1074,7 +1074,7 @@
         "arm"
       ],
       "updated_at": "2026-12-02T08:03:14Z",
-      "download_count": 6988,
+      "download_count": 7563,
       "app_type": "native",
       "category": "content"
     },
@@ -1095,7 +1095,7 @@
         "arm"
       ],
       "updated_at": "2026-11-20T08:03:04Z",
-      "download_count": 5904,
+      "download_count": 6357,
       "app_type": "native",
       "category": "download"
     },
@@ -1137,7 +1137,7 @@
         "arm"
       ],
       "updated_at": "2026-11-28T02:39:25Z",
-      "download_count": 8663,
+      "download_count": 9061,
       "app_type": "native",
       "category": "store"
     },
@@ -1178,7 +1178,7 @@
         "x86"
       ],
       "updated_at": "2026-09-28T02:22:17Z",
-      "download_count": 932,
+      "download_count": 939,
       "app_type": "native",
       "category": "media"
     },
@@ -1199,7 +1199,7 @@
         "arm"
       ],
       "updated_at": "2026-11-28T02:29:25Z",
-      "download_count": 3739,
+      "download_count": 4052,
       "app_type": "native",
       "category": "system"
     },
@@ -1219,7 +1219,7 @@
         "x86"
       ],
       "updated_at": "2026-11-11T02:43:12Z",
-      "download_count": 1826,
+      "download_count": 1939,
       "app_type": "native",
       "category": "media"
     },
@@ -1240,7 +1240,7 @@
         "arm"
       ],
       "updated_at": "2026-11-19T08:05:46Z",
-      "download_count": 7815,
+      "download_count": 8339,
       "app_type": "native",
       "category": "system"
     },
@@ -1261,7 +1261,7 @@
         "arm"
       ],
       "updated_at": "2026-11-24T08:03:09Z",
-      "download_count": 3496,
+      "download_count": 3648,
       "app_type": "docker",
       "category": "content"
     },
@@ -1282,7 +1282,7 @@
         "arm"
       ],
       "updated_at": "2026-11-19T08:03:01Z",
-      "download_count": 3530,
+      "download_count": 3688,
       "app_type": "docker",
       "category": "media"
     },
@@ -1303,7 +1303,7 @@
         "arm"
       ],
       "updated_at": "2026-11-05T08:02:59Z",
-      "download_count": 4440,
+      "download_count": 4676,
       "app_type": "native",
       "category": "network"
     },
@@ -1323,7 +1323,7 @@
         "x86"
       ],
       "updated_at": "2026-11-19T02:40:23Z",
-      "download_count": 1232,
+      "download_count": 1305,
       "app_type": "docker",
       "category": "media"
     },
@@ -1344,7 +1344,7 @@
         "arm"
       ],
       "updated_at": "2026-11-16T08:08:21Z",
-      "download_count": 8192,
+      "download_count": 8747,
       "app_type": "native",
       "category": "system"
     },
@@ -1365,7 +1365,7 @@
         "arm"
       ],
       "updated_at": "2026-11-08T08:02:14Z",
-      "download_count": 4191,
+      "download_count": 4415,
       "app_type": "native",
       "category": "system"
     },
@@ -1407,7 +1407,7 @@
         "arm"
       ],
       "updated_at": "2026-11-26T08:03:24Z",
-      "download_count": 4987,
+      "download_count": 5559,
       "app_type": "native",
       "category": "download"
     },
@@ -1428,7 +1428,7 @@
         "arm"
       ],
       "updated_at": "2026-12-05T08:02:49Z",
-      "download_count": 129,
+      "download_count": 484,
       "app_type": "native",
       "category": "system"
     },
@@ -1459,16 +1459,16 @@
       "file_prefix": "handbrake",
       "display_name": "HandBrake",
       "description": "开源视频转码工具，支持 GPU 硬件加速，Web 图形界面操作。",
-      "version": "26.11.2",
-      "fpk_version": "26.11.2",
-      "release_tag": "handbrake/v26.11.2",
+      "version": "26.12.1",
+      "fpk_version": "26.12.1",
+      "release_tag": "handbrake/v26.12.1",
       "service_port": 5800,
       "homepage_url": "https://github.com/jlesage/docker-handbrake",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/handbrake/fnos/ICON_256.PNG",
       "platforms": [
         "x86"
       ],
-      "updated_at": "2026-11-27T08:02:51Z",
+      "updated_at": "2026-12-06T08:02:47Z",
       "download_count": 1061,
       "app_type": "docker",
       "category": "media"
@@ -1490,7 +1490,7 @@
         "arm"
       ],
       "updated_at": "2026-11-27T08:03:02Z",
-      "download_count": 6100,
+      "download_count": 6465,
       "app_type": "native",
       "category": "network"
     },
@@ -1511,7 +1511,7 @@
         "arm"
       ],
       "updated_at": "2026-12-02T08:03:12Z",
-      "download_count": 1770,
+      "download_count": 1913,
       "app_type": "docker",
       "category": "ai"
     },
@@ -1521,9 +1521,9 @@
       "file_prefix": "homarr",
       "display_name": "Homarr",
       "description": "可视化应用仪表盘，深度集成 *arr 套件状态展示",
-      "version": "2.15.0",
-      "fpk_version": "2.15.0",
-      "release_tag": "homarr/v2.15.0",
+      "version": "2.16.0",
+      "fpk_version": "2.16.0",
+      "release_tag": "homarr/v2.16.0",
       "service_port": 7575,
       "homepage_url": "https://homarr.dev",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/homarr/fnos/ICON_256.PNG",
@@ -1531,7 +1531,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-11-29T08:02:38Z",
+      "updated_at": "2026-12-06T08:02:42Z",
       "download_count": 2407,
       "app_type": "docker",
       "category": "system"
@@ -1553,7 +1553,7 @@
         "arm"
       ],
       "updated_at": "2026-12-03T08:03:23Z",
-      "download_count": 5070,
+      "download_count": 5406,
       "app_type": "docker",
       "category": "system"
     },
@@ -1574,7 +1574,7 @@
         "arm"
       ],
       "updated_at": "2026-10-24T08:02:55Z",
-      "download_count": 5415,
+      "download_count": 5422,
       "app_type": "native",
       "category": "system"
     },
@@ -1605,9 +1605,9 @@
       "file_prefix": "immich",
       "display_name": "Immich",
       "description": "自托管照片和视频备份方案,支持人脸识别和智能搜索。",
-      "version": "release-2026.12.05",
-      "fpk_version": "release-2026.12.05",
-      "release_tag": "immich/vrelease-2026.12.05",
+      "version": "release-2026.12.06",
+      "fpk_version": "release-2026.12.06",
+      "release_tag": "immich/vrelease-2026.12.06",
       "service_port": 2283,
       "homepage_url": "https://github.com/immich-app/immich",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/immich/fnos/ICON_256.PNG",
@@ -1615,7 +1615,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-05T08:02:38Z",
+      "updated_at": "2026-12-06T08:02:36Z",
       "download_count": 1041,
       "app_type": "docker",
       "category": "media"
@@ -1647,9 +1647,9 @@
       "file_prefix": "jackett",
       "display_name": "Jackett",
       "description": "Torrent 索引器代理，为 Sonarr/Radarr 等工具提供统一的搜索接口。",
-      "version": "0.25.97",
-      "fpk_version": "0.25.97",
-      "release_tag": "jackett/v0.25.97",
+      "version": "0.25.103",
+      "fpk_version": "0.25.103",
+      "release_tag": "jackett/v0.25.103",
       "service_port": 9117,
       "homepage_url": "https://github.com/Jackett/Jackett",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/jackett/fnos/ICON_256.PNG",
@@ -1657,7 +1657,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-05T08:02:44Z",
+      "updated_at": "2026-12-06T08:02:43Z",
       "download_count": 1573,
       "app_type": "native",
       "category": "automation"
@@ -1679,7 +1679,7 @@
         "arm"
       ],
       "updated_at": "2026-11-11T02:44:10Z",
-      "download_count": 2862,
+      "download_count": 3183,
       "app_type": "native",
       "category": "media"
     },
@@ -1742,7 +1742,7 @@
         "arm"
       ],
       "updated_at": "2026-08-29T08:01:59Z",
-      "download_count": 439,
+      "download_count": 440,
       "app_type": "docker",
       "category": "media"
     },
@@ -1763,7 +1763,7 @@
         "arm"
       ],
       "updated_at": "2026-11-19T08:03:08Z",
-      "download_count": 2623,
+      "download_count": 2777,
       "app_type": "docker",
       "category": "content"
     },
@@ -1784,7 +1784,7 @@
         "arm"
       ],
       "updated_at": "2026-11-30T08:02:45Z",
-      "download_count": 1753,
+      "download_count": 1907,
       "app_type": "docker",
       "category": "media"
     },
@@ -1805,7 +1805,7 @@
         "arm"
       ],
       "updated_at": "2026-11-20T08:02:58Z",
-      "download_count": 3462,
+      "download_count": 3625,
       "app_type": "docker",
       "category": "system"
     },
@@ -1826,7 +1826,7 @@
         "arm"
       ],
       "updated_at": "2026-11-24T08:03:20Z",
-      "download_count": 2729,
+      "download_count": 2893,
       "app_type": "docker",
       "category": "media"
     },
@@ -1847,7 +1847,7 @@
         "arm"
       ],
       "updated_at": "2026-11-28T08:02:50Z",
-      "download_count": 3128,
+      "download_count": 3287,
       "app_type": "docker",
       "category": "media"
     },
@@ -1868,7 +1868,7 @@
         "arm"
       ],
       "updated_at": "2026-11-07T08:02:32Z",
-      "download_count": 2563,
+      "download_count": 2724,
       "app_type": "docker",
       "category": "content"
     },
@@ -1889,7 +1889,7 @@
         "arm"
       ],
       "updated_at": "2026-11-18T08:03:12Z",
-      "download_count": 3080,
+      "download_count": 3264,
       "app_type": "docker",
       "category": "ai",
       "post_install_note": "安装后请在 Web 界面配置 OpenAI/Anthropic 等 API Key。"
@@ -1911,7 +1911,7 @@
         "arm"
       ],
       "updated_at": "2026-10-26T08:08:10Z",
-      "download_count": 7377,
+      "download_count": 7378,
       "app_type": "native",
       "category": "automation"
     },
@@ -1932,7 +1932,7 @@
         "arm"
       ],
       "updated_at": "2026-11-11T08:02:40Z",
-      "download_count": 2554,
+      "download_count": 2708,
       "app_type": "docker",
       "category": "content"
     },
@@ -1953,7 +1953,7 @@
         "arm"
       ],
       "updated_at": "2026-12-03T08:03:14Z",
-      "download_count": 2219,
+      "download_count": 2565,
       "app_type": "native",
       "category": "content"
     },
@@ -1963,9 +1963,9 @@
       "file_prefix": "localai",
       "display_name": "LocalAI",
       "description": "本地 AI 模型推理服务器，兼容 OpenAI API 接口。",
-      "version": "5.1.1",
-      "fpk_version": "5.1.1",
-      "release_tag": "localai/v5.1.1",
+      "version": "5.2.0",
+      "fpk_version": "5.2.0",
+      "release_tag": "localai/v5.2.0",
       "service_port": 8185,
       "homepage_url": "https://localai.io",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/localai/fnos/ICON_256.PNG",
@@ -1973,7 +1973,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-01T08:03:06Z",
+      "updated_at": "2026-12-06T08:02:38Z",
       "download_count": 2294,
       "app_type": "docker",
       "category": "ai"
@@ -1995,7 +1995,7 @@
         "arm"
       ],
       "updated_at": "2026-11-28T08:03:16Z",
-      "download_count": 7575,
+      "download_count": 8100,
       "app_type": "native",
       "category": "system"
     },
@@ -2016,7 +2016,7 @@
         "arm"
       ],
       "updated_at": "2026-10-29T08:02:50Z",
-      "download_count": 5300,
+      "download_count": 5608,
       "app_type": "native",
       "category": "system"
     },
@@ -2037,7 +2037,7 @@
         "arm"
       ],
       "updated_at": "2026-11-24T08:03:08Z",
-      "download_count": 3616,
+      "download_count": 3768,
       "app_type": "docker",
       "category": "media"
     },
@@ -2058,7 +2058,7 @@
         "arm"
       ],
       "updated_at": "2026-11-11T02:43:04Z",
-      "download_count": 2585,
+      "download_count": 2747,
       "app_type": "docker",
       "category": "media"
     },
@@ -2079,7 +2079,7 @@
         "arm"
       ],
       "updated_at": "2026-11-27T08:02:53Z",
-      "download_count": 2389,
+      "download_count": 2547,
       "app_type": "docker",
       "category": "content"
     },
@@ -2100,7 +2100,7 @@
         "arm"
       ],
       "updated_at": "2026-12-02T08:03:22Z",
-      "download_count": 2257,
+      "download_count": 2413,
       "app_type": "docker",
       "category": "system",
       "post_install_note": "首次访问后请完成初始化向导并创建管理员账号。"
@@ -2122,7 +2122,7 @@
         "arm"
       ],
       "updated_at": "2026-11-23T08:02:59Z",
-      "download_count": 2918,
+      "download_count": 3062,
       "app_type": "docker",
       "category": "ai"
     },
@@ -2143,7 +2143,7 @@
         "arm"
       ],
       "updated_at": "2026-12-03T08:03:18Z",
-      "download_count": 2846,
+      "download_count": 3004,
       "app_type": "docker",
       "category": "content"
     },
@@ -2164,7 +2164,7 @@
         "arm"
       ],
       "updated_at": "2026-10-19T08:06:30Z",
-      "download_count": 1447,
+      "download_count": 1448,
       "app_type": "docker",
       "category": "automation"
     },
@@ -2205,7 +2205,7 @@
         "arm"
       ],
       "updated_at": "2026-11-29T16:20:04Z",
-      "download_count": 2693,
+      "download_count": 3112,
       "app_type": "native",
       "category": "content"
     },
@@ -2226,7 +2226,7 @@
         "arm"
       ],
       "updated_at": "2026-10-27T09:28:53Z",
-      "download_count": 2790,
+      "download_count": 2791,
       "app_type": "native",
       "category": "content"
     },
@@ -2247,7 +2247,7 @@
         "arm"
       ],
       "updated_at": "2026-11-30T08:02:51Z",
-      "download_count": 2611,
+      "download_count": 2974,
       "app_type": "native",
       "category": "media"
     },
@@ -2268,7 +2268,7 @@
         "arm"
       ],
       "updated_at": "2026-11-24T08:03:14Z",
-      "download_count": 2492,
+      "download_count": 2644,
       "app_type": "docker",
       "category": "download"
     },
@@ -2289,7 +2289,7 @@
         "arm"
       ],
       "updated_at": "2026-11-23T08:02:44Z",
-      "download_count": 3032,
+      "download_count": 3194,
       "app_type": "docker",
       "category": "media"
     },
@@ -2310,7 +2310,7 @@
         "arm"
       ],
       "updated_at": "2026-11-11T08:02:51Z",
-      "download_count": 8530,
+      "download_count": 8997,
       "app_type": "native",
       "category": "network"
     },
@@ -2331,7 +2331,7 @@
         "arm"
       ],
       "updated_at": "2026-11-30T08:02:47Z",
-      "download_count": 2989,
+      "download_count": 3143,
       "app_type": "docker",
       "category": "content"
     },
@@ -2352,7 +2352,7 @@
         "arm"
       ],
       "updated_at": "2026-08-17T08:46:20Z",
-      "download_count": 256,
+      "download_count": 257,
       "app_type": "native",
       "category": "network"
     },
@@ -2383,9 +2383,9 @@
       "file_prefix": "moviepilot",
       "display_name": "MoviePilot",
       "description": "影视自动化管理工具,支持自动订阅、下载、整理和通知。首次启动通过 Web UI 配置。",
-      "version": "3.3.0",
-      "fpk_version": "3.3.0",
-      "release_tag": "moviepilot/v3.3.0",
+      "version": "3.3.1",
+      "fpk_version": "3.3.1",
+      "release_tag": "moviepilot/v3.3.1",
       "service_port": 3000,
       "homepage_url": "https://github.com/jxxghp/MoviePilot",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/moviepilot/fnos/ICON_256.PNG",
@@ -2393,7 +2393,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-04T08:02:57Z",
+      "updated_at": "2026-12-06T08:02:37Z",
       "download_count": 1032,
       "app_type": "docker",
       "category": "content",
@@ -2416,7 +2416,7 @@
         "arm"
       ],
       "updated_at": "2026-12-04T08:03:03Z",
-      "download_count": 5106,
+      "download_count": 5421,
       "app_type": "native",
       "category": "network"
     },
@@ -2458,7 +2458,7 @@
         "arm"
       ],
       "updated_at": "2026-11-22T08:02:44Z",
-      "download_count": 3032,
+      "download_count": 3199,
       "app_type": "docker",
       "category": "ai"
     },
@@ -2479,7 +2479,7 @@
         "arm"
       ],
       "updated_at": "2026-11-30T08:02:52Z",
-      "download_count": 3025,
+      "download_count": 3475,
       "app_type": "native",
       "category": "media"
     },
@@ -2500,7 +2500,7 @@
         "arm"
       ],
       "updated_at": "2026-12-02T08:03:15Z",
-      "download_count": 2168,
+      "download_count": 2318,
       "app_type": "docker",
       "category": "network",
       "post_install_note": "NetBird 客户端容器使用 host 网络模式运行。"
@@ -2522,7 +2522,7 @@
         "arm"
       ],
       "updated_at": "2026-11-20T08:03:08Z",
-      "download_count": 3022,
+      "download_count": 3180,
       "app_type": "docker",
       "category": "system"
     },
@@ -2532,9 +2532,9 @@
       "file_prefix": "next-ai-draw-io",
       "display_name": "Next AI Draw.io",
       "description": "基于大语言模型的 draw.io 图表生成与编辑工具",
-      "version": "latest-2026.12.05",
-      "fpk_version": "latest-2026.12.05",
-      "release_tag": "next-ai-draw-io/vlatest-2026.12.05",
+      "version": "latest-2026.12.06",
+      "fpk_version": "latest-2026.12.06",
+      "release_tag": "next-ai-draw-io/vlatest-2026.12.06",
       "service_port": 3007,
       "homepage_url": "https://github.com/chadkunsman/next-ai-draw-io",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/next-ai-draw-io/fnos/ICON_256.PNG",
@@ -2542,7 +2542,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-05T08:02:41Z",
+      "updated_at": "2026-12-06T08:02:45Z",
       "download_count": 879,
       "app_type": "docker",
       "category": "ai"
@@ -2564,7 +2564,7 @@
         "arm"
       ],
       "updated_at": "2026-11-21T08:02:56Z",
-      "download_count": 2970,
+      "download_count": 3114,
       "app_type": "docker",
       "category": "content"
     },
@@ -2585,7 +2585,7 @@
         "arm"
       ],
       "updated_at": "2026-11-24T08:03:11Z",
-      "download_count": 3256,
+      "download_count": 3436,
       "app_type": "native",
       "category": "system"
     },
@@ -2606,7 +2606,7 @@
         "arm"
       ],
       "updated_at": "2026-11-19T08:03:06Z",
-      "download_count": 3044,
+      "download_count": 3200,
       "app_type": "docker",
       "category": "system"
     },
@@ -2627,7 +2627,7 @@
         "arm"
       ],
       "updated_at": "2026-11-30T08:02:49Z",
-      "download_count": 5300,
+      "download_count": 5802,
       "app_type": "native",
       "category": "system"
     },
@@ -2668,7 +2668,7 @@
         "x86"
       ],
       "updated_at": "2026-12-05T08:02:41Z",
-      "download_count": 2694,
+      "download_count": 2831,
       "app_type": "native",
       "category": "content"
     },
@@ -2689,7 +2689,7 @@
         "arm"
       ],
       "updated_at": "2026-11-18T08:03:19Z",
-      "download_count": 3282,
+      "download_count": 3438,
       "app_type": "docker",
       "category": "system"
     },
@@ -2710,7 +2710,7 @@
         "arm"
       ],
       "updated_at": "2026-11-28T08:02:56Z",
-      "download_count": 5961,
+      "download_count": 6456,
       "app_type": "native",
       "category": "system"
     },
@@ -2730,7 +2730,7 @@
         "x86"
       ],
       "updated_at": "2026-11-20T08:03:14Z",
-      "download_count": 2639,
+      "download_count": 2809,
       "app_type": "native",
       "category": "system"
     },
@@ -2751,7 +2751,7 @@
         "arm"
       ],
       "updated_at": "2026-11-16T08:08:11Z",
-      "download_count": 3176,
+      "download_count": 3337,
       "app_type": "docker",
       "category": "content"
     },
@@ -2772,7 +2772,7 @@
         "arm"
       ],
       "updated_at": "2026-11-11T02:43:11Z",
-      "download_count": 3033,
+      "download_count": 3217,
       "app_type": "native",
       "category": "system"
     },
@@ -2835,7 +2835,7 @@
         "arm"
       ],
       "updated_at": "2026-11-26T08:03:15Z",
-      "download_count": 2459,
+      "download_count": 2606,
       "app_type": "docker",
       "category": "ai"
     },
@@ -2856,7 +2856,7 @@
         "arm"
       ],
       "updated_at": "2026-11-19T08:03:40Z",
-      "download_count": 8348,
+      "download_count": 8928,
       "app_type": "native",
       "category": "content"
     },
@@ -2877,7 +2877,7 @@
         "arm"
       ],
       "updated_at": "2026-08-31T15:31:33Z",
-      "download_count": 767,
+      "download_count": 774,
       "app_type": "docker",
       "category": "network"
     },
@@ -2898,7 +2898,7 @@
         "arm"
       ],
       "updated_at": "2026-11-18T08:03:21Z",
-      "download_count": 2504,
+      "download_count": 2657,
       "app_type": "docker",
       "category": "content"
     },
@@ -2919,7 +2919,7 @@
         "arm"
       ],
       "updated_at": "2026-11-20T08:03:09Z",
-      "download_count": 2493,
+      "download_count": 2663,
       "app_type": "docker",
       "category": "download"
     },
@@ -2940,7 +2940,7 @@
         "arm"
       ],
       "updated_at": "2026-11-25T08:03:13Z",
-      "download_count": 2281,
+      "download_count": 2434,
       "app_type": "docker",
       "category": "system"
     },
@@ -2961,7 +2961,7 @@
         "arm"
       ],
       "updated_at": "2026-10-30T08:02:31Z",
-      "download_count": 3342,
+      "download_count": 3492,
       "app_type": "docker",
       "category": "media"
     },
@@ -2982,7 +2982,7 @@
         "arm"
       ],
       "updated_at": "2026-08-31T15:21:52Z",
-      "download_count": 390,
+      "download_count": 391,
       "app_type": "native",
       "category": "ai"
     },
@@ -3003,7 +3003,7 @@
         "arm"
       ],
       "updated_at": "2026-11-12T08:03:03Z",
-      "download_count": 3417,
+      "download_count": 3568,
       "app_type": "docker",
       "category": "network"
     },
@@ -3024,7 +3024,7 @@
         "arm"
       ],
       "updated_at": "2026-12-02T08:03:52Z",
-      "download_count": 8496,
+      "download_count": 9116,
       "app_type": "native",
       "category": "media"
     },
@@ -3045,7 +3045,7 @@
         "arm"
       ],
       "updated_at": "2026-11-16T08:08:34Z",
-      "download_count": 6533,
+      "download_count": 6962,
       "app_type": "native",
       "category": "system"
     },
@@ -3066,7 +3066,7 @@
         "arm"
       ],
       "updated_at": "2026-11-06T08:02:49Z",
-      "download_count": 8006,
+      "download_count": 8571,
       "app_type": "native",
       "category": "system"
     },
@@ -3087,7 +3087,7 @@
         "arm"
       ],
       "updated_at": "2026-11-24T08:03:55Z",
-      "download_count": 8198,
+      "download_count": 8784,
       "app_type": "native",
       "category": "automation"
     },
@@ -3108,7 +3108,7 @@
         "arm"
       ],
       "updated_at": "2026-09-28T05:07:58Z",
-      "download_count": 491,
+      "download_count": 492,
       "app_type": "native",
       "category": "system"
     },
@@ -3129,7 +3129,7 @@
         "arm"
       ],
       "updated_at": "2026-11-02T08:03:10Z",
-      "download_count": 3888,
+      "download_count": 4038,
       "app_type": "docker",
       "category": "content"
     },
@@ -3150,7 +3150,7 @@
         "arm"
       ],
       "updated_at": "2026-11-25T08:03:29Z",
-      "download_count": 8642,
+      "download_count": 9185,
       "app_type": "native",
       "category": "download"
     },
@@ -3171,7 +3171,7 @@
         "arm"
       ],
       "updated_at": "2026-10-29T08:02:52Z",
-      "download_count": 4187,
+      "download_count": 4348,
       "app_type": "docker",
       "category": "system"
     },
@@ -3192,7 +3192,7 @@
         "arm"
       ],
       "updated_at": "2026-11-19T08:03:12Z",
-      "download_count": 5310,
+      "download_count": 5634,
       "app_type": "docker",
       "category": "system"
     },
@@ -3213,7 +3213,7 @@
         "arm"
       ],
       "updated_at": "2026-11-16T08:08:47Z",
-      "download_count": 7731,
+      "download_count": 8341,
       "app_type": "native",
       "category": "automation"
     },
@@ -3234,7 +3234,7 @@
         "arm"
       ],
       "updated_at": "2026-11-07T08:02:40Z",
-      "download_count": 6537,
+      "download_count": 7005,
       "app_type": "native",
       "category": "download"
     },
@@ -3255,7 +3255,7 @@
         "arm"
       ],
       "updated_at": "2026-12-01T08:03:10Z",
-      "download_count": 2373,
+      "download_count": 2528,
       "app_type": "docker",
       "category": "content"
     },
@@ -3276,7 +3276,7 @@
         "arm"
       ],
       "updated_at": "2026-08-17T06:24:12Z",
-      "download_count": 443,
+      "download_count": 445,
       "app_type": "native",
       "category": "automation"
     },
@@ -3318,7 +3318,7 @@
         "arm"
       ],
       "updated_at": "2026-09-12T19:02:58Z",
-      "download_count": 279,
+      "download_count": 280,
       "app_type": "native",
       "category": "network"
     },
@@ -3382,7 +3382,7 @@
         "arm"
       ],
       "updated_at": "2026-11-27T08:02:55Z",
-      "download_count": 1869,
+      "download_count": 2014,
       "app_type": "docker",
       "category": "content"
     },
@@ -3403,7 +3403,7 @@
         "arm"
       ],
       "updated_at": "2026-11-13T08:02:49Z",
-      "download_count": 3495,
+      "download_count": 3661,
       "app_type": "docker",
       "category": "media"
     },
@@ -3424,7 +3424,7 @@
         "arm"
       ],
       "updated_at": "2026-11-24T08:03:21Z",
-      "download_count": 2390,
+      "download_count": 2542,
       "app_type": "docker",
       "category": "content"
     },
@@ -3445,7 +3445,7 @@
         "arm"
       ],
       "updated_at": "2026-11-20T08:03:24Z",
-      "download_count": 7640,
+      "download_count": 8195,
       "app_type": "native",
       "category": "network"
     },
@@ -3466,7 +3466,7 @@
         "arm"
       ],
       "updated_at": "2026-09-17T08:03:50Z",
-      "download_count": 625,
+      "download_count": 629,
       "app_type": "native",
       "category": "automation"
     },
@@ -3487,7 +3487,7 @@
         "arm"
       ],
       "updated_at": "2026-12-05T08:02:42Z",
-      "download_count": 2204,
+      "download_count": 2378,
       "app_type": "docker",
       "category": "media"
     },
@@ -3508,7 +3508,7 @@
         "arm"
       ],
       "updated_at": "2026-11-22T08:02:53Z",
-      "download_count": 2492,
+      "download_count": 2647,
       "app_type": "docker",
       "category": "system"
     },
@@ -3550,7 +3550,7 @@
         "arm"
       ],
       "updated_at": "2026-12-03T08:03:16Z",
-      "download_count": 2574,
+      "download_count": 2698,
       "app_type": "docker",
       "category": "media"
     },
@@ -3571,7 +3571,7 @@
         "arm"
       ],
       "updated_at": "2026-11-26T08:03:23Z",
-      "download_count": 4805,
+      "download_count": 5145,
       "app_type": "native",
       "category": "system"
     },
@@ -3592,7 +3592,7 @@
         "arm"
       ],
       "updated_at": "2026-09-15T08:02:44Z",
-      "download_count": 218,
+      "download_count": 219,
       "app_type": "docker",
       "category": "media"
     },
@@ -3633,7 +3633,7 @@
         "arm"
       ],
       "updated_at": "2026-08-28T11:43:35Z",
-      "download_count": 184,
+      "download_count": 185,
       "app_type": "docker",
       "category": "system"
     },
@@ -3654,7 +3654,7 @@
         "arm"
       ],
       "updated_at": "2026-11-22T08:02:47Z",
-      "download_count": 2842,
+      "download_count": 3004,
       "app_type": "docker",
       "category": "media"
     },
@@ -3675,7 +3675,7 @@
         "arm"
       ],
       "updated_at": "2026-10-21T08:02:49Z",
-      "download_count": 2814,
+      "download_count": 2816,
       "app_type": "native",
       "category": "download"
     },
@@ -3717,7 +3717,7 @@
         "arm"
       ],
       "updated_at": "2026-11-11T08:02:46Z",
-      "download_count": 2765,
+      "download_count": 2924,
       "app_type": "docker",
       "category": "media"
     },
@@ -3748,9 +3748,9 @@
       "file_prefix": "transmission",
       "display_name": "Transmission",
       "description": "Transmission 是一个轻量级的 BitTorrent 客户端，以简洁高效著称，支持 Web 远程管理。",
-      "version": "latest-2026.12.05",
-      "fpk_version": "latest-2026.12.05",
-      "release_tag": "transmission/vlatest-2026.12.05",
+      "version": "latest-2026.12.06",
+      "fpk_version": "latest-2026.12.06",
+      "release_tag": "transmission/vlatest-2026.12.06",
       "service_port": 9091,
       "homepage_url": "https://transmissionbt.com",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/transmission/fnos/ICON_256.PNG",
@@ -3758,7 +3758,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-05T08:02:45Z",
+      "updated_at": "2026-12-06T08:02:42Z",
       "download_count": 1336,
       "app_type": "docker",
       "category": "download"
@@ -3780,7 +3780,7 @@
         "arm"
       ],
       "updated_at": "2026-11-29T08:02:55Z",
-      "download_count": 1805,
+      "download_count": 1956,
       "app_type": "docker",
       "category": "automation"
     },
@@ -3801,7 +3801,7 @@
         "arm"
       ],
       "updated_at": "2026-12-01T08:03:08Z",
-      "download_count": 2351,
+      "download_count": 2503,
       "app_type": "docker",
       "category": "system"
     },
@@ -3822,7 +3822,7 @@
         "arm"
       ],
       "updated_at": "2026-11-02T08:03:06Z",
-      "download_count": 3209,
+      "download_count": 3352,
       "app_type": "docker",
       "category": "system"
     },
@@ -3884,7 +3884,7 @@
         "arm"
       ],
       "updated_at": "2026-11-06T08:02:56Z",
-      "download_count": 7663,
+      "download_count": 8144,
       "app_type": "native",
       "category": "content"
     },
@@ -3905,7 +3905,7 @@
         "arm"
       ],
       "updated_at": "2026-11-27T08:02:55Z",
-      "download_count": 1645,
+      "download_count": 1797,
       "app_type": "docker",
       "category": "system"
     },
@@ -3968,7 +3968,7 @@
         "arm"
       ],
       "updated_at": "2026-12-02T08:03:22Z",
-      "download_count": 1734,
+      "download_count": 1893,
       "app_type": "docker",
       "category": "media"
     },
@@ -4010,7 +4010,7 @@
         "arm"
       ],
       "updated_at": "2026-11-12T08:03:16Z",
-      "download_count": 6539,
+      "download_count": 6978,
       "app_type": "native",
       "category": "ai"
     },
@@ -4031,7 +4031,7 @@
         "arm"
       ],
       "updated_at": "2026-11-27T08:02:57Z",
-      "download_count": 2970,
+      "download_count": 3120,
       "app_type": "docker",
       "category": "network"
     },
