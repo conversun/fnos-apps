@@ -24,8 +24,8 @@
       "description": "自动签到框架，支持 HTTP 请求模板和定时任务",
       "source_url": "https://github.com/liumingye/fnos_fpk/releases/tag/v1.0.2",
       "github_repo": "qd-today/qd",
-      "latest_version": "20261108",
-      "updated_at": "2026-11-07T19:09:15Z"
+      "latest_version": "20261206",
+      "updated_at": "2026-12-06T05:52:08Z"
     },
     {
       "name": "onlyoffice",
@@ -78,8 +78,8 @@
       "description": "硬盘 S.M.A.R.T. 健康数据采集器，配合 Scrutiny 面板使用",
       "source_url": "https://github.com/jianyun8023/fnos-scrutiny-collector/releases",
       "github_repo": "jianyun8023/fnos-scrutiny-collector",
-      "latest_version": "1.80.3",
-      "updated_at": "2026-12-05T02:59:59Z"
+      "latest_version": "1.80.6",
+      "updated_at": "2026-12-06T02:37:30Z"
     },
     {
       "name": "fn-fan",
