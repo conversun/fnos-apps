@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T08:04:20Z",
+  "generated_at": "2026-12-11T08:04:54Z",
   "source": {
     "name": "conversun/fnos-apps",
     "url": "https://github.com/conversun/fnos-apps"
@@ -1229,9 +1229,9 @@
       "file_prefix": "forgejo",
       "display_name": "Forgejo",
       "description": "社区驱动的轻量级 Git 代码托管服务器，Gitea 分支。",
-      "version": "17.0.2",
-      "fpk_version": "17.0.2",
-      "release_tag": "forgejo/v17.0.2",
+      "version": "17.0.3",
+      "fpk_version": "17.0.3",
+      "release_tag": "forgejo/v17.0.3",
       "service_port": 3005,
       "homepage_url": "https://codeberg.org/forgejo/forgejo",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/forgejo/fnos/ICON_256.PNG",
@@ -1239,7 +1239,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-11-19T08:05:46Z",
+      "updated_at": "2026-12-11T08:04:32Z",
       "download_count": 12295,
       "app_type": "native",
       "category": "system"
