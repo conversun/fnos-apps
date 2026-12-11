@@ -69,8 +69,8 @@
       "description": "Grafana 官方数据采集代理，收集日志、指标和链路追踪数据",
       "source_url": "https://github.com/jianyun8023/fnos-alloy/releases",
       "github_repo": "jianyun8023/fnos-alloy",
-      "latest_version": "1.22.0",
-      "updated_at": "2026-11-14T01:34:02Z"
+      "latest_version": "1.22.1",
+      "updated_at": "2026-12-10T09:52:35Z"
     },
     {
       "name": "scrutiny-collector",
@@ -204,8 +204,8 @@
       "description": "夸克网盘扫码登录、文件浏览与 NAS 后台下载",
       "source_url": "https://github.com/chenpingonline/quark-for-fnos/releases",
       "github_repo": "chenpingonline/quark-for-fnos",
-      "latest_version": "0.1.17",
-      "updated_at": "2026-10-15T12:29:41Z"
+      "latest_version": "0.1.24",
+      "updated_at": "2026-12-10T16:50:34Z"
     },
     {
       "name": "rustfs-fnos",
