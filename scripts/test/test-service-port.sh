@@ -17,14 +17,19 @@ no-listener|0|0||0|
 zero-padded|00080|80||80|
 fixed-list|1,65535|1|1.2.1200|1|1,65535
 wizard|${wizard_http_port}|8081|1.2.1200|8081|${wizard_http_port}
+quoted-fixed|"8080,8443"|8080|1.2.1200|8080|8080,8443
+quoted-wizard|'${wizard_http_port}'|8181|1.2.1200|8181|${wizard_http_port}
 mixed-fixed|8080, ${wizard_https_port}|8080|1.2.1202|8080|8080, ${wizard_https_port}
 mixed-wizard|${wizard_http_port},8443|8088|1.2.1200|8088|${wizard_http_port},8443
 wizard-list|${port},${wizard_https_port}|8085|1.3.0|8085|${port},${wizard_https_port}
 missing-port||8090||8090|
-invalid-range|8080,65536|9443|1.2.1200|9443|
+invalid-range|"8080,65536"|9443|1.2.1200|9443|
 invalid-entry|8080,|999999999999999999999999|1.2.1200|0|
 invalid-zero|8080,0|80|1.2.1200|80|
 invalid-expression|$(printf 8888)|8082|1.2.1200|8082|
+invalid-quotes|"8080,8443'|9443|1.2.1200|9443|
+unclosed-quote|"8080,8443|9443|1.2.1200|9443|
+quoted-empty|""|9443|1.2.1200|9443|
 old-os|8080,8443|8080|1.2.1199|8080|8080,8443
 missing-os|${wizard_http_port}|8080||8080|${wizard_http_port}
 secondary-default|8080,8443|8443|1.2.1200|8080|8080,8443
@@ -110,16 +115,17 @@ printf 'Catalog assertions passed\n'
 
 export FNOS_REPO_ROOT="$sandbox"
 bash "$SCRIPT_DIR/static-check.sh" legacy no-listener zero-padded fixed-list wizard mixed-fixed \
-    mixed-wizard wizard-list probe-override
+    mixed-wizard wizard-list probe-override quoted-fixed quoted-wizard
 
 status=0
 bash "$SCRIPT_DIR/static-check.sh" invalid-range invalid-entry invalid-zero invalid-expression \
+    invalid-quotes unclosed-quote quoted-empty \
     old-os missing-os secondary-default probe-no-default >"$sandbox/expected-l1-errors.log" 2>&1 || status=$?
 if [ "$status" -ne 1 ]; then
     cat "$sandbox/expected-l1-errors.log" >&2
     exit 1
 fi
-for slug in invalid-range invalid-entry invalid-zero invalid-expression; do
+for slug in invalid-range invalid-entry invalid-zero invalid-expression invalid-quotes unclosed-quote quoted-empty; do
     grep -F "$slug: manifest.service_port=" "$sandbox/expected-l1-errors.log"
 done
 for slug in old-os missing-os; do

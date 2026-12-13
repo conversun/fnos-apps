@@ -1,10 +1,16 @@
 #!/bin/bash
 
-# Read the whole value after the first '=', including any invalid syntax.
+# Read the value after the first '=' and strip matching outer quotes.
+# Keep a quoted empty value so it still fails port validation.
 manifest_service_port() {
-    awk '/^service_port[[:space:]]*=/ {
+    awk -v single_quote="'" '/^service_port[[:space:]]*=/ {
         sub(/^[^=]*=[[:space:]]*/, "")
         sub(/[[:space:]]+$/, "")
+        quote = substr($0, 1, 1)
+        if (length($0) > 2 && (quote == "\"" || quote == single_quote) &&
+            substr($0, length($0), 1) == quote) {
+            $0 = substr($0, 2, length($0) - 2)
+        }
         print
         exit
     }' "$1"
