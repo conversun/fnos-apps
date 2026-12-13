@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T18:47:30Z",
+  "generated_at": "2026-12-13T19:13:16Z",
   "source": {
     "name": "conversun/fnos-apps",
     "url": "https://github.com/conversun/fnos-apps"
@@ -3414,8 +3414,8 @@
       "display_name": "SiteWatcher",
       "description": "监控网站可用性、响应时间及证书和域名到期时间，并发送告警。",
       "version": "0.4.0",
-      "fpk_version": "0.4.0-r1",
-      "release_tag": "sitewatcher/v0.4.0-r1",
+      "fpk_version": "0.4.0-r2",
+      "release_tag": "sitewatcher/v0.4.0-r2",
       "service_port": 8080,
       "homepage_url": "https://github.com/NikKurkov/sitewatcher",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/sitewatcher/fnos/ICON_256.PNG",
@@ -3423,7 +3423,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-13T18:45:18Z",
+      "updated_at": "2026-12-13T19:12:49Z",
       "download_count": 106,
       "app_type": "docker",
       "category": "network"
@@ -3591,7 +3591,7 @@
         "x86"
       ],
       "updated_at": "2026-12-13T18:38:53Z",
-      "download_count": 0,
+      "download_count": 1,
       "app_type": "native",
       "category": "system",
       "post_install_note": "从飞牛桌面打开随言记账，首次设置管理员密码和模型服务；需安装官方 Python 3.12 与 Node.js v22。"
