@@ -1,6 +1,0 @@
-#!/bin/bash
-
-service_preinst() (
-    umask 077
-    mkdir -p -- "${TRIM_PKGVAR:?}/data"
-)

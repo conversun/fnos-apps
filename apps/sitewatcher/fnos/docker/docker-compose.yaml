@@ -10,30 +10,55 @@ services:
         import os
         import stat
 
-        # fnOS can rewrite file modes when reinstalling with retained data.
-        secret_path = os.environ["DATABASE_PATH"] + ".web-secret"
+        database_dir, database_file = os.path.split(os.environ["DATABASE_PATH"])
         try:
-            fd = os.open(secret_path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-        except FileNotFoundError:
-            pass
-        else:
             try:
-                mode = os.fstat(fd).st_mode
-                if not stat.S_ISREG(mode):
-                    raise SystemExit("SiteWatcher Web secret must be a regular file")
-                if stat.S_IMODE(mode) != 0o600:
-                    os.fchmod(fd, 0o600)
-            finally:
-                os.close(fd)
+                os.mkdir(database_dir, 0o700)
+            except FileExistsError:
+                if not stat.S_ISDIR(os.lstat(database_dir).st_mode):
+                    raise SystemExit(f"SiteWatcher 数据路径必须是真实目录：{database_dir}")
+                if not os.access(database_dir, os.W_OK | os.X_OK):
+                    # Docker may have created an empty root-owned bind source in 0.4.0.
+                    # rmdir refuses nonempty directories and does not follow symlinks.
+                    os.rmdir(database_dir)
+                    os.mkdir(database_dir, 0o700)
+            data_fd = os.open(database_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        except OSError as exc:
+            raise SystemExit(f"SiteWatcher 无法准备数据目录 {database_dir}：{exc}") from None
+
+        # fnOS can rewrite file modes when reinstalling with retained data.
+        try:
+            try:
+                fd = os.open(
+                    database_file + ".web-secret",
+                    os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                    dir_fd=data_fd,
+                )
+            except FileNotFoundError:
+                pass
+            else:
+                try:
+                    mode = os.fstat(fd).st_mode
+                    if not stat.S_ISREG(mode):
+                        raise SystemExit("SiteWatcher Web 密钥必须是普通文件")
+                    if stat.S_IMODE(mode) != 0o600:
+                        os.fchmod(fd, 0o600)
+                finally:
+                    os.close(fd)
+        except OSError as exc:
+            raise SystemExit(f"SiteWatcher 无法准备 Web 密钥：{exc}") from None
+        finally:
+            os.close(data_fd)
 
         os.execvp("sitewatcher", ["sitewatcher", "web"])
     ports:
       - "${TRIM_SERVICE_PORT:-8080}:8080"
     volumes:
-      - "${TRIM_PKGVAR:?}/data:/data"
+      - "${TRIM_PKGVAR:?}:/data"
     environment:
       TZ: Asia/Shanghai
-      DATABASE_PATH: /data/sitewatcher.db
+      DATABASE_PATH: /data/data/sitewatcher.db
+      XDG_CACHE_HOME: /data/data/cache
       SITEWATCHER_WEB_BIND: "0.0.0.0"
       SITEWATCHER_WEB_ALLOWED_HOSTS: "127.0.0.1,localhost,[::1],${wizard_sitewatcher_host:-localhost}"
     healthcheck:
@@ -49,10 +74,11 @@ services:
     user: "${TRIM_UID:?}:${TRIM_GID:?}"
     command: [sitewatcher, worker]
     volumes:
-      - "${TRIM_PKGVAR:?}/data:/data"
+      - "${TRIM_PKGVAR:?}:/data"
     environment:
       TZ: Asia/Shanghai
-      DATABASE_PATH: /data/sitewatcher.db
+      DATABASE_PATH: /data/data/sitewatcher.db
+      XDG_CACHE_HOME: /data/data/cache
     depends_on:
       web:
         condition: service_healthy
