@@ -1,0 +1,17 @@
+[
+    {
+        "stepTitle": "卸载 SiteWatcher",
+        "items": [
+            {
+                "type": "radio",
+                "field": "wizard_delete_data",
+                "label": "应用数据",
+                "initValue": "false",
+                "options": [
+                    {"label": "保留现有数据供重新安装使用", "value": "false"},
+                    {"label": "永久删除应用数据", "value": "true"}
+                ]
+            }
+        ]
+    }
+]

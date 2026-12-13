@@ -1,0 +1,59 @@
+services:
+  web:
+    image: ${DOCKER_MIRROR}ghcr.io/nikkurkov/sitewatcher@${SITEWATCHER_IMAGE_DIGEST}
+    container_name: sitewatcher
+    user: "${TRIM_UID:?}:${TRIM_GID:?}"
+    command:
+      - python
+      - -c
+      - |
+        import os
+        import stat
+
+        # fnOS can rewrite file modes when reinstalling with retained data.
+        secret_path = os.environ["DATABASE_PATH"] + ".web-secret"
+        try:
+            fd = os.open(secret_path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        except FileNotFoundError:
+            pass
+        else:
+            try:
+                mode = os.fstat(fd).st_mode
+                if not stat.S_ISREG(mode):
+                    raise SystemExit("SiteWatcher Web secret must be a regular file")
+                if stat.S_IMODE(mode) != 0o600:
+                    os.fchmod(fd, 0o600)
+            finally:
+                os.close(fd)
+
+        os.execvp("sitewatcher", ["sitewatcher", "web"])
+    ports:
+      - "${TRIM_SERVICE_PORT:-8080}:8080"
+    volumes:
+      - "${TRIM_PKGVAR:?}/data:/data"
+    environment:
+      TZ: Asia/Shanghai
+      DATABASE_PATH: /data/sitewatcher.db
+      SITEWATCHER_WEB_BIND: "0.0.0.0"
+      SITEWATCHER_WEB_ALLOWED_HOSTS: "127.0.0.1,localhost,[::1],${wizard_sitewatcher_host:-localhost}"
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8080/healthz", timeout=3)']
+      interval: 5s
+      timeout: 5s
+      start_period: 15s
+    restart: unless-stopped
+
+  worker:
+    image: ${DOCKER_MIRROR}ghcr.io/nikkurkov/sitewatcher@${SITEWATCHER_IMAGE_DIGEST}
+    container_name: sitewatcher-worker
+    user: "${TRIM_UID:?}:${TRIM_GID:?}"
+    command: [sitewatcher, worker]
+    volumes:
+      - "${TRIM_PKGVAR:?}/data:/data"
+    environment:
+      TZ: Asia/Shanghai
+      DATABASE_PATH: /data/sitewatcher.db
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped

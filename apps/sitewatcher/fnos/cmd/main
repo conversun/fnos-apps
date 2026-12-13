@@ -1,0 +1,11 @@
+#!/bin/bash
+
+case "$1" in
+    start|stop) exit 0 ;;
+    status)
+        running=$(docker inspect --format '{{.State.Running}}' sitewatcher sitewatcher-worker 2>/dev/null) || exit 3
+        [[ "$running" == $'true\ntrue' ]] && exit 0
+        exit 3
+        ;;
+    *) exit 1 ;;
+esac

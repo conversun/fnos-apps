@@ -1,0 +1,14 @@
+appname         = sitewatcher
+version         = 0.0.0
+display_name    = SiteWatcher
+platform        = x86
+maintainer      = NikKurkov
+maintainer_url  = https://github.com/NikKurkov/sitewatcher
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = sitewatcher.Application
+service_port    = 8080
+desc            = 监控网站可用性、响应时间及证书和域名到期时间，并发送告警。
+source          = thirdparty
+checksum        =

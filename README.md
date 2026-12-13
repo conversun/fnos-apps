@@ -197,6 +197,7 @@
 
 | | App | 端口 | 说明 | 来源 | 下载 |
 |:---:|---|---:|---|:---:|:---:|
+| <img src="apps/sitewatcher/fnos/ICON.PNG" width="28"> | **SiteWatcher** | `8080` | 监控网站可用性、响应时间及证书和域名到期时间 | [GitHub](https://github.com/NikKurkov/sitewatcher) | [构建说明](apps/sitewatcher/README.md) |
 | <img src="apps/aellus/fnos/ICON.PNG" width="28"> | **Aellus** | `8000` | 局域网文件互传：浏览器访问即传即取，按设备归档、免配置 | [GitHub](https://github.com/YGQ8988/Aellus) | [Release][r-aellus] |
 | <img src="apps/flaresolverr/fnos/ICON.PNG" width="28"> | **FlareSolverr** | `8191` | 浏览器会话与网页请求 API，双架构 Docker，内置 Chromium | [GitHub](https://github.com/FlareSolverr/FlareSolverr) | [Release][r-flaresolverr] |
 | <img src="apps/dynv6/fnos/ICON.PNG" width="28"> | **Dynv6 管家** | `8092` | 动态域名与 ACME 证书管理，官方双架构 FPK；首次使用创建本地管理员 | [GitHub](https://github.com/wabisabi926/dynv6) | [Release][r-dynv6] |

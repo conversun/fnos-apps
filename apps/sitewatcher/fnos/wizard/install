@@ -1,0 +1,27 @@
+[
+    {
+        "stepTitle": "SiteWatcher 访问地址",
+        "items": [
+            {
+                "type": "tips",
+                "helpText": "填写浏览器访问 SiteWatcher 时使用的 NAS 地址。应用启动后，在飞牛 Docker 的 sitewatcher 容器中打开交互终端，运行 sitewatcher setup 创建首个账号。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_sitewatcher_host",
+                "label": "NAS 主机名或 IP",
+                "placeholder": "nas.example.com 或 192.168.1.10",
+                "rules": [
+                    {
+                        "required": true,
+                        "message": "请输入浏览器实际使用的 NAS 地址"
+                    },
+                    {
+                        "pattern": "^([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*|\\[[A-Fa-f0-9.]*:[A-Fa-f0-9:.]*\\])$",
+                        "message": "请输入单个主机名、IPv4 或带方括号的 IPv6 地址，省略协议、端口和路径"
+                    }
+                ]
+            }
+        ]
+    }
+]

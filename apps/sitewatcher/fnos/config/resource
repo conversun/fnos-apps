@@ -1,0 +1,13 @@
+{
+    "port-config": {
+        "protocol-file": "SiteWatcher.sc"
+    },
+    "docker-project": {
+        "projects": [
+            {
+                "name": "sitewatcher",
+                "path": "docker"
+            }
+        ]
+    }
+}

@@ -1,0 +1,4 @@
+{
+    "type": "skip",
+    "note": "SiteWatcher 需要飞牛 Docker 运行 Web 和后台任务；Web 通过 /healthz 探测。"
+}

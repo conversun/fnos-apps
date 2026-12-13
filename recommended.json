@@ -233,6 +233,51 @@
       "github_repo": "wangwanjie/gately",
       "latest_version": "0.7.6",
       "updated_at": "2026-12-09T10:35:50Z"
+    },
+    {
+      "name": "fnos-docker-launchpad",
+      "display_name": "Docker 启动台",
+      "description": "从飞牛桌面浏览和打开 Docker 服务，并为常用服务创建桌面快捷方式",
+      "source_url": "https://github.com/charce526/fnos-docker-launchpad/releases",
+      "github_repo": "charce526/fnos-docker-launchpad",
+      "latest_version": "1.0.0",
+      "updated_at": "2026-12-11T14:36:49Z"
+    },
+    {
+      "name": "fnsmartzip",
+      "display_name": "FnSmartZIP 飞牛智能解压",
+      "description": "从飞牛文件管理器右键解压压缩包，支持分卷、文件预览和选择性解压",
+      "source_url": "https://github.com/wabisabi525/FnSmartZIP/releases",
+      "github_repo": "wabisabi525/FnSmartZIP",
+      "latest_version": "2.1.1",
+      "updated_at": "2026-09-15T14:49:25Z"
+    },
+    {
+      "name": "fn-openwrt-manager",
+      "display_name": "iStore 路由管理",
+      "description": "集中查看和管理局域网内的 OpenWrt 与 iStoreOS 路由器",
+      "source_url": "https://github.com/HWYWL/fn-openwrt-manager/releases",
+      "github_repo": "HWYWL/fn-openwrt-manager",
+      "latest_version": "1.3.1",
+      "updated_at": "2026-11-13T02:26:47Z"
+    },
+    {
+      "name": "storage-health",
+      "display_name": "存储健康",
+      "description": "集中查看 NAS 磁盘、SSD、NVMe 与 eMMC 的健康状态",
+      "source_url": "https://github.com/HWYWL/Storage-Health/releases",
+      "github_repo": "HWYWL/Storage-Health",
+      "latest_version": "1.0.4",
+      "updated_at": "2026-12-11T06:58:59Z"
+    },
+    {
+      "name": "open-games",
+      "display_name": "游戏集合",
+      "description": "从飞牛桌面打开网页游戏库，部分游戏仅供非商业使用",
+      "source_url": "https://github.com/HWYWL/Open-Games/releases",
+      "github_repo": "HWYWL/Open-Games",
+      "latest_version": "1.4.4",
+      "updated_at": "2026-11-20T03:48:30Z"
     }
   ]
 }

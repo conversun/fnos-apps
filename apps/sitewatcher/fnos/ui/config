@@ -1,0 +1,14 @@
+{
+    ".url": {
+        "sitewatcher.Application": {
+            "title": "SiteWatcher",
+            "desc": "网站可用性监控",
+            "icon": "images/{0}.png",
+            "type": "url",
+            "port": "8080",
+            "protocol": "http",
+            "url": "/",
+            "allUsers": true
+        }
+    }
+}
