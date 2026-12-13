@@ -11,6 +11,22 @@
                     { "required": true, "message": "Please enter the port number" },
                     { "pattern": "^[0-9]+$", "message": "Port must be a number" }
                 ]
+            },
+            {
+                "type": "tips",
+                "helpText": "请填写 NAS 上的绝对路径，下载目录应与下载工具实际使用的目录一致。留空时，分别使用应用私有数据目录下的 <code>media</code> 和 <code>downloads</code>。<br>如果之前在 Docker 界面修改过挂载路径，请在此填入原来的 NAS 路径并保存，后续升级会沿用保存的设置。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_media_dir",
+                "label": "媒体库目录（电影/剧集）",
+                "placeholder": "/vol1/media"
+            },
+            {
+                "type": "text",
+                "field": "wizard_download_dir",
+                "label": "下载目录（与下载工具保持一致）",
+                "placeholder": "/vol1/downloads"
             }
         ]
     }

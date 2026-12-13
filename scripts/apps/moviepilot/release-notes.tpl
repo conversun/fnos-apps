@@ -11,7 +11,9 @@
 - 基于 Docker 容器运行，需要 fnOS Docker 环境
 - 平台: fnOS
 - 默认端口: 3000
-- 首次启动通过 Web UI 配置${REVISION_NOTE}
+- 首次启动通过 Web UI 配置
+- 如果你曾从 Docker 界面修改目录，在飞牛的 MoviePilot 应用设置中填入原来的 NAS 路径并保存。
+- 已安装同基础版本的用户可等下一上游版本再升级，并保留应用数据。
 ${CHANGELOG}
 **国内镜像**:
 - [${FILE_PREFIX}_${FPK_VERSION}_x86.fpk](https://ghfast.top/https://github.com/conversun/fnos-apps/releases/download/${RELEASE_TAG}/${FILE_PREFIX}_${FPK_VERSION}_x86.fpk)
