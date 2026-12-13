@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T19:25:32Z",
+  "generated_at": "2026-12-13T20:04:46Z",
   "source": {
     "name": "conversun/fnos-apps",
     "url": "https://github.com/conversun/fnos-apps"
@@ -1126,9 +1126,9 @@
       "file_prefix": "fnos-apps-store",
       "display_name": "fnOS Apps",
       "description": "fnOS第三方应用中心，支持一键安装、更新和卸载来自conversun/fnos-apps的所有应用。",
-      "version": "1.9.14",
-      "fpk_version": "1.9.14",
-      "release_tag": "fnos-apps-store/v1.9.14",
+      "version": "1.9.15",
+      "fpk_version": "1.9.15",
+      "release_tag": "fnos-apps-store/v1.9.15",
       "service_port": 0,
       "homepage_url": "https://github.com/conversun/fnos-store",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/fnos-apps-store/fnos/ICON_256.PNG",
@@ -1136,7 +1136,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-13T19:25:13Z",
+      "updated_at": "2026-12-13T20:04:26Z",
       "download_count": 13719,
       "app_type": "native",
       "category": "store"
@@ -3591,7 +3591,7 @@
         "x86"
       ],
       "updated_at": "2026-12-13T18:38:53Z",
-      "download_count": 1,
+      "download_count": 20,
       "app_type": "native",
       "category": "system",
       "post_install_note": "从飞牛桌面打开随言记账，首次设置管理员密码和模型服务；需安装官方 Python 3.12 与 Node.js v22。"
@@ -3675,7 +3675,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:22Z",
-      "download_count": 204,
+      "download_count": 217,
       "app_type": "docker",
       "category": "system"
     },
