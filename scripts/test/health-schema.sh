@@ -16,6 +16,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=./lib.sh
 source "$SCRIPT_DIR/lib.sh"
+# shellcheck source=../lib/service-port.sh
+source "$SCRIPT_DIR/../lib/service-port.sh"
 
 require_cmd jq "install jq via apt / brew"
 
@@ -68,16 +70,26 @@ validate_one() {
 
     # 3. Type-specific port resolution.
     if _in "$type" "${DEFAULT_PROBE_PORT_REQUIRED_TYPES[@]}"; then
-        local override_port manifest_port effective_port
-        override_port="$(jq -r '.port // ""' <"$health")"
-        manifest_port="$(manifest_get "$manifest" service_port)"
-        effective_port="${override_port:-$manifest_port}"
+        local effective_port port_spec port_number
+        effective_port="$(jq -r '.port // ""' <"$health")"
         if [ -z "$effective_port" ]; then
-            fail "$slug: type=$type requires .port or manifest.service_port (both empty)"
+            port_spec="$(manifest_service_port "$manifest")"
+            if [ -n "$port_spec" ]; then
+                if ! effective_port="$(service_port_primary "$port_spec")"; then
+                    fail "$slug: manifest.service_port='$port_spec' 无效"
+                    return 1
+                fi
+                if [[ "$effective_port" == '${'* ]]; then
+                    effective_port="$(metadata_default_port "$(scripts_app_dir "$slug")/meta.env")"
+                fi
+            fi
+        fi
+        if [ -z "$effective_port" ]; then
+            fail "$slug: type=$type 缺少健康检查端口，请设置 .port 或主端口默认值"
             return 1
         fi
-        if ! [[ "$effective_port" =~ ^[0-9]+$ ]] || [ "$effective_port" -lt 1 ] || [ "$effective_port" -gt 65535 ]; then
-            fail "$slug: effective port '$effective_port' is not a valid 1-65535 value"
+        if ! port_number="$(normalize_port_number "$effective_port")" || [ "$port_number" = 0 ]; then
+            fail "$slug: 健康检查端口 '$effective_port' 必须在 1–65535 范围内"
             return 1
         fi
     fi

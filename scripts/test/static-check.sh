@@ -20,6 +20,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=./lib.sh
 source "$SCRIPT_DIR/lib.sh"
+# shellcheck source=../lib/service-port.sh
+source "$SCRIPT_DIR/../lib/service-port.sh"
 
 require_cmd jq "install jq via apt / brew"
 
@@ -111,16 +113,26 @@ check_manifest_keys() {
     pass "$slug: manifest keys complete"
 }
 
+supports_service_port_spec() {
+    # Compare the numeric version components, allowing leading zeroes.
+    awk -F. '
+        /^[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)*$/ {
+            supported = $1 > 1 || ($1 == 1 && $2 > 2) || ($1 == 1 && $2 == 2 && $3 >= 1200)
+        }
+        END { exit !supported }
+    ' <<<"$1"
+}
+
 check_manifest_values() {
     local slug="$1"
     local manifest
     manifest="$(app_dir "$slug")/fnos/manifest"
     [ -f "$manifest" ] || return 0
 
-    local platform source port appname
+    local platform source port primary_port appname
     platform="$(manifest_get "$manifest" platform)"
     source="$(manifest_get "$manifest" source)"
-    port="$(manifest_get "$manifest" service_port)"
+    port="$(manifest_service_port "$manifest")"
     appname="$(manifest_get "$manifest" appname)"
 
     local ok=1
@@ -136,10 +148,13 @@ check_manifest_values() {
     fi
 
     if [ -n "$port" ]; then
-        if [ "$port" = "0" ] && ! is_service_app "$slug"; then
-            :
-        elif ! [[ "$port" =~ ^[0-9]+$ ]] || [ "$port" -lt 1 ] || [ "$port" -gt 65535 ]; then
-            fail "$slug: manifest.service_port='$port' is not a valid port"
+        if ! primary_port="$(service_port_primary "$port")" ||
+            { [ "$primary_port" = 0 ] && is_service_app "$slug"; }; then
+            fail "$slug: manifest.service_port='$port' 无效"
+            ok=0
+        elif [[ "$port" == *,* || "$primary_port" == '${'* ]] &&
+            ! supports_service_port_spec "$(manifest_get "$manifest" os_min_version)"; then
+            fail "$slug: 多端口或向导变量需要 os_min_version >= 1.2.1200"
             ok=0
         fi
     fi
@@ -166,8 +181,11 @@ check_ui_port_matches() {
     d="$(app_dir "$slug")"
     local ui_config="$d/fnos/ui/config"
     [ -f "$ui_config" ] || return 0
-    local manifest_port ui_port
-    manifest_port="$(manifest_get "$d/fnos/manifest" service_port)"
+    local manifest_port default_port=""
+    manifest_port="$(service_port_primary "$(manifest_service_port "$d/fnos/manifest")")" || true
+    if [[ "$manifest_port" == '${'* ]]; then
+        default_port="$(normalize_port_number "$(metadata_default_port "$(scripts_app_dir "$slug")/meta.env")")" || true
+    fi
     if ! jq -e . <"$ui_config" >/dev/null 2>&1; then
         fail "$slug: ui/config is not valid JSON"
         return 1
@@ -177,13 +195,13 @@ check_ui_port_matches() {
     if [ -z "$ui_ports" ]; then
         return 0
     fi
-    if printf '%s\n' "$ui_ports" | grep -qx "$manifest_port"; then
-        pass "$slug: ui/config exposes manifest.service_port ($manifest_port)"
+    if grep -Fxq -e "$manifest_port" -e "${default_port:-$manifest_port}" <<<"$ui_ports"; then
+        pass "$slug: ui/config 包含主端口 (${default_port:-$manifest_port})"
         return 0
     fi
     local distinct
     distinct="$(printf '%s\n' "$ui_ports" | sort -u | paste -sd, -)"
-    warn "$slug: ui/config ports=[$distinct] do not include manifest.service_port='$manifest_port' — verify if this is a multi-port app (legitimate) or a mismatch"
+    warn "$slug: ui/config 端口 [$distinct] 未包含主端口 '${default_port:-$manifest_port}'，请核对多端口入口配置"
 }
 
 check_scripts_contract() {
@@ -219,26 +237,33 @@ check_meta_env() {
         return 1
     fi
 
-    local file_prefix release_title default_port homepage_url
+    local file_prefix release_title default_port default_port_number="" homepage_url
     file_prefix="$(grep -E '^FILE_PREFIX=' "$meta" | head -1 | cut -d= -f2- | tr -d '"' || true)"
     release_title="$(grep -E '^RELEASE_TITLE=' "$meta" | head -1 | cut -d= -f2- | tr -d '"' || true)"
-    default_port="$(grep -E '^DEFAULT_PORT=' "$meta" | head -1 | cut -d= -f2- | tr -d '"' || true)"
+    default_port="$(metadata_default_port "$meta")"
     homepage_url="$(grep -E '^HOMEPAGE_URL=' "$meta" | head -1 | cut -d= -f2- | tr -d '"' || true)"
 
     local ok=1
     [ -n "$file_prefix" ]   || { fail "$slug: meta.env missing FILE_PREFIX"; ok=0; }
     [ -n "$release_title" ] || { fail "$slug: meta.env missing RELEASE_TITLE"; ok=0; }
-    [ -n "$default_port" ]  || { fail "$slug: meta.env missing DEFAULT_PORT"; ok=0; }
+    if [ -z "$default_port" ]; then
+        fail "$slug: meta.env 缺少 DEFAULT_PORT"
+        ok=0
+    elif ! default_port_number="$(normalize_port_number "$default_port")"; then
+        fail "$slug: meta.env DEFAULT_PORT='$default_port' 无效"
+        ok=0
+    fi
 
     if [ "$homepage_url" = "TODO" ]; then
         fail "$slug: meta.env HOMEPAGE_URL is still 'TODO' (left from scaffold)"
         ok=0
     fi
 
-    local manifest_port
-    manifest_port="$(manifest_get "$(app_dir "$slug")/fnos/manifest" service_port)"
-    if [ -n "$default_port" ] && [ -n "$manifest_port" ] && [ "$default_port" != "$manifest_port" ]; then
-        fail "$slug: meta.env DEFAULT_PORT='$default_port' != manifest.service_port='$manifest_port'"
+    local primary_port
+    if [ -n "$default_port_number" ] &&
+        primary_port="$(service_port_primary "$(manifest_service_port "$(app_dir "$slug")/fnos/manifest")")" &&
+        [[ "$primary_port" != '${'* ]] && [ "$default_port_number" != "$primary_port" ]; then
+        fail "$slug: meta.env DEFAULT_PORT='$default_port' 与 manifest 主端口 '$primary_port' 不一致"
         ok=0
     fi
 

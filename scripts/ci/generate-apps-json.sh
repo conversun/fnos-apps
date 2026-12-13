@@ -7,6 +7,9 @@ REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 REPO="conversun/fnos-apps"
 OUTPUT="${REPO_ROOT}/apps.json"
 
+# shellcheck source=../lib/service-port.sh
+source "${REPO_ROOT}/scripts/lib/service-port.sh"
+
 command -v jq >/dev/null 2>&1 || { echo "[ERROR] jq is required" >&2; exit 1; }
 command -v gh >/dev/null 2>&1 || { echo "[ERROR] gh CLI is required" >&2; exit 1; }
 
@@ -54,9 +57,27 @@ for app_dir in "${REPO_ROOT}"/scripts/apps/*/; do
   appname=$(parse_manifest "$manifest" "appname")
   display_name=$(parse_manifest "$manifest" "display_name")
   desc=$(parse_manifest "$manifest" "desc")
-  service_port=$(parse_manifest "$manifest" "service_port")
+  port_spec=$(manifest_service_port "$manifest")
 
-  service_port="${service_port:-$DEFAULT_PORT}"
+  service_port=""
+  service_port_spec=""
+  if primary_port=$(service_port_primary "$port_spec"); then
+    if [[ "$port_spec" == *,* || "$primary_port" == '${'* ]]; then
+      service_port_spec="$port_spec"
+    fi
+    if [[ "$primary_port" != '${'* ]]; then
+      service_port="$primary_port"
+    fi
+  elif [ -n "$port_spec" ]; then
+    printf '[WARN] %s 的 service_port=%q 无效，使用默认端口\n' "$slug" "$port_spec" >&2
+  fi
+
+  if [ -z "$service_port" ] && ! service_port=$(normalize_port_number "$DEFAULT_PORT"); then
+    if [ -n "$DEFAULT_PORT" ]; then
+      printf '[WARN] %s 的 DEFAULT_PORT=%q 无效，使用 0\n' "$slug" "$DEFAULT_PORT" >&2
+    fi
+    service_port=0
+  fi
 
   if [ -z "$HOMEPAGE_URL" ]; then
     HOMEPAGE_URL=$(parse_manifest "$manifest" "maintainer_url")
@@ -115,6 +136,7 @@ for app_dir in "${REPO_ROOT}"/scripts/apps/*/; do
     --arg fpk_version "$fpk_version" \
     --arg release_tag "$release_tag" \
     --argjson service_port "$service_port" \
+    --arg service_port_spec "$service_port_spec" \
     --arg homepage_url "$HOMEPAGE_URL" \
     --arg icon_url "$icon_url" \
     --arg updated_at "$updated_at" \
@@ -140,7 +162,8 @@ for app_dir in "${REPO_ROOT}"/scripts/apps/*/; do
       download_count: $download_count,
       app_type: $app_type,
       category: $category
-    } + (if $post_install_note != "" then {post_install_note: $post_install_note} else {} end)')
+    } + (if $service_port_spec != "" then {service_port_spec: $service_port_spec} else {} end)
+      + (if $post_install_note != "" then {post_install_note: $post_install_note} else {} end)')
 
   APPS_JSON=$(echo "$APPS_JSON" | jq --argjson app "$app_obj" '. + [$app]')
   echo "  ✓ ${slug} → ${release_tag}"
