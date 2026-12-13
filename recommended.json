@@ -78,8 +78,8 @@
       "description": "硬盘 S.M.A.R.T. 健康数据采集器，配合 Scrutiny 面板使用",
       "source_url": "https://github.com/jianyun8023/fnos-scrutiny-collector/releases",
       "github_repo": "jianyun8023/fnos-scrutiny-collector",
-      "latest_version": "1.80.6",
-      "updated_at": "2026-12-06T02:37:30Z"
+      "latest_version": "1.80.7",
+      "updated_at": "2026-12-12T11:23:21Z"
     },
     {
       "name": "fn-fan",
@@ -132,8 +132,8 @@
       "description": "轻量级 BT 下载客户端，ARM64 架构专用原生包",
       "source_url": "https://github.com/sushazhi/fnos-transmission/releases",
       "github_repo": "sushazhi/fnos-transmission",
-      "latest_version": "4.1.4.0",
-      "updated_at": "2026-10-26T14:15:34Z"
+      "latest_version": "4.1.4-2",
+      "updated_at": "2026-12-12T13:30:39Z"
     },
     {
       "name": "xunlei-arm",
