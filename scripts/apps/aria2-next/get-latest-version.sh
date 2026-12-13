@@ -1,18 +1,20 @@
 #!/bin/bash
 set -euo pipefail
 
-INPUT_VERSION="${1:-}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=../../lib/gh-api.sh
+source "$SCRIPT_DIR/../../lib/gh-api.sh"
 
-TAG=$(curl -sL "https://api.github.com/repos/AnInsomniacy/aria2-next/releases/latest" | \
-  jq -r '.tag_name')
+INPUT_VERSION="${1:-}"
 
 if [ -n "$INPUT_VERSION" ]; then
   VERSION="$INPUT_VERSION"
 else
-  VERSION=$(echo "$TAG" | sed 's/^v//')
+  TAG=$(gh_latest_tag "AnInsomniacy/aria2-next") || { echo "Failed to resolve version for aria2-next" >&2; exit 1; }
+  VERSION="${TAG#v}"
 fi
 
-[ -z "$VERSION" ] && { echo "Failed to resolve version for aria2-next" >&2; exit 1; }
+[ -z "$VERSION" ] || [ "$VERSION" = "null" ] && { echo "Failed to resolve version for aria2-next" >&2; exit 1; }
 
 echo "VERSION=$VERSION"
 

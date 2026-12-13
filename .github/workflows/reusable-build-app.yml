@@ -100,6 +100,8 @@ jobs:
     needs: check-version
     if: needs.check-version.outputs.should_build == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     strategy:
       fail-fast: true
       matrix:
@@ -174,6 +176,7 @@ jobs:
             ls -lh "${FPK_FINAL}"
           fi
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ needs.check-version.outputs.version }}
           FPK_VERSION: ${{ needs.check-version.outputs.fpk_version }}
           FULL_VERSION: ${{ needs.check-version.outputs.full_version }}

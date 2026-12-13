@@ -2,22 +2,23 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=./meta.env
+source "$SCRIPT_DIR/meta.env"
 # shellcheck source=../../lib/gh-api.sh
 source "$SCRIPT_DIR/../../lib/gh-api.sh"
 
-INPUT_VERSION="${1:-}"
-
-if [ -n "$INPUT_VERSION" ]; then
-  VERSION="$INPUT_VERSION"
-else
-  TAG=$(gh_latest_tag "MisiteQ/fnmonitor") || { echo "Failed to resolve version for fnmonitor" >&2; exit 1; }
-  VERSION=$(echo "$TAG" | sed 's/^v//')
+UPSTREAM_TAG="${1:-}"
+if [ -z "$UPSTREAM_TAG" ]; then
+  UPSTREAM_TAG="$(gh_latest_tag "$UPSTREAM_REPO")" || { echo "无法获取 fnmonitor 最新版本" >&2; exit 1; }
 fi
+VERSION="${UPSTREAM_TAG#v}"
 
-[ -z "$VERSION" ] || [ "$VERSION" = "null" ] && { echo "Failed to resolve version for fnmonitor" >&2; exit 1; }
+[[ "$VERSION" =~ ^[0-9][0-9A-Za-z.+-]*$ ]] || { echo "无效的 fnmonitor 版本: $UPSTREAM_TAG" >&2; exit 1; }
 
 echo "VERSION=$VERSION"
+echo "UPSTREAM_TAG=$UPSTREAM_TAG"
 
 if [ -n "${GITHUB_OUTPUT:-}" ]; then
   echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+  echo "upstream_tag=$UPSTREAM_TAG" >> "$GITHUB_OUTPUT"
 fi
