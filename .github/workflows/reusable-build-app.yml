@@ -192,6 +192,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: fpk-${{ inputs.app }}-${{ matrix.arch }}
+          if-no-files-found: error
           path: ${{ needs.check-version.outputs.file_prefix }}_${{ needs.check-version.outputs.fpk_version }}_${{ matrix.manifest_platform }}.fpk
           retention-days: 1
 
@@ -241,62 +242,32 @@ jobs:
           export VERSION FPK_VERSION FULL_VERSION UPSTREAM_TAG RELEASE_TAG FILE_PREFIX REVISION_NOTE CHANGELOG DEFAULT_PORT
           NOTES=$(envsubst < "scripts/apps/${APP}/release-notes.tpl")
 
-          gh release create "$RELEASE_TAG" \
-            --title "${TITLE_PREFIX} ${VERSION} for fnOS" \
-            --notes "$NOTES" \
-            artifacts/fpk-${APP}-*/*.fpk
+          packages=()
+          matrix=$(jq -r '.[] | [.arch, .manifest_platform] | @tsv' <<<"$ARCH_MATRIX")
+          while read -r arch platform; do
+            packages+=("artifacts/fpk-${APP}-${arch}/${FILE_PREFIX}_${FPK_VERSION}_${platform}.fpk")
+          done <<<"$matrix"
+          bash scripts/ci/publish-fpks.sh "$RELEASE_TAG" \
+            "${TITLE_PREFIX} ${VERSION} for fnOS" "$NOTES" "${packages[@]}"
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Cleanup old revisions
-        run: |
-          APP="${{ inputs.app }}"
-          RELEASE_TAG="${{ needs.check-version.outputs.release_tag }}"
-          VERSION="${{ needs.check-version.outputs.version }}"
-          BASE_TAG="${APP}/v${VERSION}"
-
-          OLD_TAGS=$(gh release list --repo "${{ github.repository }}" --limit 1000 --json tagName \
-            | jq -r --arg base "$BASE_TAG" --arg current "$RELEASE_TAG" \
-              '.[] | select((.tagName == $base or (.tagName | startswith($base + "-r"))) and .tagName != $current) | .tagName')
-
-          if [ -z "$OLD_TAGS" ]; then
-            echo "No old revisions to clean up"
-          else
-            for tag in $OLD_TAGS; do
-              echo "Deleting old revision: $tag"
-              gh release delete "$tag" --yes --cleanup-tag || true
-            done
-          fi
-        env:
+          ARCH_MATRIX: ${{ needs.check-version.outputs.arch_matrix }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Cleanup old versions
+        continue-on-error: true
+        shell: bash
         run: |
           APP="${{ inputs.app }}"
-          MAX_VERSIONS=3
-
-          # Get all releases for this app
-          RELEASES=$(gh release list --repo "${{ github.repository }}" --limit 1000 \
-            --json tagName,publishedAt \
-            | jq --arg prefix "${APP}/v" \
-              '[.[] | select(.tagName | startswith($prefix))]')
-
-          # Group by upstream version (strip -rN), keep only latest MAX_VERSIONS
-          TAGS_TO_DELETE=$(echo "$RELEASES" | jq -r --argjson max "$MAX_VERSIONS" '
-            map(. + {base_version: (.tagName | sub("-r[0-9]+$"; ""))})
-            | group_by(.base_version)
-            | map({latest: (map(.publishedAt) | sort | last), tags: map(.tagName)})
-            | sort_by(.latest) | reverse
-            | .[$max:]
-            | map(.tags[]) | .[]
-          ')
+          TAGS_TO_DELETE=$(gh api 'repos/{owner}/{repo}/releases?per_page=100' --paginate \
+            | jq -sr --arg prefix "${APP}/v" --argjson cutoff "$(($(date +%s) - 48*3600))" \
+              -f scripts/ci/expired-releases.jq)
 
           if [ -z "$TAGS_TO_DELETE" ]; then
-            echo "No old versions to clean up (keeping up to $MAX_VERSIONS upstream versions)"
+            echo "No expired releases"
           else
             for tag in $TAGS_TO_DELETE; do
               echo "Deleting old version: $tag"
-              gh release delete "$tag" --yes --cleanup-tag || true
+              gh release delete "$tag" --yes --cleanup-tag || echo "::warning::Failed to remove $tag"
             done
           fi
         env:

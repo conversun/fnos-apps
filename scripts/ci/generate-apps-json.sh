@@ -19,10 +19,9 @@ parse_manifest() {
 }
 
 echo "Fetching release list from ${REPO}..."
-ALL_RELEASES=$(gh release list --repo "$REPO" --limit 1000 --json tagName,publishedAt)
-
-echo "Fetching download statistics..."
-DOWNLOAD_DATA=$(gh api "repos/${REPO}/releases" --paginate | jq '[.[] | {tag: .tag_name, downloads: ([.assets[].download_count] | add // 0)}]')
+ALL_RELEASES=$(gh api "repos/${REPO}/releases?per_page=100" --paginate |
+  jq -s '[.[][] | select(.draft == false and .published_at != null)
+    | {tagName: .tag_name, publishedAt: .published_at, downloads: ([.assets[].download_count] | add // 0)}] | unique_by(.tagName)')
 
 NOW=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 
@@ -97,9 +96,9 @@ for app_dir in "${REPO_ROOT}"/scripts/apps/*/; do
   release_tag=$(echo "$latest_release" | jq -r '.tagName')
   updated_at=$(echo "$latest_release" | jq -r '.publishedAt')
 
-  github_count=$(echo "$DOWNLOAD_DATA" | jq \
+  github_count=$(echo "$ALL_RELEASES" | jq \
     --arg prefix "${slug}/" \
-    '[.[] | select(.tag | startswith($prefix)) | .downloads] | add // 0')
+    '[.[] | select(.tagName | startswith($prefix)) | .downloads] | add // 0')
 
   existing_count=0
   if [ -n "$EXISTING_APPS_JSON" ]; then

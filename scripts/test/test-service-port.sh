@@ -84,11 +84,11 @@ jq -Rn '[inputs | split("|") | {slug: .[0], service_port: (.[4] | tonumber)}
 
 gh() {
     case "$1 $2" in
-        "release list")
-            jq 'map({tagName: (.slug + "/v1.2.3-r2"), publishedAt: "2026-01-02T00:00:00Z"})' "$PORT_TEST_CASES"
-            ;;
-        "api repos/conversun/fnos-apps/releases")
-            jq 'map({tag_name: (.slug + "/v1.2.3-r2"), assets: [{download_count: 3}]})' "$PORT_TEST_CASES"
+        "api repos/conversun/fnos-apps/releases?per_page=100")
+            [ "$3" = --paginate ] || return 98
+            jq 'map({tag_name: (.slug + "/v1.2.3-r3"), draft: true, published_at: null, assets: []}),
+                map({tag_name: (.slug + "/v1.2.3-r2"), draft: false, published_at: "2026-01-02T00:00:00Z", assets: [{download_count: 3}]}),
+                map({tag_name: (.slug + "/v1.2.3"), draft: false, published_at: "2026-01-01T00:00:00Z", assets: [{download_count: 2}]})' "$PORT_TEST_CASES"
             ;;
         *) return 99 ;;
     esac
@@ -100,6 +100,7 @@ printf '{"schema_version":1,"apps":[{"slug":"legacy","service_port":8080,"downlo
 bash "$sandbox/scripts/ci/generate-apps-json.sh"
 jq -e --slurpfile expected "$PORT_TEST_CASES" '
     .schema_version == 1 and .source.name == "conversun/fnos-apps" and
+    (all(.apps[] | select(.slug != "legacy"); .download_count == 5 and .fpk_version == "1.2.3-r2")) and
     (all(.apps[]; (.service_port | type) == "number")) and
     ([.apps[] | {slug, service_port} +
         (if has("service_port_spec") then {service_port_spec} else {} end)] == $expected[0]) and

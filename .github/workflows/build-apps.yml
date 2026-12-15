@@ -16,6 +16,9 @@ on:
       - '!scripts/ci/generate-apps-json.sh'
       # Release-tag policy has focused tests and does not rebuild app payloads.
       - '!scripts/ci/resolve-release-tag.sh'
+      # Release verification does not change FPK payloads.
+      - '!scripts/ci/publish-fpks.sh'
+      - '!scripts/ci/expired-releases.jq'
       - '!**/*.md'
   schedule:
     - cron: '0 8 * * *'
@@ -95,7 +98,7 @@ jobs:
               CHANGED=$(git diff --name-only "$BEFORE" "${{ github.sha }}" 2>/dev/null || true)
               # Payload helpers affect every app. Release-tag policy alone
               # changes release naming, so rebuild only changed apps for it.
-              if echo "$CHANGED" | grep -vFx 'scripts/ci/resolve-release-tag.sh' \
+              if echo "$CHANGED" | grep -vE '^scripts/ci/((resolve-release-tag|generate-apps-json|publish-fpks)\.sh|expired-releases\.jq)$' \
                 | grep -qE '^(shared/|scripts/build-fpk\.sh$|scripts/ci/)'; then
                 MATRIX=$(all_apps)
               else
