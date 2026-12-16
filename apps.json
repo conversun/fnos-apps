@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T08:03:24Z",
+  "generated_at": "2026-12-16T08:03:45Z",
   "source": {
     "name": "conversun/fnos-apps",
     "url": "https://github.com/conversun/fnos-apps"
@@ -747,9 +747,9 @@
       "file_prefix": "dsh",
       "display_name": "DeepSeek Harness",
       "description": "DeepSeek 官方 Agent 浏览器 UI 飞牛常驻应用，内置离线依赖与管理面板（官方 iframe FPK 直通）。",
-      "version": "0.3.0-rc.2",
-      "fpk_version": "0.3.0-rc.2",
-      "release_tag": "deepseek-harness/v0.3.0-rc.2",
+      "version": "0.3.0-rc.2.1",
+      "fpk_version": "0.3.0-rc.2.1",
+      "release_tag": "deepseek-harness/v0.3.0-rc.2.1",
       "service_port": 28000,
       "homepage_url": "https://github.com/techysy/deepseek-harness-fnos",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/deepseek-harness/fnos/ICON_256.PNG",
@@ -757,7 +757,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-15T08:03:21Z",
+      "updated_at": "2026-12-16T08:03:26Z",
       "download_count": 534,
       "app_type": "native",
       "category": "ai"
