@@ -69,8 +69,8 @@
       "description": "Grafana 官方数据采集代理，收集日志、指标和链路追踪数据",
       "source_url": "https://github.com/jianyun8023/fnos-alloy/releases",
       "github_repo": "jianyun8023/fnos-alloy",
-      "latest_version": "1.22.1",
-      "updated_at": "2026-12-10T09:52:35Z"
+      "latest_version": "1.23.0",
+      "updated_at": "2026-12-15T15:33:56Z"
     },
     {
       "name": "scrutiny-collector",
