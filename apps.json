@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T08:04:33Z",
+  "generated_at": "2026-12-17T08:05:13Z",
   "source": {
     "name": "conversun/fnos-apps",
     "url": "https://github.com/conversun/fnos-apps"
@@ -234,7 +234,7 @@
         "arm"
       ],
       "updated_at": "2026-12-16T08:02:50Z",
-      "download_count": 4805,
+      "download_count": 4819,
       "app_type": "docker",
       "category": "ai"
     },
@@ -527,7 +527,7 @@
         "arm"
       ],
       "updated_at": "2026-12-16T08:02:57Z",
-      "download_count": 4800,
+      "download_count": 4814,
       "app_type": "docker",
       "category": "system"
     },
@@ -611,7 +611,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:42:52Z",
-      "download_count": 7896,
+      "download_count": 7901,
       "app_type": "docker",
       "category": "system"
     },
@@ -737,7 +737,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:56Z",
-      "download_count": 13028,
+      "download_count": 13072,
       "app_type": "native",
       "category": "system"
     },
@@ -2184,7 +2184,7 @@
         "x86"
       ],
       "updated_at": "2026-12-13T18:44:12Z",
-      "download_count": 1045,
+      "download_count": 1049,
       "app_type": "docker",
       "category": "media"
     },
@@ -2268,7 +2268,7 @@
         "arm"
       ],
       "updated_at": "2026-12-14T08:02:48Z",
-      "download_count": 3840,
+      "download_count": 3855,
       "app_type": "docker",
       "category": "download"
     },
@@ -3108,7 +3108,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:51Z",
-      "download_count": 1371,
+      "download_count": 1378,
       "app_type": "native",
       "category": "system"
     },
@@ -3445,7 +3445,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:19Z",
-      "download_count": 5814,
+      "download_count": 5821,
       "app_type": "docker",
       "category": "content"
     },
