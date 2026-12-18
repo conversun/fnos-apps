@@ -1,0 +1,21 @@
+[
+    {
+        "stepTitle": "SakuraMedia 设置",
+        "items": [
+            {
+                "type": "tips",
+                "helpText": "首次启动默认账号密码为 <b>account / account</b>，请在登录后第一时间前往「系统设置 → 账号安全」修改。<br>配套五端原生客户端请前往 <a href=\"https://github.com/tinypinglite/sakuramedia/releases/latest\" target=\"_blank\">GitHub Releases</a> 下载；纯 115 / 光鸭网盘用户可保持默认挂载路径。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_media_path",
+                "label": "宿主机媒体父目录（挂载至 /mnt）",
+                "initValue": "/vol1",
+                "rules": [
+                    { "required": true, "message": "请填写宿主机存在的绝对路径，如 /vol1" },
+                    { "pattern": "^/.*", "message": "必须为绝对路径" }
+                ]
+            }
+        ]
+    }
+]

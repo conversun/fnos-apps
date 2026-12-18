@@ -1,0 +1,25 @@
+{
+    "port-config": {
+        "protocol-file": "SakuraMedia.sc"
+    },
+    "data-share": {
+        "shares": [
+            {
+                "name": "SakuraMedia",
+                "permission": {
+                    "rw": [
+                        "sakuramedia"
+                    ]
+                }
+            }
+        ]
+    },
+    "docker-project": {
+        "projects": [
+            {
+                "name": "sakuramedia",
+                "path": "docker"
+            }
+        ]
+    }
+}

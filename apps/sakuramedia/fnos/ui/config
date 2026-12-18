@@ -1,0 +1,14 @@
+{
+    ".url": {
+        "sakuramedia.Application": {
+            "title": "SakuraMedia",
+            "desc": "SakuraMedia 后端服务",
+            "icon": "images/{0}.png",
+            "type": "url",
+            "port": "38000",
+            "protocol": "http",
+            "url": "/",
+            "allUsers": true
+        }
+    }
+}
