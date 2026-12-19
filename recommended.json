@@ -132,8 +132,8 @@
       "description": "轻量级 BT 下载客户端，ARM64 架构专用原生包",
       "source_url": "https://github.com/sushazhi/fnos-transmission/releases",
       "github_repo": "sushazhi/fnos-transmission",
-      "latest_version": "4.1.4-2",
-      "updated_at": "2026-12-12T13:30:39Z"
+      "latest_version": "4.1.5-0",
+      "updated_at": "2026-12-18T14:21:43Z"
     },
     {
       "name": "xunlei-arm",
@@ -195,8 +195,8 @@
       "description": "原生 OpenCode Web 服务，支持飞牛桌面窗口与独立应用用户",
       "source_url": "https://github.com/HANSHOJIN/FN-OPENCODE/releases",
       "github_repo": "HANSHOJIN/FN-OPENCODE",
-      "latest_version": "2.4.3-1",
-      "updated_at": "2026-11-30T06:10:55Z"
+      "latest_version": "2.6.3-1",
+      "updated_at": "2026-12-18T09:08:26Z"
     },
     {
       "name": "quarkdrive",
