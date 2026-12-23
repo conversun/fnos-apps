@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T08:05:57Z",
+  "generated_at": "2026-12-23T08:05:58Z",
   "source": {
     "name": "conversun/fnos-apps",
     "url": "https://github.com/conversun/fnos-apps"
@@ -23,7 +23,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:34Z",
-      "download_count": 5644,
+      "download_count": 6299,
       "app_type": "native",
       "category": "system"
     },
@@ -44,7 +44,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:27Z",
-      "download_count": 7607,
+      "download_count": 8188,
       "app_type": "docker",
       "category": "system"
     },
@@ -107,7 +107,7 @@
         "arm"
       ],
       "updated_at": "2026-12-18T08:03:59Z",
-      "download_count": 12530,
+      "download_count": 14342,
       "app_type": "native",
       "category": "download"
     },
@@ -117,9 +117,9 @@
       "file_prefix": "ani-rss",
       "display_name": "ANI-RSS",
       "description": "动漫 RSS 自动追番、订阅、下载和刮削工具，支持自动识别季数集数和重命名。默认用户名admin，密码admin。",
-      "version": "4.1.1",
-      "fpk_version": "4.1.1",
-      "release_tag": "ani-rss/v4.1.1",
+      "version": "4.1.2",
+      "fpk_version": "4.1.2",
+      "release_tag": "ani-rss/v4.1.2",
       "service_port": 7789,
       "homepage_url": "https://github.com/wushuo894/ani-rss",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/ani-rss/fnos/ICON_256.PNG",
@@ -127,7 +127,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-22T08:04:17Z",
+      "updated_at": "2026-12-23T08:04:36Z",
       "download_count": 3412,
       "app_type": "docker",
       "category": "content"
@@ -149,7 +149,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:42:47Z",
-      "download_count": 3416,
+      "download_count": 3856,
       "app_type": "docker",
       "category": "content",
       "post_install_note": "AppFlowy Cloud 需要配合 AppFlowy 客户端使用。"
@@ -192,7 +192,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:39Z",
-      "download_count": 10358,
+      "download_count": 10931,
       "app_type": "docker",
       "category": "ai"
     },
@@ -213,7 +213,7 @@
         "arm"
       ],
       "updated_at": "2026-12-15T08:02:48Z",
-      "download_count": 10782,
+      "download_count": 11926,
       "app_type": "docker",
       "category": "download"
     },
@@ -234,7 +234,7 @@
         "arm"
       ],
       "updated_at": "2026-12-16T08:02:50Z",
-      "download_count": 9643,
+      "download_count": 10758,
       "app_type": "docker",
       "category": "ai"
     },
@@ -244,9 +244,9 @@
       "file_prefix": "audiobookshelf",
       "display_name": "Audiobookshelf",
       "description": "自托管的有声书和播客服务器，支持多用户管理、进度同步和丰富的元数据管理。",
-      "version": "3.0.0",
-      "fpk_version": "3.0.0",
-      "release_tag": "audiobookshelf/v3.0.0",
+      "version": "3.0.1",
+      "fpk_version": "3.0.1",
+      "release_tag": "audiobookshelf/v3.0.1",
       "service_port": 13378,
       "homepage_url": "https://www.audiobookshelf.org",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/audiobookshelf/fnos/ICON_256.PNG",
@@ -254,7 +254,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-21T08:04:08Z",
+      "updated_at": "2026-12-23T08:04:32Z",
       "download_count": 10730,
       "app_type": "docker",
       "category": "content"
@@ -276,7 +276,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:35Z",
-      "download_count": 4181,
+      "download_count": 4667,
       "app_type": "docker",
       "category": "automation"
     },
@@ -297,7 +297,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:52Z",
-      "download_count": 4178,
+      "download_count": 4640,
       "app_type": "docker",
       "category": "automation"
     },
@@ -360,7 +360,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:13Z",
-      "download_count": 5185,
+      "download_count": 5743,
       "app_type": "docker",
       "category": "content"
     },
@@ -381,7 +381,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:01Z",
-      "download_count": 3608,
+      "download_count": 4055,
       "app_type": "docker",
       "category": ""
     },
@@ -402,7 +402,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:07Z",
-      "download_count": 12053,
+      "download_count": 12812,
       "app_type": "native",
       "category": "system"
     },
@@ -444,7 +444,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:37Z",
-      "download_count": 4744,
+      "download_count": 5329,
       "app_type": "native",
       "category": "automation"
     },
@@ -454,9 +454,9 @@
       "file_prefix": "chromium",
       "display_name": "Chromium",
       "description": "Chromium 浏览器的 Docker 容器版本，通过网页即可远程访问，内置中文字体支持。",
-      "version": "26.12.1",
-      "fpk_version": "26.12.1-r1",
-      "release_tag": "chromium/v26.12.1-r1",
+      "version": "26.12.2",
+      "fpk_version": "26.12.2",
+      "release_tag": "chromium/v26.12.2",
       "service_port": 5802,
       "homepage_url": "https://github.com/jlesage/docker-chromium",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/chromium/fnos/ICON_256.PNG",
@@ -464,8 +464,8 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-13T18:43:54Z",
-      "download_count": 9270,
+      "updated_at": "2026-12-23T08:04:37Z",
+      "download_count": 9623,
       "app_type": "docker",
       "category": "browser"
     },
@@ -506,7 +506,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:42Z",
-      "download_count": 21061,
+      "download_count": 22142,
       "app_type": "native",
       "category": "network"
     },
@@ -516,9 +516,9 @@
       "file_prefix": "clouddrive2",
       "display_name": "CloudDrive2",
       "description": "多网盘挂载与管理工具",
-      "version": "1.2.4",
-      "fpk_version": "1.2.4",
-      "release_tag": "clouddrive2/v1.2.4",
+      "version": "1.2.5",
+      "fpk_version": "1.2.5",
+      "release_tag": "clouddrive2/v1.2.5",
       "service_port": 19798,
       "homepage_url": "https://www.clouddrive2.com/",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/clouddrive2/fnos/ICON_256.PNG",
@@ -526,7 +526,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-16T08:02:57Z",
+      "updated_at": "2026-12-23T08:04:52Z",
       "download_count": 9802,
       "app_type": "docker",
       "category": "system"
@@ -569,7 +569,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:42:03Z",
-      "download_count": 4950,
+      "download_count": 5572,
       "app_type": "native",
       "category": "download"
     },
@@ -590,7 +590,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:41Z",
-      "download_count": 20984,
+      "download_count": 22040,
       "app_type": "native",
       "category": "download"
     },
@@ -611,7 +611,7 @@
         "arm"
       ],
       "updated_at": "2026-12-21T08:04:06Z",
-      "download_count": 9840,
+      "download_count": 10442,
       "app_type": "docker",
       "category": "system"
     },
@@ -632,7 +632,7 @@
         "arm"
       ],
       "updated_at": "2026-12-15T08:02:56Z",
-      "download_count": 12862,
+      "download_count": 13992,
       "app_type": "docker",
       "category": "ai"
     },
@@ -653,7 +653,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:34Z",
-      "download_count": 6863,
+      "download_count": 7399,
       "app_type": "docker",
       "category": "download"
     },
@@ -674,7 +674,7 @@
         "arm"
       ],
       "updated_at": "2026-12-16T08:02:58Z",
-      "download_count": 10787,
+      "download_count": 11980,
       "app_type": "docker",
       "category": "ai"
     },
@@ -716,7 +716,7 @@
         "arm"
       ],
       "updated_at": "2026-12-20T08:04:16Z",
-      "download_count": 12133,
+      "download_count": 13322,
       "app_type": "docker",
       "category": "content"
     },
@@ -737,7 +737,7 @@
         "arm"
       ],
       "updated_at": "2026-12-20T08:03:55Z",
-      "download_count": 16510,
+      "download_count": 17974,
       "app_type": "native",
       "category": "system"
     },
@@ -779,7 +779,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:38Z",
-      "download_count": 4398,
+      "download_count": 4895,
       "app_type": "docker",
       "category": "content"
     },
@@ -800,7 +800,7 @@
         "arm"
       ],
       "updated_at": "2026-12-19T08:03:56Z",
-      "download_count": 6154,
+      "download_count": 6257,
       "app_type": "docker",
       "category": "system"
     },
@@ -821,7 +821,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:44Z",
-      "download_count": 13889,
+      "download_count": 14413,
       "app_type": "docker",
       "category": "system"
     },
@@ -842,7 +842,7 @@
         "arm"
       ],
       "updated_at": "2026-12-18T08:03:57Z",
-      "download_count": 7892,
+      "download_count": 9271,
       "app_type": "native",
       "category": "network"
     },
@@ -863,7 +863,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:42:08Z",
-      "download_count": 3966,
+      "download_count": 4451,
       "app_type": "native",
       "category": "network"
     },
@@ -894,9 +894,9 @@
       "file_prefix": "ente",
       "display_name": "Ente",
       "description": "端到端加密照片备份和存储服务，Google Photos 的隐私替代方案。",
-      "version": "latest-2026.12.22",
-      "fpk_version": "latest-2026.12.22",
-      "release_tag": "ente/vlatest-2026.12.22",
+      "version": "latest-2026.12.23",
+      "fpk_version": "latest-2026.12.23",
+      "release_tag": "ente/vlatest-2026.12.23",
       "service_port": 8510,
       "homepage_url": "https://ente.io",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/ente/fnos/ICON_256.PNG",
@@ -904,7 +904,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-22T08:04:19Z",
+      "updated_at": "2026-12-23T08:04:34Z",
       "download_count": 3870,
       "app_type": "docker",
       "category": "media",
@@ -958,9 +958,9 @@
       "file_prefix": "feigram",
       "display_name": "Feigram",
       "description": "非官方 Telegram Web 客户端，支持多账号、聊天、媒体预览和下载缓存",
-      "version": "2.6.66",
-      "fpk_version": "2.6.66",
-      "release_tag": "feigram/v2.6.66",
+      "version": "2.6.73",
+      "fpk_version": "2.6.73",
+      "release_tag": "feigram/v2.6.73",
       "service_port": 3088,
       "homepage_url": "https://github.com/g-star1024/Feigram-Public",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/feigram/fnos/ICON_256.PNG",
@@ -968,7 +968,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-22T08:05:20Z",
+      "updated_at": "2026-12-23T08:05:09Z",
       "download_count": 8296,
       "app_type": "native",
       "category": "content"
@@ -990,7 +990,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:00Z",
-      "download_count": 4669,
+      "download_count": 5231,
       "app_type": "native",
       "category": "download"
     },
@@ -1011,7 +1011,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:17Z",
-      "download_count": 3408,
+      "download_count": 3882,
       "app_type": "docker",
       "category": "content"
     },
@@ -1021,9 +1021,9 @@
       "file_prefix": "firefox",
       "display_name": "Firefox",
       "description": "Firefox 浏览器的 Docker 容器版本，通过网页即可远程访问，内置中文字体支持。",
-      "version": "26.12.1",
-      "fpk_version": "26.12.1",
-      "release_tag": "firefox/v26.12.1",
+      "version": "26.12.2",
+      "fpk_version": "26.12.2",
+      "release_tag": "firefox/v26.12.2",
       "service_port": 5801,
       "homepage_url": "https://github.com/jlesage/docker-firefox",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/firefox/fnos/ICON_256.PNG",
@@ -1031,7 +1031,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-22T08:04:13Z",
+      "updated_at": "2026-12-23T08:04:37Z",
       "download_count": 9455,
       "app_type": "docker",
       "category": "browser"
@@ -1063,9 +1063,9 @@
       "file_prefix": "FnCal",
       "display_name": "FnCal",
       "description": "本地优先的日历应用，自带 CalDAV 服务与 MCP 接入，AI 写入先提案再审批（官方通用 FPK 直通）。",
-      "version": "1.0.24",
-      "fpk_version": "1.0.24",
-      "release_tag": "fncal/v1.0.24",
+      "version": "1.0.27",
+      "fpk_version": "1.0.27",
+      "release_tag": "fncal/v1.0.27",
       "service_port": 5280,
       "homepage_url": "https://github.com/PaulCAI1593/FnCal",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/fncal/fnos/ICON_256.PNG",
@@ -1073,7 +1073,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-22T08:04:59Z",
+      "updated_at": "2026-12-23T08:04:35Z",
       "download_count": 19460,
       "app_type": "native",
       "category": "content"
@@ -1095,7 +1095,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:16Z",
-      "download_count": 17010,
+      "download_count": 17972,
       "app_type": "native",
       "category": "download"
     },
@@ -1137,7 +1137,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T20:04:26Z",
-      "download_count": 13719,
+      "download_count": 14865,
       "app_type": "native",
       "category": "store"
     },
@@ -1158,7 +1158,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:42:16Z",
-      "download_count": 4452,
+      "download_count": 4951,
       "app_type": "native",
       "category": "system"
     },
@@ -1178,7 +1178,7 @@
         "x86"
       ],
       "updated_at": "2026-09-28T02:22:17Z",
-      "download_count": 1064,
+      "download_count": 1067,
       "app_type": "native",
       "category": "media"
     },
@@ -1199,7 +1199,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:06Z",
-      "download_count": 10088,
+      "download_count": 10674,
       "app_type": "native",
       "category": "system"
     },
@@ -1229,9 +1229,9 @@
       "file_prefix": "forgejo",
       "display_name": "Forgejo",
       "description": "社区驱动的轻量级 Git 代码托管服务器，Gitea 分支。",
-      "version": "17.0.4",
-      "fpk_version": "17.0.4",
-      "release_tag": "forgejo/v17.0.4",
+      "version": "15.0.14",
+      "fpk_version": "15.0.14",
+      "release_tag": "forgejo/v15.0.14",
       "service_port": 3005,
       "homepage_url": "https://codeberg.org/forgejo/forgejo",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/forgejo/fnos/ICON_256.PNG",
@@ -1239,7 +1239,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-18T08:04:06Z",
+      "updated_at": "2026-12-23T08:04:47Z",
       "download_count": 22735,
       "app_type": "native",
       "category": "system"
@@ -1261,7 +1261,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:37Z",
-      "download_count": 6313,
+      "download_count": 6625,
       "app_type": "docker",
       "category": "content"
     },
@@ -1282,7 +1282,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:42:52Z",
-      "download_count": 7272,
+      "download_count": 7758,
       "app_type": "docker",
       "category": "media"
     },
@@ -1303,7 +1303,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:25Z",
-      "download_count": 12822,
+      "download_count": 13592,
       "app_type": "native",
       "category": "network"
     },
@@ -1386,7 +1386,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:36Z",
-      "download_count": 4395,
+      "download_count": 4974,
       "app_type": "docker",
       "category": "system"
     },
@@ -1428,7 +1428,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:15Z",
-      "download_count": 5837,
+      "download_count": 6605,
       "app_type": "native",
       "category": "system"
     },
@@ -1459,17 +1459,17 @@
       "file_prefix": "handbrake",
       "display_name": "HandBrake",
       "description": "开源视频转码工具，支持 GPU 硬件加速，Web 图形界面操作。",
-      "version": "26.12.1",
-      "fpk_version": "26.12.1-r1",
-      "release_tag": "handbrake/v26.12.1-r1",
+      "version": "26.12.2",
+      "fpk_version": "26.12.2",
+      "release_tag": "handbrake/v26.12.2",
       "service_port": 5800,
       "homepage_url": "https://github.com/jlesage/docker-handbrake",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/handbrake/fnos/ICON_256.PNG",
       "platforms": [
         "x86"
       ],
-      "updated_at": "2026-12-13T18:44:05Z",
-      "download_count": 4098,
+      "updated_at": "2026-12-23T08:04:39Z",
+      "download_count": 4258,
       "app_type": "docker",
       "category": "media"
     },
@@ -1479,9 +1479,9 @@
       "file_prefix": "headscale",
       "display_name": "Headscale",
       "description": "Tailscale 自托管控制服务器，构建私有 VPN 网络。",
-      "version": "0.29.8",
-      "fpk_version": "0.29.8-r1",
-      "release_tag": "headscale/v0.29.8-r1",
+      "version": "0.29.9",
+      "fpk_version": "0.29.9",
+      "release_tag": "headscale/v0.29.9",
       "service_port": 8480,
       "homepage_url": "https://github.com/juanfont/headscale",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/headscale/fnos/ICON_256.PNG",
@@ -1489,7 +1489,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-13T18:44:35Z",
+      "updated_at": "2026-12-23T08:05:00Z",
       "download_count": 11532,
       "app_type": "native",
       "category": "network"
@@ -1532,7 +1532,7 @@
         "arm"
       ],
       "updated_at": "2026-12-20T08:04:01Z",
-      "download_count": 8372,
+      "download_count": 9373,
       "app_type": "docker",
       "category": "system"
     },
@@ -1553,7 +1553,7 @@
         "arm"
       ],
       "updated_at": "2026-12-20T08:04:11Z",
-      "download_count": 15468,
+      "download_count": 17205,
       "app_type": "docker",
       "category": "system"
     },
@@ -1574,7 +1574,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:16Z",
-      "download_count": 7456,
+      "download_count": 8361,
       "app_type": "native",
       "category": "system"
     },
@@ -1584,9 +1584,9 @@
       "file_prefix": "homepage",
       "display_name": "Homepage",
       "description": "高度可定制的应用仪表盘，支持 100+ 服务集成",
-      "version": "2.10.0",
-      "fpk_version": "2.10.0-r1",
-      "release_tag": "homepage/v2.10.0-r1",
+      "version": "2.11.0",
+      "fpk_version": "2.11.0",
+      "release_tag": "homepage/v2.11.0",
       "service_port": 3003,
       "homepage_url": "https://gethomepage.dev",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/homepage/fnos/ICON_256.PNG",
@@ -1594,8 +1594,8 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-13T18:44:23Z",
-      "download_count": 9754,
+      "updated_at": "2026-12-23T08:04:55Z",
+      "download_count": 10118,
       "app_type": "docker",
       "category": "system"
     },
@@ -1605,9 +1605,9 @@
       "file_prefix": "immich",
       "display_name": "Immich",
       "description": "自托管照片和视频备份方案,支持人脸识别和智能搜索。",
-      "version": "release-2026.12.22",
-      "fpk_version": "release-2026.12.22",
-      "release_tag": "immich/vrelease-2026.12.22",
+      "version": "release-2026.12.23",
+      "fpk_version": "release-2026.12.23",
+      "release_tag": "immich/vrelease-2026.12.23",
       "service_port": 2283,
       "homepage_url": "https://github.com/immich-app/immich",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/immich/fnos/ICON_256.PNG",
@@ -1615,7 +1615,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-22T08:04:24Z",
+      "updated_at": "2026-12-23T08:04:34Z",
       "download_count": 2120,
       "app_type": "docker",
       "category": "media"
@@ -1637,7 +1637,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:40Z",
-      "download_count": 3263,
+      "download_count": 3695,
       "app_type": "docker",
       "category": "system"
     },
@@ -1647,9 +1647,9 @@
       "file_prefix": "jackett",
       "display_name": "Jackett",
       "description": "Torrent 索引器代理，为 Sonarr/Radarr 等工具提供统一的搜索接口。",
-      "version": "0.25.242",
-      "fpk_version": "0.25.242",
-      "release_tag": "jackett/v0.25.242",
+      "version": "0.25.257",
+      "fpk_version": "0.25.257",
+      "release_tag": "jackett/v0.25.257",
       "service_port": 9117,
       "homepage_url": "https://github.com/Jackett/Jackett",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/jackett/fnos/ICON_256.PNG",
@@ -1657,7 +1657,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-22T08:04:53Z",
+      "updated_at": "2026-12-23T08:05:11Z",
       "download_count": 2794,
       "app_type": "native",
       "category": "automation"
@@ -1700,7 +1700,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:33Z",
-      "download_count": 3367,
+      "download_count": 3790,
       "app_type": "docker",
       "category": "media"
     },
@@ -1742,7 +1742,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:14Z",
-      "download_count": 3551,
+      "download_count": 4005,
       "app_type": "docker",
       "category": "media"
     },
@@ -1752,9 +1752,9 @@
       "file_prefix": "kodbox",
       "display_name": "KodBox",
       "description": "KodBox (可道云) 是一个开源的私有云存储和文件管理平台，支持在线文档编辑和多人协作。",
-      "version": "1.71.04",
-      "fpk_version": "1.71.04-r1",
-      "release_tag": "kodbox/v1.71.04-r1",
+      "version": "1.72.02",
+      "fpk_version": "1.72.02",
+      "release_tag": "kodbox/v1.72.02",
       "service_port": 8500,
       "homepage_url": "https://kodcloud.com",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/kodbox/fnos/ICON_256.PNG",
@@ -1762,7 +1762,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-13T18:44:57Z",
+      "updated_at": "2026-12-23T08:04:35Z",
       "download_count": 5525,
       "app_type": "docker",
       "category": "content"
@@ -1784,7 +1784,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:24Z",
-      "download_count": 4717,
+      "download_count": 4805,
       "app_type": "docker",
       "category": "media"
     },
@@ -1826,7 +1826,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:22Z",
-      "download_count": 7345,
+      "download_count": 7796,
       "app_type": "docker",
       "category": "media"
     },
@@ -1836,9 +1836,9 @@
       "file_prefix": "koodo-reader",
       "display_name": "Koodo Reader",
       "description": "开源电子书阅读器，支持 EPUB、PDF、Mobi 等格式，跨平台同步阅读进度。",
-      "version": "2.4.9",
-      "fpk_version": "2.4.9-r1",
-      "release_tag": "koodo-reader/v2.4.9-r1",
+      "version": "2.5.1",
+      "fpk_version": "2.5.1",
+      "release_tag": "koodo-reader/v2.5.1",
       "service_port": 8930,
       "homepage_url": "https://github.com/koodo-reader/koodo-reader",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/koodo-reader/fnos/ICON_256.PNG",
@@ -1846,7 +1846,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-13T18:44:06Z",
+      "updated_at": "2026-12-23T08:04:42Z",
       "download_count": 6060,
       "app_type": "docker",
       "category": "media"
@@ -1921,9 +1921,9 @@
       "file_prefix": "linkwarden",
       "display_name": "Linkwarden",
       "description": "协作式书签管理器，支持网页存档和标签分类",
-      "version": "2.17.0",
-      "fpk_version": "2.17.0-r1",
-      "release_tag": "linkwarden/v2.17.0-r1",
+      "version": "2.18.0",
+      "fpk_version": "2.18.0",
+      "release_tag": "linkwarden/v2.18.0",
       "service_port": 3050,
       "homepage_url": "https://linkwarden.app",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/linkwarden/fnos/ICON_256.PNG",
@@ -1931,7 +1931,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-13T18:44:47Z",
+      "updated_at": "2026-12-23T08:04:59Z",
       "download_count": 5471,
       "app_type": "docker",
       "category": "content"
@@ -1953,7 +1953,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:30Z",
-      "download_count": 18434,
+      "download_count": 19147,
       "app_type": "native",
       "category": "content"
     },
@@ -1974,7 +1974,7 @@
         "arm"
       ],
       "updated_at": "2026-12-19T08:03:57Z",
-      "download_count": 7761,
+      "download_count": 8706,
       "app_type": "docker",
       "category": "ai"
     },
@@ -2079,7 +2079,7 @@
         "arm"
       ],
       "updated_at": "2026-12-19T08:04:10Z",
-      "download_count": 5649,
+      "download_count": 6565,
       "app_type": "docker",
       "category": "content"
     },
@@ -2122,7 +2122,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:04Z",
-      "download_count": 9299,
+      "download_count": 9755,
       "app_type": "docker",
       "category": "ai"
     },
@@ -2143,7 +2143,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:40Z",
-      "download_count": 11598,
+      "download_count": 12048,
       "app_type": "docker",
       "category": "content"
     },
@@ -2164,7 +2164,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:21Z",
-      "download_count": 9134,
+      "download_count": 10043,
       "app_type": "docker",
       "category": "automation"
     },
@@ -2184,7 +2184,7 @@
         "x86"
       ],
       "updated_at": "2026-12-13T18:44:12Z",
-      "download_count": 2096,
+      "download_count": 2338,
       "app_type": "docker",
       "category": "media"
     },
@@ -2226,7 +2226,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:16Z",
-      "download_count": 3439,
+      "download_count": 3915,
       "app_type": "native",
       "category": "content"
     },
@@ -2268,7 +2268,7 @@
         "arm"
       ],
       "updated_at": "2026-12-18T08:04:28Z",
-      "download_count": 6851,
+      "download_count": 7754,
       "app_type": "docker",
       "category": "download"
     },
@@ -2289,7 +2289,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:20Z",
-      "download_count": 7283,
+      "download_count": 7756,
       "app_type": "docker",
       "category": "media"
     },
@@ -2310,7 +2310,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:46Z",
-      "download_count": 18578,
+      "download_count": 19338,
       "app_type": "native",
       "category": "network"
     },
@@ -2331,7 +2331,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:58Z",
-      "download_count": 5641,
+      "download_count": 6087,
       "app_type": "docker",
       "category": "content"
     },
@@ -2352,7 +2352,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:23Z",
-      "download_count": 4035,
+      "download_count": 4545,
       "app_type": "native",
       "category": "network"
     },
@@ -2362,9 +2362,9 @@
       "file_prefix": "motrix",
       "display_name": "Motrix",
       "description": "Motrix Server 网页下载管理器，支持 HTTP、FTP、磁力及 BT 下载。",
-      "version": "2.7.1",
-      "fpk_version": "2.7.1",
-      "release_tag": "motrix/v2.7.1",
+      "version": "2.7.2",
+      "fpk_version": "2.7.2",
+      "release_tag": "motrix/v2.7.2",
       "service_port": 16800,
       "homepage_url": "https://github.com/agalwood/Motrix",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/motrix/fnos/ICON_256.PNG",
@@ -2372,7 +2372,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-19T08:04:01Z",
+      "updated_at": "2026-12-23T08:04:42Z",
       "download_count": 4229,
       "app_type": "docker",
       "category": "download"
@@ -2383,9 +2383,9 @@
       "file_prefix": "moviepilot",
       "display_name": "MoviePilot",
       "description": "影视自动化管理工具,支持自动订阅、下载、整理和通知。首次启动通过 Web UI 配置。",
-      "version": "3.3.8",
-      "fpk_version": "3.3.8",
-      "release_tag": "moviepilot/v3.3.8",
+      "version": "3.3.9",
+      "fpk_version": "3.3.9",
+      "release_tag": "moviepilot/v3.3.9",
       "service_port": 3000,
       "homepage_url": "https://github.com/jxxghp/MoviePilot",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/moviepilot/fnos/ICON_256.PNG",
@@ -2393,7 +2393,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-22T08:04:28Z",
+      "updated_at": "2026-12-23T08:04:48Z",
       "download_count": 2611,
       "app_type": "docker",
       "category": "content",
@@ -2416,7 +2416,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:34Z",
-      "download_count": 9795,
+      "download_count": 10265,
       "app_type": "native",
       "category": "network"
     },
@@ -2426,9 +2426,9 @@
       "file_prefix": "n8n",
       "display_name": "n8n",
       "description": "可视化工作流自动化工具，支持连接数百种服务和 API。",
-      "version": "3.6.8",
-      "fpk_version": "3.6.8",
-      "release_tag": "n8n/v3.6.8",
+      "version": "3.7.4",
+      "fpk_version": "3.7.4",
+      "release_tag": "n8n/v3.7.4",
       "service_port": 5678,
       "homepage_url": "https://n8n.io",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/n8n/fnos/ICON_256.PNG",
@@ -2436,8 +2436,8 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-19T08:03:59Z",
-      "download_count": 2556,
+      "updated_at": "2026-12-23T08:04:42Z",
+      "download_count": 2580,
       "app_type": "docker",
       "category": "system"
     },
@@ -2458,7 +2458,7 @@
         "arm"
       ],
       "updated_at": "2026-12-15T08:02:59Z",
-      "download_count": 9607,
+      "download_count": 10556,
       "app_type": "docker",
       "category": "ai"
     },
@@ -2468,9 +2468,9 @@
       "file_prefix": "navidrome",
       "display_name": "Navidrome",
       "description": "开源的个人音乐流媒体服务器,兼容 Subsonic/Airsonic API,支持多用户和移动端应用。",
-      "version": "0.65.0",
-      "fpk_version": "0.65.0-r1",
-      "release_tag": "navidrome/v0.65.0-r1",
+      "version": "0.66.0",
+      "fpk_version": "0.66.0",
+      "release_tag": "navidrome/v0.66.0",
       "service_port": 4533,
       "homepage_url": "https://www.navidrome.org",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/navidrome/fnos/ICON_256.PNG",
@@ -2478,7 +2478,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-13T18:44:45Z",
+      "updated_at": "2026-12-23T08:04:59Z",
       "download_count": 8785,
       "app_type": "native",
       "category": "media"
@@ -2500,7 +2500,7 @@
         "arm"
       ],
       "updated_at": "2026-12-18T08:04:13Z",
-      "download_count": 8782,
+      "download_count": 9666,
       "app_type": "docker",
       "category": "network",
       "post_install_note": "NetBird 客户端容器使用 host 网络模式运行。"
@@ -2522,7 +2522,7 @@
         "arm"
       ],
       "updated_at": "2026-12-18T08:04:03Z",
-      "download_count": 5789,
+      "download_count": 6116,
       "app_type": "docker",
       "category": "system"
     },
@@ -2532,9 +2532,9 @@
       "file_prefix": "next-ai-draw-io",
       "display_name": "Next AI Draw.io",
       "description": "基于大语言模型的 draw.io 图表生成与编辑工具",
-      "version": "latest-2026.12.22",
-      "fpk_version": "latest-2026.12.22",
-      "release_tag": "next-ai-draw-io/vlatest-2026.12.22",
+      "version": "latest-2026.12.23",
+      "fpk_version": "latest-2026.12.23",
+      "release_tag": "next-ai-draw-io/vlatest-2026.12.23",
       "service_port": 3007,
       "homepage_url": "https://github.com/chadkunsman/next-ai-draw-io",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/next-ai-draw-io/fnos/ICON_256.PNG",
@@ -2542,7 +2542,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-22T08:04:20Z",
+      "updated_at": "2026-12-23T08:04:33Z",
       "download_count": 2278,
       "app_type": "docker",
       "category": "ai"
@@ -2564,7 +2564,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:07Z",
-      "download_count": 7661,
+      "download_count": 8112,
       "app_type": "docker",
       "category": "content"
     },
@@ -2585,7 +2585,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:15Z",
-      "download_count": 14970,
+      "download_count": 16284,
       "app_type": "native",
       "category": "system"
     },
@@ -2616,9 +2616,9 @@
       "file_prefix": "nginx-ui",
       "display_name": "Nginx UI",
       "description": "Nginx可视化管理面板，内置Nginx引擎，支持在线编辑配置、一键Reload、SSL证书管理。",
-      "version": "3.2.0",
-      "fpk_version": "3.2.0",
-      "release_tag": "nginx-ui/v3.2.0",
+      "version": "3.3.0",
+      "fpk_version": "3.3.0",
+      "release_tag": "nginx-ui/v3.3.0",
       "service_port": 8889,
       "homepage_url": "https://github.com/0xJacky/nginx-ui",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/nginx-ui/fnos/ICON_256.PNG",
@@ -2626,7 +2626,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-19T08:04:02Z",
+      "updated_at": "2026-12-23T08:04:51Z",
       "download_count": 15318,
       "app_type": "native",
       "category": "system"
@@ -2668,7 +2668,7 @@
         "x86"
       ],
       "updated_at": "2026-12-13T18:44:03Z",
-      "download_count": 5110,
+      "download_count": 5433,
       "app_type": "native",
       "category": "content"
     },
@@ -2689,7 +2689,7 @@
         "arm"
       ],
       "updated_at": "2026-12-19T08:03:55Z",
-      "download_count": 6016,
+      "download_count": 6145,
       "app_type": "docker",
       "category": "system"
     },
@@ -2699,9 +2699,9 @@
       "file_prefix": "ntfy",
       "display_name": "Ntfy",
       "description": "自托管的推送通知服务器，支持 HTTP 接口发送通知到手机和桌面。",
-      "version": "2.38.4",
-      "fpk_version": "2.38.4-r1",
-      "release_tag": "ntfy/v2.38.4-r1",
+      "version": "2.39.0",
+      "fpk_version": "2.39.0",
+      "release_tag": "ntfy/v2.39.0",
       "service_port": 2586,
       "homepage_url": "https://ntfy.sh",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/ntfy/fnos/ICON_256.PNG",
@@ -2709,7 +2709,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-13T18:44:57Z",
+      "updated_at": "2026-12-23T08:05:18Z",
       "download_count": 15767,
       "app_type": "native",
       "category": "system"
@@ -2730,7 +2730,7 @@
         "x86"
       ],
       "updated_at": "2026-12-15T08:03:06Z",
-      "download_count": 5958,
+      "download_count": 6783,
       "app_type": "native",
       "category": "system"
     },
@@ -2772,7 +2772,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:01Z",
-      "download_count": 9362,
+      "download_count": 9913,
       "app_type": "native",
       "category": "system"
     },
@@ -2814,7 +2814,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:16Z",
-      "download_count": 3319,
+      "download_count": 3736,
       "app_type": "docker",
       "category": "media"
     },
@@ -2835,7 +2835,7 @@
         "arm"
       ],
       "updated_at": "2026-12-19T08:04:16Z",
-      "download_count": 5729,
+      "download_count": 5871,
       "app_type": "docker",
       "category": "ai"
     },
@@ -2877,7 +2877,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:56Z",
-      "download_count": 3364,
+      "download_count": 3814,
       "app_type": "docker",
       "category": "network"
     },
@@ -2908,9 +2908,9 @@
       "file_prefix": "peerbanhelper",
       "display_name": "PeerBanHelper",
       "description": "通过下载器 Web API 自动封禁吸血、异常和不受欢迎的 BT 客户端，支持自定义规则",
-      "version": "9.7.1",
-      "fpk_version": "9.7.1",
-      "release_tag": "peerbanhelper/v9.7.1",
+      "version": "9.7.2",
+      "fpk_version": "9.7.2",
+      "release_tag": "peerbanhelper/v9.7.2",
       "service_port": 9898,
       "homepage_url": "https://github.com/PBH-BTN/PeerBanHelper",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/peerbanhelper/fnos/ICON_256.PNG",
@@ -2918,7 +2918,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-22T08:04:24Z",
+      "updated_at": "2026-12-23T08:05:00Z",
       "download_count": 6574,
       "app_type": "docker",
       "category": "download"
@@ -2940,7 +2940,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:56Z",
-      "download_count": 7787,
+      "download_count": 8227,
       "app_type": "docker",
       "category": "system"
     },
@@ -2961,7 +2961,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:54Z",
-      "download_count": 4098,
+      "download_count": 4405,
       "app_type": "docker",
       "category": "media"
     },
@@ -2982,7 +2982,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:20Z",
-      "download_count": 5064,
+      "download_count": 5711,
       "app_type": "native",
       "category": "ai"
     },
@@ -3003,7 +3003,7 @@
         "arm"
       ],
       "updated_at": "2026-12-21T08:04:23Z",
-      "download_count": 6143,
+      "download_count": 6429,
       "app_type": "docker",
       "category": "network"
     },
@@ -3108,7 +3108,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:51Z",
-      "download_count": 3343,
+      "download_count": 3777,
       "app_type": "native",
       "category": "system"
     },
@@ -3129,7 +3129,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:08Z",
-      "download_count": 4941,
+      "download_count": 5075,
       "app_type": "docker",
       "category": "content"
     },
@@ -3171,7 +3171,7 @@
         "arm"
       ],
       "updated_at": "2026-12-20T08:04:09Z",
-      "download_count": 4947,
+      "download_count": 5631,
       "app_type": "docker",
       "category": "system"
     },
@@ -3192,7 +3192,7 @@
         "arm"
       ],
       "updated_at": "2026-12-15T08:02:55Z",
-      "download_count": 11218,
+      "download_count": 12120,
       "app_type": "docker",
       "category": "system"
     },
@@ -3234,7 +3234,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:56Z",
-      "download_count": 14155,
+      "download_count": 14814,
       "app_type": "native",
       "category": "download"
     },
@@ -3255,7 +3255,7 @@
         "arm"
       ],
       "updated_at": "2026-12-18T08:04:18Z",
-      "download_count": 6611,
+      "download_count": 7488,
       "app_type": "docker",
       "category": "content"
     },
@@ -3286,9 +3286,9 @@
       "file_prefix": "rocketchat",
       "display_name": "Rocket.Chat",
       "description": "开源团队协作通讯平台,支持即时消息、音视频通话和文件共享。",
-      "version": "9.1.1",
-      "fpk_version": "9.1.1",
-      "release_tag": "rocketchat/v9.1.1",
+      "version": "9.1.2",
+      "fpk_version": "9.1.2",
+      "release_tag": "rocketchat/v9.1.2",
       "service_port": 3003,
       "homepage_url": "https://rocket.chat",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/rocketchat/fnos/ICON_256.PNG",
@@ -3296,7 +3296,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-20T08:04:01Z",
+      "updated_at": "2026-12-23T08:04:57Z",
       "download_count": 6277,
       "app_type": "docker",
       "category": "system"
@@ -3318,7 +3318,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:11Z",
-      "download_count": 3916,
+      "download_count": 4416,
       "app_type": "native",
       "category": "network"
     },
@@ -3339,7 +3339,7 @@
         "arm"
       ],
       "updated_at": "2026-12-15T08:02:54Z",
-      "download_count": 6238,
+      "download_count": 7124,
       "app_type": "docker",
       "category": "download"
     },
@@ -3360,7 +3360,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:22Z",
-      "download_count": 3700,
+      "download_count": 4117,
       "app_type": "docker",
       "category": "network",
       "post_install_note": "SakuraFrp 容器使用 host 网络模式运行。首次安装后，请通过远程管理面板创建并启动隧道。"
@@ -3382,7 +3382,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:49Z",
-      "download_count": 8477,
+      "download_count": 8899,
       "app_type": "docker",
       "category": "content"
     },
@@ -3424,7 +3424,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T19:12:49Z",
-      "download_count": 3426,
+      "download_count": 3863,
       "app_type": "docker",
       "category": "network"
     },
@@ -3445,7 +3445,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:19Z",
-      "download_count": 7841,
+      "download_count": 8285,
       "app_type": "docker",
       "category": "content"
     },
@@ -3508,7 +3508,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:54Z",
-      "download_count": 8318,
+      "download_count": 8751,
       "app_type": "docker",
       "category": "media"
     },
@@ -3529,7 +3529,7 @@
         "arm"
       ],
       "updated_at": "2026-12-18T08:04:09Z",
-      "download_count": 7477,
+      "download_count": 7632,
       "app_type": "docker",
       "category": "system"
     },
@@ -3571,7 +3571,7 @@
         "arm"
       ],
       "updated_at": "2026-12-21T08:04:09Z",
-      "download_count": 8336,
+      "download_count": 8713,
       "app_type": "docker",
       "category": "media"
     },
@@ -3591,7 +3591,7 @@
         "x86"
       ],
       "updated_at": "2026-12-13T18:38:53Z",
-      "download_count": 2838,
+      "download_count": 3182,
       "app_type": "native",
       "category": "system",
       "post_install_note": "从飞牛桌面打开随言记账，首次设置管理员密码和模型服务；需安装官方 Python 3.12 与 Node.js v22。"
@@ -3634,7 +3634,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:35Z",
-      "download_count": 3431,
+      "download_count": 3855,
       "app_type": "docker",
       "category": "media"
     },
@@ -3654,7 +3654,7 @@
         "x86"
       ],
       "updated_at": "2026-12-13T18:45:39Z",
-      "download_count": 1815,
+      "download_count": 2061,
       "app_type": "native",
       "category": "system"
     },
@@ -3675,7 +3675,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:22Z",
-      "download_count": 3500,
+      "download_count": 3936,
       "app_type": "docker",
       "category": "system"
     },
@@ -3717,7 +3717,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:19Z",
-      "download_count": 7320,
+      "download_count": 7884,
       "app_type": "native",
       "category": "download"
     },
@@ -3738,7 +3738,7 @@
         "arm"
       ],
       "updated_at": "2026-12-15T08:03:03Z",
-      "download_count": 10994,
+      "download_count": 12139,
       "app_type": "docker",
       "category": "network"
     },
@@ -3759,7 +3759,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:37Z",
-      "download_count": 6626,
+      "download_count": 7059,
       "app_type": "docker",
       "category": "media"
     },
@@ -3780,7 +3780,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:34Z",
-      "download_count": 7659,
+      "download_count": 8103,
       "app_type": "docker",
       "category": "media"
     },
@@ -3790,9 +3790,9 @@
       "file_prefix": "transmission",
       "display_name": "Transmission",
       "description": "Transmission 是一个轻量级的 BitTorrent 客户端，以简洁高效著称，支持 Web 远程管理。",
-      "version": "latest-2026.12.22",
-      "fpk_version": "latest-2026.12.22",
-      "release_tag": "transmission/vlatest-2026.12.22",
+      "version": "latest-2026.12.23",
+      "fpk_version": "latest-2026.12.23",
+      "release_tag": "transmission/vlatest-2026.12.23",
       "service_port": 9091,
       "homepage_url": "https://transmissionbt.com",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/transmission/fnos/ICON_256.PNG",
@@ -3800,7 +3800,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-22T08:04:21Z",
+      "updated_at": "2026-12-23T08:04:59Z",
       "download_count": 1965,
       "app_type": "docker",
       "category": "download"
@@ -3822,7 +3822,7 @@
         "arm"
       ],
       "updated_at": "2026-12-22T08:04:23Z",
-      "download_count": 6649,
+      "download_count": 7519,
       "app_type": "docker",
       "category": "automation"
     },
@@ -3843,7 +3843,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:02Z",
-      "download_count": 5068,
+      "download_count": 5493,
       "app_type": "docker",
       "category": "system"
     },
@@ -3864,7 +3864,7 @@
         "arm"
       ],
       "updated_at": "2026-12-21T08:04:17Z",
-      "download_count": 4694,
+      "download_count": 5502,
       "app_type": "docker",
       "category": "system"
     },
@@ -3885,7 +3885,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:08Z",
-      "download_count": 4740,
+      "download_count": 5313,
       "app_type": "native",
       "category": "download"
     },
@@ -3905,7 +3905,7 @@
         "x86"
       ],
       "updated_at": "2026-12-16T08:02:58Z",
-      "download_count": 4482,
+      "download_count": 4944,
       "app_type": "docker",
       "category": "media"
     },
@@ -3968,7 +3968,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:19Z",
-      "download_count": 3909,
+      "download_count": 4348,
       "app_type": "docker",
       "category": "network"
     },
@@ -3989,7 +3989,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:14Z",
-      "download_count": 3380,
+      "download_count": 3829,
       "app_type": "docker",
       "category": "content"
     },
@@ -4010,7 +4010,7 @@
         "arm"
       ],
       "updated_at": "2026-12-22T08:04:29Z",
-      "download_count": 4391,
+      "download_count": 4669,
       "app_type": "docker",
       "category": "media"
     },
@@ -4031,7 +4031,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:14Z",
-      "download_count": 3736,
+      "download_count": 4222,
       "app_type": "native",
       "category": "system"
     },
@@ -4094,7 +4094,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:59Z",
-      "download_count": 3377,
+      "download_count": 3817,
       "app_type": "docker",
       "category": "automation",
       "post_install_note": "ZoneFoundry Bridge 客户端容器使用 host 网络模式运行。首次启动后到容器日志里找一行『Setup code: ZF-XXXX』，在 ZoneFoundry iOS app → 更多 → 桥接 → + → 输入设置码 中填入即可（~5 秒内自动配对完成）。"
