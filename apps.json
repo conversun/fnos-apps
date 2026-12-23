@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T08:05:58Z",
+  "generated_at": "2026-12-23T08:07:02Z",
   "source": {
     "name": "conversun/fnos-apps",
     "url": "https://github.com/conversun/fnos-apps"
@@ -1137,7 +1137,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T20:04:26Z",
-      "download_count": 14865,
+      "download_count": 14866,
       "app_type": "native",
       "category": "store"
     },
@@ -1438,9 +1438,9 @@
       "file_prefix": "grafana",
       "display_name": "Grafana",
       "description": "可视化监控仪表盘，支持 Prometheus、Loki 等多种数据源。",
-      "version": "13.4.0",
-      "fpk_version": "13.4.0-r1",
-      "release_tag": "grafana/v13.4.0-r1",
+      "version": "13.4.1",
+      "fpk_version": "13.4.1",
+      "release_tag": "grafana/v13.4.1",
       "service_port": 3010,
       "homepage_url": "https://grafana.com",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/grafana/fnos/ICON_256.PNG",
@@ -1448,7 +1448,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-13T18:46:53Z",
+      "updated_at": "2026-12-23T08:06:39Z",
       "download_count": 1832,
       "app_type": "native",
       "category": "system"
