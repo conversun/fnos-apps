@@ -214,6 +214,7 @@
 | <img src="apps/opensurge/fnos/ICON.PNG" width="28"> | **OpenSurge** | `61767` | 旁路由透明代理网关（mihomo + dnsmasq + nftables），TUN 模式与按设备分流（另用 7890/53） | [GitHub](https://github.com/funchs/opensurge-fnos) | [Release][r-opensurge] |
 | <img src="apps/clash-for-fnos/fnos/ICON.PNG" width="28"> | **Clash for fnos** | `桌面` | fnOS 桌面原生 Clash/Mihomo 管理器（官方 fpk 直通），节点/订阅/规则/连接/TUN 一站管理 | [GitHub](https://github.com/chenpingonline/Clash-for-fnos) | [Release][r-clash-for-fnos] |
 | <img src="apps/nginx-web/fnos/ICON.PNG" width="28"> | **nginx-web** | `桌面` | fnOS 桌面版 Nginx 管理器（官方 fpk 直通），反代/转发/SSL 证书/访问统计 | [GitHub](https://github.com/chenpingonline/nginx-web-fnos) | [Release][r-nginx-web] |
+| <img src="apps/sing-box/fnos/ICON.PNG" width="28"> | **Sing-Box** | `52333` | 内置 sing-box 代理服务端与官方 Web 控制面板，附配置/订阅管理页（官方 fpk 直通），端口 52333/52334/52778 向导可改 | [GitHub](https://github.com/baozhididi/Sing-Box) | [Release][r-sing-box] |
 
 ### 🌐 浏览器
 
@@ -430,6 +431,7 @@ fnos-apps/
 [r-aria2-next]: https://github.com/conversun/fnos-apps/releases?q=aria2-next
 [r-opensurge]: https://github.com/conversun/fnos-apps/releases?q=opensurge
 [r-clash-for-fnos]: https://github.com/conversun/fnos-apps/releases?q=clash-for-fnos
+[r-sing-box]: https://github.com/conversun/fnos-apps/releases?q=sing-box
 [r-nginx-web]: https://github.com/conversun/fnos-apps/releases?q=nginx-web
 [r-fnmonitor]: https://github.com/conversun/fnos-apps/releases?q=fnmonitor
 [r-fnos-oidc-bridge]: https://github.com/conversun/fnos-apps/releases?q=fnos-oidc-bridge
