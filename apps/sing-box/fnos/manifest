@@ -1,4 +1,4 @@
-appname               = com.singbox.server
+appname               = singbox
 version               = 1.0.1
 display_name          = Sing-Box
 desc                  = Sing-Box 代理服务端，内置官方 Web 控制面板，另带配置编辑/校验/备份与订阅导入的管理页（官方 fpk 直通）。
@@ -9,7 +9,7 @@ maintainer_url        = https://github.com/baozhididi/Sing-Box
 distributor           = TAKEO
 distributor_url       = https://github.com/baozhididi/Sing-Box
 desktop_uidir         = ui
-desktop_applaunchname = com.singbox.server.main
+desktop_applaunchname = singbox.main
 os_min_version        = 1.2.1200
 service_port          = 52333,52334,52778
 checkport             = true
