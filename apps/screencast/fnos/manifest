@@ -1,0 +1,15 @@
+appname         = screencast
+version         = 0.0.0
+display_name    = ScreenCast
+platform        = x86
+maintainer      = hopekayo
+maintainer_url  = https://github.com/hopekayo/ScreenCast
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = screencast.Application
+service_port    = 3700
+checkport       = false
+desc            = 轻量级、零数据库的开源远程大屏与数字标牌播控系统
+source          = thirdparty
+checksum        =
