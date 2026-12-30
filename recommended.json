@@ -78,8 +78,8 @@
       "description": "硬盘 S.M.A.R.T. 健康数据采集器，配合 Scrutiny 面板使用",
       "source_url": "https://github.com/jianyun8023/fnos-scrutiny-collector/releases",
       "github_repo": "jianyun8023/fnos-scrutiny-collector",
-      "latest_version": "2.4.1",
-      "updated_at": "2026-12-29T03:55:25Z"
+      "latest_version": "2.5.0",
+      "updated_at": "2026-12-30T02:05:07Z"
     },
     {
       "name": "fn-fan",
