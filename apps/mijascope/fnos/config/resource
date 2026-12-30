@@ -1,0 +1,13 @@
+{
+    "port-config": {
+        "protocol-file": "MijaScope.sc"
+    },
+    "docker-project": {
+        "projects": [
+            {
+                "name": "mijascope",
+                "path": "docker"
+            }
+        ]
+    }
+}

@@ -1,0 +1,13 @@
+services:
+  mijascope:
+    image: ${DOCKER_MIRROR}ghcr.io/xjoc/mijhar:v${VERSION}
+    container_name: mijascope
+    user: "${TRIM_UID:?}:${TRIM_GID:?}"
+    ports:
+      - "${TRIM_SERVICE_PORT:-8080}:8080"
+    volumes:
+      - "${TRIM_PKGVAR:?}:/var/lib/mijhar"
+    environment:
+      TZ: Asia/Shanghai
+      PUBLIC_URL: "${wizard_mijascope_public_url:-}"
+    restart: unless-stopped

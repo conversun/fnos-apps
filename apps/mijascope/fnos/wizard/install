@@ -1,0 +1,24 @@
+[
+    {
+        "stepTitle": "MijaScope 访问地址",
+        "items": [
+            {
+                "type": "tips",
+                "helpText": "通过局域网 IP 或 .local 主机名访问时可留空。通过域名或远程访问时，填写浏览器实际打开的地址。应用启动后，在网页中创建管理员账号。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_mijascope_public_url",
+                "label": "访问地址（可选）",
+                "initValue": "",
+                "placeholder": "https://bi.example.com",
+                "rules": [
+                    {
+                        "pattern": "^(https?://([A-Za-z0-9.-]+|\\[[0-9A-Fa-f:.]+\\])(:[0-9]+)?/?)?$",
+                        "message": "请输入包含 http:// 或 https:// 的访问地址，省略路径、查询参数和片段"
+                    }
+                ]
+            }
+        ]
+    }
+]

@@ -1,0 +1,4 @@
+{
+    "type": "skip",
+    "note": "MijaScope 需要飞牛 Docker，测试运行器无法启动其容器。"
+}

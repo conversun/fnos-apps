@@ -1,0 +1,14 @@
+appname         = mijascope
+version         = 0.0.0
+display_name    = MijaScope
+platform        = x86
+maintainer      = XJOC
+maintainer_url  = https://github.com/XJOC/mijhar
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = mijascope.Application
+service_port    = 8080
+desc            = 轻量级开源数据看板与 SQL 查询工具，通过只读连接访问数据库。
+source          = thirdparty
+checksum        =
