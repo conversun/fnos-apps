@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T17:25:23Z",
+  "generated_at": "2026-12-30T17:37:07Z",
   "source": {
     "name": "conversun/fnos-apps",
     "url": "https://github.com/conversun/fnos-apps"
@@ -86,7 +86,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:42:53Z",
-      "download_count": 8346,
+      "download_count": 8347,
       "app_type": "native",
       "category": "network"
     },
@@ -569,7 +569,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:42:03Z",
-      "download_count": 6461,
+      "download_count": 6468,
       "app_type": "native",
       "category": "download"
     },
@@ -746,7 +746,7 @@
       "appname": "dsh",
       "file_prefix": "dsh",
       "display_name": "DeepSeek Harness",
-      "description": "DeepSeek 官方 Agent 浏览器 UI 飞牛常驻应用，内置离线依赖与管理面板（官方 iframe FPK 直通）。",
+      "description": "DeepSeek Harness 浏览器界面与管理面板。请先在飞牛应用中心安装 Node.js 24（nodejs_v24）和 Bun（bunjs），再安装上游 iframe 版 FPK。",
       "version": "0.4.0-rc.1",
       "fpk_version": "0.4.0-rc.1",
       "release_tag": "deepseek-harness/v0.4.0-rc.1",
@@ -1032,7 +1032,7 @@
         "arm"
       ],
       "updated_at": "2026-12-23T08:04:37Z",
-      "download_count": 14137,
+      "download_count": 14138,
       "app_type": "docker",
       "category": "browser"
     },
@@ -1101,7 +1101,7 @@
     },
     {
       "slug": "fnmonitor",
-      "appname": "fnmonitor",
+      "appname": "fnmonitor.appstore",
       "file_prefix": "fnmonitor",
       "display_name": "飞牛监控",
       "description": "飞牛系统监控面板：CPU/内存/磁盘/网络/温度/风扇/Docker 一站监控，含流量与功耗统计、硬盘休眠保护与阵列卡物理盘健康（官方 fpk 直通）",
@@ -1178,7 +1178,7 @@
         "x86"
       ],
       "updated_at": "2026-09-28T02:22:17Z",
-      "download_count": 1117,
+      "download_count": 1118,
       "app_type": "native",
       "category": "media"
     },
@@ -2331,7 +2331,7 @@
         "arm"
       ],
       "updated_at": "2026-12-30T17:17:46Z",
-      "download_count": 0,
+      "download_count": 6,
       "app_type": "docker",
       "category": "system"
     },
@@ -2437,7 +2437,7 @@
         "arm"
       ],
       "updated_at": "2026-12-30T08:04:04Z",
-      "download_count": 15037,
+      "download_count": 15038,
       "app_type": "native",
       "category": "network"
     },
@@ -3171,7 +3171,7 @@
         "arm"
       ],
       "updated_at": "2026-12-25T08:05:03Z",
-      "download_count": 20203,
+      "download_count": 20205,
       "app_type": "native",
       "category": "download"
     },
@@ -3822,7 +3822,7 @@
         "arm"
       ],
       "updated_at": "2026-12-30T08:04:08Z",
-      "download_count": 3135,
+      "download_count": 3169,
       "app_type": "docker",
       "category": "download"
     },
