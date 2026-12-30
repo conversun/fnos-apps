@@ -3,7 +3,7 @@
 - 基于 [jlesage/firefox](https://github.com/jlesage/docker-firefox/releases/tag/v${VERSION})
 - 平台: fnOS
 - 默认端口: ${DEFAULT_PORT}${REVISION_NOTE}
-- 内置中文字体支持 (WenQuanYi Zen Hei)
+- 随包提供 Noto Sans SC 中文字体（SIL OFL 1.1），启动时无需再访问 Alpine 仓库下载字体，原有字体目录保留。
 
 ${CHANGELOG}
 **国内镜像**:

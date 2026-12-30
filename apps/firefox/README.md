@@ -20,6 +20,7 @@
 - 支持书签同步和扩展插件
 - 适合在无桌面环境的 NAS 上使用
 - 基于 Docker 部署，首次启动需要拉取镜像
+- 安装包内含 [Noto Sans SC](https://github.com/google/fonts/tree/a85815a42757630ce188fdad368c2dfc444d4773/ofl/notosanssc) 和 SIL OFL 1.1 许可。容器以只读方式加载这份字体，原有字体目录保留。首次启动无需在线安装中文字体。
 
 ## 本地构建
 
