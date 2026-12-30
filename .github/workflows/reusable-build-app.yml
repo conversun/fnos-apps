@@ -30,6 +30,8 @@ permissions:
 jobs:
   check-version:
     runs-on: ubuntu-latest
+    # With local signing enabled only the certificate owner releases the store.
+    if: inputs.app != 'fnos-apps-store' || vars.FNOS_STORE_LOCAL_SIGNING != 'true'
     outputs:
       version: ${{ steps.version.outputs.version }}
       full_version: ${{ steps.version.outputs.full_version }}
@@ -61,6 +63,7 @@ jobs:
         id: meta
         run: |
           APP="${{ inputs.app }}"
+          # shellcheck source=/dev/null
           source "scripts/apps/${APP}/meta.env"
           echo "file_prefix=${FILE_PREFIX}" >> "$GITHUB_OUTPUT"
           echo "release_title=${RELEASE_TITLE}" >> "$GITHUB_OUTPUT"
@@ -125,6 +128,7 @@ jobs:
           # the upstream's own fnOS package IS the artifact — download it per
           # arch and skip local packaging entirely (upstream keeps it current
           # and better integrated than a re-wrap could be).
+          # shellcheck source=/dev/null
           source "scripts/apps/${APP}/meta.env"
           ASSET_TEMPLATE=""
           if [ -n "${OFFICIAL_FPK_REPO:-}" ]; then
@@ -135,12 +139,15 @@ jobs:
           # diverge from the fpk version entirely — those pin ${UPSTREAM_TAG}
           # (the raw latest release tag, exported by get-latest-version.sh)
           # via OFFICIAL_FPK_TAG_TEMPLATE.
+          # Used by the tag template below.
+          # shellcheck disable=SC2034
           TAG_PREFIX="${OFFICIAL_FPK_TAG_PREFIX:-}"
           TAG_TEMPLATE="${OFFICIAL_FPK_TAG_TEMPLATE:-}"
           if [ -z "$TAG_TEMPLATE" ]; then
             # Single-quoted literal: a nested ${VAR:-${A}${B}} default mangles
             # the braces at parse time (CI-proven on 28edbde) and produces
             # garbage download URLs.
+            # shellcheck disable=SC2016
             TAG_TEMPLATE='${TAG_PREFIX}${VERSION}'
           fi
           TAG_REF="$(eval "echo \"${TAG_TEMPLATE}\"")"
@@ -223,12 +230,13 @@ jobs:
           FILE_PREFIX="${{ needs.check-version.outputs.file_prefix }}"
 
           # Source meta.env for template variables (DEFAULT_PORT, etc.)
+          # shellcheck source=/dev/null
           source "scripts/apps/${APP}/meta.env"
 
           if [[ "$RELEASE_TAG" != "$APP/v$VERSION" ]]; then
             REVISION_NOTE="
           - **打包修订**: ${RELEASE_TAG##*-}
-          - ⚠️ 如果当前版本使用正常，无需更新此修订版。需先卸载再重新安装。"
+          - 若当前版本运行正常，可跳过此修订版。升级前请备份数据，使用应用中心的更新功能并保留应用数据。"
           else
             REVISION_NOTE=""
           fi

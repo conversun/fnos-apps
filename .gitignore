@@ -1,4 +1,7 @@
 # Build artifacts
+developer.key
+developer.csr
+developer.crt
 *.fpk
 *.tmp
 app.tgz
