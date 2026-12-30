@@ -9,6 +9,6 @@ distributor_url = https://github.com/techysy/deepseek-harness-fnos
 desktop_uidir   = ui
 desktop_applaunchname = dsh.Application
 service_port    = 28000
-desc            = DeepSeek 官方 Agent 浏览器 UI 飞牛常驻应用，内置离线依赖与管理面板（官方 iframe FPK 直通）。
+desc            = DeepSeek Harness 浏览器界面与管理面板。请先在飞牛应用中心安装 Node.js 24（nodejs_v24）和 Bun（bunjs），再安装上游 iframe 版 FPK。
 source          = thirdparty
 checksum        =

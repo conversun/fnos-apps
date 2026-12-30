@@ -159,15 +159,15 @@ check_manifest_values() {
         fi
     fi
 
-    local meta_env file_prefix expected_appname
+    local meta_env app_name="" file_prefix="" expected_appname
     meta_env="$(scripts_app_dir "$slug")/meta.env"
-    file_prefix=""
     if [ -f "$meta_env" ]; then
+        app_name="$(grep -E '^APP_NAME=' "$meta_env" | head -1 | cut -d= -f2- | tr -d "\"'" || true)"
         file_prefix="$(grep -E '^FILE_PREFIX=' "$meta_env" | head -1 | cut -d= -f2- | tr -d '"' || true)"
     fi
-    expected_appname="${file_prefix:-$slug}"
+    expected_appname="${app_name:-${file_prefix:-$slug}}"
     if [ "$appname" != "$expected_appname" ]; then
-        fail "$slug: manifest.appname='$appname' != expected '$expected_appname' (FILE_PREFIX from meta.env, fallback to slug)"
+        fail "$slug: manifest.appname='$appname' != expected '$expected_appname' (APP_NAME, FILE_PREFIX, or slug)"
         ok=0
     fi
 

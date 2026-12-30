@@ -7,6 +7,20 @@ source "$SCRIPT_DIR/meta.env"
 # shellcheck source=../../lib/gh-api.sh
 source "$SCRIPT_DIR/../../lib/gh-api.sh"
 
+SOURCE_MANIFEST="$SCRIPT_DIR/../../../apps/fnmonitor/fnos/manifest"
+
+manifest_value() {
+  awk -v key="$1" '
+    $0 ~ "^[[:space:]]*" key "[[:space:]]*=" {
+      sub(/^[^=]*=[[:space:]]*/, "")
+      sub(/[[:space:]]+$/, "")
+      value = $0
+      count++
+    }
+    END { if (count == 1) print value }
+  '
+}
+
 ARCH="${ARCH:-}"
 case "$ARCH" in
   x86|arm) ;;
@@ -57,22 +71,28 @@ if ! gzip -t "$TEMP_FPK" || ! tar -tzf "$TEMP_FPK" >/dev/null; then
   echo "FPK 压缩包校验失败: $ASSET_NAME" >&2
   exit 1
 fi
-if ! PLATFORM="$(tar -xOzf "$TEMP_FPK" manifest | awk '
-  /^[[:space:]]*platform[[:space:]]*=/ {
-    sub(/^[^=]*=[[:space:]]*/, "")
-    sub(/[[:space:]]+$/, "")
-    print
-  }
-')"; then
+if ! PACKAGE_MANIFEST="$(tar -xOzf "$TEMP_FPK" manifest)"; then
   echo "无法读取 $ASSET_NAME 中的 manifest" >&2
   exit 1
 fi
+
+# The catalog reads the source manifest, so the published package must agree.
+for key in appname desktop_applaunchname; do
+  expected="$(manifest_value "$key" < "$SOURCE_MANIFEST")"
+  actual="$(manifest_value "$key" <<< "$PACKAGE_MANIFEST")"
+  if [ -z "$expected" ] || [ "$actual" != "$expected" ]; then
+    echo "$ASSET_NAME 的 manifest $key 应为 ${expected:-空}，实际为 ${actual:-空}" >&2
+    exit 1
+  fi
+done
+
+PLATFORM="$(manifest_value platform <<< "$PACKAGE_MANIFEST")"
 EXPECTED_PLATFORM="$ARCH"
 if [ "$ASSET_NAME" = "$ALL_ASSET" ]; then
   EXPECTED_PLATFORM=all
 fi
 if [ "$PLATFORM" != "$EXPECTED_PLATFORM" ]; then
-  echo "$ASSET_NAME 的 manifest platform 应为 $EXPECTED_PLATFORM，实际为 ${PLATFORM:-空}" >&2
+  echo "$ASSET_NAME 的 manifest platform 应为 ${EXPECTED_PLATFORM}，实际为 ${PLATFORM:-空}" >&2
   exit 1
 fi
 
