@@ -4,11 +4,20 @@ set -euo pipefail
 export COPYFILE_DISABLE=1
 version=${1:?用法: bash scripts/sign-store.sh <商店版本> [打包修订版]}
 revision=${2:-}
-[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 2
+[[ "$version" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]] || exit 2
+major=$((10#${BASH_REMATCH[1]}))
+minor=$((10#${BASH_REMATCH[2]}))
+patch=$((10#${BASH_REMATCH[3]}))
+if (( major < 1 || (major == 1 && (minor < 9 || (minor == 9 && patch < 11))) )); then
+  echo "飞牛网关需要商店 1.9.11 或更高版本" >&2
+  exit 2
+fi
 [[ -z "$revision" || "$revision" =~ ^r[1-9][0-9]*$ ]] || exit 2
 fpk_version="${version}${revision:+-$revision}"
 root=$(cd "$(dirname "$0")/.." && pwd)
-src="$root/apps/fnos-apps-store/fnos"
+project=apps/fnos-apps-store/fnos
+changes=$(git -C "$root" status --porcelain -- "$project")
+[[ -z "$changes" ]] || { echo "请先核对并提交商店打包目录的改动" >&2; exit 1; }
 fnpack=$(command -v "${FNPACK:-fnpack}") || { echo "请安装支持签名的 fnpack" >&2; exit 1; }
 if [[ "$fnpack" != /* ]]; then fnpack="$PWD/$fnpack"; fi
 "$fnpack" cert --help >/dev/null
@@ -21,6 +30,8 @@ trap 'rm -rf "$work"' EXIT
 out="$root/dist/fnos-apps-store_$fpk_version"
 [[ ! -e "$out" ]] || { echo "输出已存在 $out" >&2; exit 1; }
 mkdir -p "$root/dist" "$work/packages"
+git -C "$root" archive HEAD "$project" | tar -xf - -C "$work"
+src="$work/$project"
 repo=conversun/fnos-store
 release=$(gh api "repos/$repo/releases/tags/v$version")
 for arch in x86 arm; do
@@ -31,7 +42,9 @@ for arch in x86 arm; do
   stage="$work/$arch"
   mkdir -p "$stage/app"
   cp -R "$src"/{cmd,config,wizard,ICON.PNG,ICON_256.PNG} "$stage/"
-  cp -R "$src"/{ui,config} "$stage/app/"
+  # fnpack includes the top-level config directory in app.tgz.
+  cp -R "$src/ui" "$stage/app/"
+  cp "$src/ICON_256.PNG" "$stage/app/ui/images/256.png"
   sed -e "s/^version .*/version         = $version/" -e "s/^platform .*/platform        = $arch/" \
     "$src/manifest" > "$stage/manifest"
   printf 'fpk_version     = %s\n' "$fpk_version" >> "$stage/manifest"
