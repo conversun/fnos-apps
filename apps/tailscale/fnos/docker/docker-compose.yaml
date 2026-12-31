@@ -3,6 +3,9 @@ services:
     image: ${DOCKER_MIRROR}docker.io/tailscale/tailscale:v${VERSION}
     container_name: tailscale
     network_mode: host
+    # Not the image's own entrypoint: until someone logs in, that one gives up and
+    # restarts every minute, which voids the login link shown in the browser.
+    entrypoint: ["tailscaled", "--statedir=/var/lib/tailscale"]
     cap_add:
       - NET_ADMIN
       - NET_RAW
@@ -11,9 +14,48 @@ services:
     volumes:
       - ${TRIM_PKGVAR:?}/data:/var/lib/tailscale
       - /dev/net/tun:/dev/net/tun
+      - tailscale-run:/var/run/tailscale
     environment:
-      - TS_STATE_DIR=/var/lib/tailscale
-      - TS_USERSPACE=false
-      - TS_AUTH_ONCE=true
       - TZ=Asia/Shanghai
     restart: unless-stopped
+
+  # Tailscale's own web interface. Whoever opens it can log this NAS in to a
+  # tailnet, so it only listens locally and is published through the fnOS
+  # gateway, which lets administrators in.
+  web:
+    image: ${DOCKER_MIRROR}docker.io/tailscale/tailscale:v${VERSION}
+    container_name: tailscale-web
+    network_mode: host
+    depends_on:
+      - tailscale
+    # A NAS that was never logged in starts with the image's usual default of not
+    # taking over DNS. Existing logins keep their preferences.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        until state=$$(tailscale status --json 2>/dev/null); do sleep 1; done
+        case "$$state" in
+          *'"HaveNodeKey": true'*) ;;
+          *) tailscale set --accept-dns=false ;;
+        esac
+        exec tailscale web --listen=127.0.0.1:25252 --prefix=/app/tailscale
+    volumes:
+      - tailscale-run:/var/run/tailscale
+    restart: unless-stopped
+
+  gateway:
+    image: ${DOCKER_MIRROR}docker.io/library/nginx:1.28-alpine
+    container_name: tailscale-gateway
+    network_mode: host
+    depends_on:
+      - web
+    # nginx refuses to start on a socket left behind by an unclean stop.
+    entrypoint: ["sh", "-c", "rm -f /gateway/app.sock && exec nginx -g 'daemon off;'"]
+    volumes:
+      - ${TRIM_APPDEST:?}:/gateway
+      - ${TRIM_APPDEST:?}/docker/nginx.conf:/etc/nginx/nginx.conf:ro
+    restart: unless-stopped
+
+volumes:
+  tailscale-run:

@@ -4,7 +4,7 @@
         "items": [
             {
                 "type": "tips",
-                "helpText": "Tailscale 是零配置 VPN。安装后需要通过 docker logs tailscale 查看认证链接，在浏览器中完成登录。"
+                "helpText": "Tailscale 是零配置 VPN。安装后点击桌面上的 Tailscale 图标，在页面中登录即可。"
             }
         ]
     }

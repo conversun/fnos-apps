@@ -2,7 +2,7 @@
 
 - 基于 [Tailscale v${VERSION}](https://github.com/tailscale/tailscale/releases/tag/v${VERSION})
 - 平台: fnOS
-- 默认端口: ${DEFAULT_PORT}${REVISION_NOTE}
+- 访问方式: 飞牛桌面图标（管理员）${REVISION_NOTE}
 - 基于 Docker 容器运行，需要 fnOS Docker 环境
 - 使用 host 网络模式，WireGuard 默认端口: 41641/udp
 

@@ -1,0 +1,6 @@
+{
+    "type": "skip",
+    "note": "管理页面仅通过 fnOS 统一网关和 Unix Socket 提供，不监听局域网端口；需在 fnOS 实机验证登录页面。",
+    "skip_arch": [],
+    "startup_timeout_seconds": 30
+}

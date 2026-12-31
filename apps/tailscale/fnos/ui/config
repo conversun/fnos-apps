@@ -1,15 +1,15 @@
 {
     ".url": {
-        "tailscale.Application":
-        {
+        "tailscale.Application": {
             "title": "Tailscale",
             "desc": "Tailscale VPN client",
             "icon": "images/{0}.png",
-            "type": "url",
-            "port": "8088",
-            "protocol": "http",
-            "url": "/",
-            "allUsers": true
+            "type": "iframe",
+            "protocol": "",
+            "gatewayPrefix": "/app/tailscale",
+            "gatewaySocket": "app.sock",
+            "url": "/app/tailscale/",
+            "allUsers": false
         }
     }
 }
