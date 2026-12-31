@@ -1,0 +1,14 @@
+appname         = agent-canvas
+version         = 0.0.0
+display_name    = OpenHands Agent Canvas
+platform        = x86
+maintainer      = OpenHands
+maintainer_url  = https://github.com/OpenHands/OpenHands
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = agent-canvas.Application
+service_port    = 8830
+desc            = 在网页中运行和管理 AI 编程智能体，支持 OpenHands、Claude Code、Codex、OpenCode 与定时自动化任务。
+source          = thirdparty
+checksum        =

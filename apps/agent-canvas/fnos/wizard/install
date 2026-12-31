@@ -1,0 +1,22 @@
+[
+    {
+        "stepTitle": "设置 Agent Canvas 访问密钥",
+        "items": [
+            {
+                "type": "password",
+                "field": "wizard_agent_canvas_key",
+                "label": "访问密钥",
+                "helpText": "首次打开网页时需要输入。请使用 16–128 位字母、数字、下划线或短横线，不要复用其他密码。",
+                "rules": [
+                    { "required": true, "message": "请设置访问密钥" },
+                    { "min": 16, "max": 128, "message": "请输入 16–128 个字符" },
+                    { "pattern": "^[A-Za-z0-9_-]+$", "message": "只能使用字母、数字、下划线和短横线" }
+                ]
+            },
+            {
+                "type": "tips",
+                "helpText": "镜像下载约 1.7 GB，解压后约 5 GB，请为 Docker 所在存储空间预留至少 12 GB。智能体可以在容器内执行任意命令，并读写「应用文件 → AgentCanvas」中的项目，请勿将端口直接暴露到公网。"
+            }
+        ]
+    }
+]

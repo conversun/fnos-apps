@@ -1,0 +1,25 @@
+{
+    "port-config": {
+        "protocol-file": "AgentCanvas.sc"
+    },
+    "data-share": {
+        "shares": [
+            {
+                "name": "AgentCanvas",
+                "permission": {
+                    "rw": [
+                        "agent-canvas"
+                    ]
+                }
+            }
+        ]
+    },
+    "docker-project": {
+        "projects": [
+            {
+                "name": "agent-canvas",
+                "path": "docker"
+            }
+        ]
+    }
+}

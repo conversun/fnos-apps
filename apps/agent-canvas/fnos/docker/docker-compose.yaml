@@ -1,0 +1,31 @@
+services:
+  agent-canvas:
+    image: ${DOCKER_MIRROR}ghcr.io/openhands/agent-canvas:${VERSION}
+    container_name: agent-canvas
+    # start.sh maps the image's user to the fnOS app user, then drops root.
+    user: "0:0"
+    entrypoint: ["tini", "--", "/bin/bash", "/usr/local/bin/fnos-agent-canvas-start"]
+    ports:
+      - "${TRIM_SERVICE_PORT:-8830}:8000"
+    volumes:
+      # The image declares .openhands as a volume, so it needs its own mount.
+      - "${TRIM_PKGVAR:?}/home:/home/openhands"
+      - "${TRIM_PKGVAR:?}/openhands:/home/openhands/.openhands"
+      - "/var/apps/agent-canvas/shares/AgentCanvas:/projects"
+      - "./start.sh:/usr/local/bin/fnos-agent-canvas-start:ro"
+    environment:
+      TZ: Asia/Shanghai
+      APP_UID: "${TRIM_UID:?}"
+      APP_GID: "${TRIM_GID:?}"
+      LOCAL_BACKEND_API_KEY: "${wizard_agent_canvas_key:?Agent Canvas access key required}"
+      # The port is open to the LAN, so the page must ask for the key.
+      AGENT_CANVAS_ALLOW_LAN_SESSION_KEY: "false"
+      AGENT_CANVAS_DISABLE_TELEMETRY: "1"
+      VITE_DO_NOT_TRACK: "1"
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, curl, -fsS, --noproxy, "*", "http://127.0.0.1:8000/alive"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s

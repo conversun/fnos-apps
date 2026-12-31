@@ -1,0 +1,14 @@
+{
+    ".url": {
+        "agent-canvas.Application": {
+            "title": "Agent Canvas",
+            "desc": "AI 编程智能体工作台",
+            "icon": "images/{0}.png",
+            "type": "url",
+            "port": "8830",
+            "protocol": "http",
+            "url": "/canvas",
+            "allUsers": false
+        }
+    }
+}

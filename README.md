@@ -1,7 +1,7 @@
 # fnOS Apps
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Apps](https://img.shields.io/badge/apps-207-2ea44f)
+![Apps](https://img.shields.io/badge/apps-208-2ea44f)
 ![Platform](https://img.shields.io/badge/fnOS-third--party-orange)
 
 面向飞牛 fnOS 的第三方应用打包仓库。自动跟踪上游版本，构建可直接安装的 `.fpk` 包。
@@ -24,6 +24,7 @@
 |:---:|---|---:|---|:---:|:---:|
 | <img src="apps/copaw/fnos/ICON.PNG" width="28"> | **CoPaw** | `8088` | 基于 AgentScope 的个人 AI 助手工作站，支持多渠道聊天、本地大模型和定时任务 | [GitHub](https://github.com/agentscope-ai/CoPaw) | [Release][r-copaw] |
 | <img src="apps/arcreel/fnos/ICON.PNG" width="28"> | **ArcReel** | `1241` | Agent 驱动的 AI 视频创作工作台，安装时设置管理员密码 | [GitHub](https://github.com/ArcReel/ArcReel) | [Release][r-arcreel] |
+| <img src="apps/agent-canvas/fnos/ICON.PNG" width="28"> | **[OpenHands Agent Canvas](apps/agent-canvas/README.md)** | `8830` | 在网页中并行运行 OpenHands、Claude Code、Codex 等编程智能体，支持定时自动化 | [GitHub](https://github.com/OpenHands/OpenHands) | [Release](https://github.com/conversun/fnos-apps/releases?q=agent-canvas) |
 | <img src="apps/hermes-agent/fnos/ICON.PNG" width="28"> | **Hermes Agent** | `9119` | 支持工具、记忆和多渠道接入的 AI Agent，提供带密码登录的仪表板 | [GitHub](https://github.com/NousResearch/hermes-agent) | [Release][r-hermes-agent] |
 | <img src="apps/deepseek-harness/fnos/ICON.PNG" width="28"> | **DeepSeek Harness** | `28000` | 官方双架构 iframe FPK，保留 `dsh` 标识；依赖 Node.js 24 与 Bun，管理面板 `28001` | [GitHub](https://github.com/techysy/deepseek-harness-fnos) | [Release][r-deepseek-harness] |
 | <img src="apps/cowagent/fnos/ICON.PNG" width="28"> | **CowAgent** | `9899` | AI 超级助手，支持微信/飞书/钉钉/QQ/Web 等多平台接入，基于大语言模型的智能对话 | [GitHub](https://github.com/zhayujie/CowAgent) | [Release][r-cowagent] |
@@ -266,7 +267,9 @@
 
 ## 发现页应用
 
-商店「发现」页提供原作者的下载链接。打开「查看来源」，选择与 NAS 架构匹配的 `.fpk`，再通过飞牛应用中心手动安装。完整列表见 [recommended.json](recommended.json)，这些推荐不计入上方的应用总数。
+第三方作者发布的应用会出现在商店对应的分类中，「发现」只列出这些应用。商店直接从原作者的 GitHub Release 下载，自动选择 NAS 架构并核对 SHA-256，不转存、不修改安装包。这类安装包大多没有签名，安装前需要确认。包含多个应用、只有预发布版或仍需实机验证的来源仅提供「查看来源」。完整列表见 [recommended.json](recommended.json)，不计入上方的应用总数。
+
+收录新应用时，在 `recommended.json` 填写 `category` 和 `assets`（各架构安装包文件名的正则），再运行 `scripts/ci/resolve-recommended.sh <name>`。脚本从安装包读取真实应用名、版本和端口，每天自动更新。
 
 | 应用 | 用途 | 安装前须知 |
 |---|---|---|
