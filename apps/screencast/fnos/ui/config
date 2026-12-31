@@ -1,0 +1,15 @@
+{
+    ".url": {
+        "screencast.Application":
+        {
+            "title": "ScreenCast",
+            "desc": "ScreenCast 远程大屏播控系统",
+            "icon": "images/{0}.png",
+            "type": "url",
+            "port": "3700",
+            "protocol": "http",
+            "url": "/admin",
+            "allUsers": true
+        }
+    }
+}

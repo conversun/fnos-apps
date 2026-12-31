@@ -1,0 +1,13 @@
+services:
+  screencast:
+    image: ${DOCKER_MIRROR}ghcr.io/hopekayo/screencast:${VERSION}
+    container_name: screencast
+    ports:
+      - "${TRIM_SERVICE_PORT}:3700"
+    volumes:
+      - ${TRIM_PKGVAR:?}/data:/app/data
+      - ${TRIM_PKGVAR:?}/uploads:/app/uploads
+    environment:
+      - PORT=3700
+      - TZ=Asia/Shanghai
+    restart: unless-stopped
