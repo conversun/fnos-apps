@@ -1,0 +1,13 @@
+#!/bin/bash
+
+validate_preinst() {
+    local octet='(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])'
+    local private_ipv4="^(10\\.${octet}|172\\.(1[6-9]|2[0-9]|3[01])|192\\.168)\\.${octet}\\.${octet}$"
+    local uuid_v4='^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'
+
+    # Also validate input from clients that do not enforce wizard patterns.
+    [[ ${wizard_oh_my_sage_nas_ip:-} =~ $private_ipv4 ]] ||
+        error_exit "请填写 NAS 的私有局域网 IPv4 地址，不含端口。"
+    [[ ${wizard_oh_my_sage_pair_code:-} =~ $uuid_v4 ]] ||
+        error_exit "请填写本次安装新生成的小写随机 UUID v4 配对码。"
+}

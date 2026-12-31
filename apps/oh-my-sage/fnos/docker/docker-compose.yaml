@@ -1,0 +1,31 @@
+services:
+  oh-my-sage:
+    image: ghcr.io/allocnode/oh-my-sage:${VERSION}
+    container_name: oh-my-sage
+    restart: unless-stopped
+    stop_grace_period: 20s
+    ports:
+      - "${wizard_oh_my_sage_nas_ip:?NAS LAN IPv4 required}:${TRIM_SERVICE_PORT:-3790}:3790"
+    environment:
+      MCP_HTTP_HOST: "0.0.0.0"
+      MCP_HTTP_PORT: "3790"
+      MCP_ALLOWED_HOSTS: "${wizard_oh_my_sage_nas_ip:?NAS LAN IPv4 required},localhost,127.0.0.1"
+      OH_MY_SAGE_STATE_DIR: "/var/lib/mijia-geek-mcp"
+      OH_MY_SAGE_HISTORY_DAYS: "7"
+      OH_MY_SAGE_HISTORY_MAX_ROWS: "200000"
+      OH_MY_SAGE_SETUP: "1"
+      OH_MY_SAGE_ADVERTISE: "${wizard_oh_my_sage_nas_ip:?NAS LAN IPv4 required}:${TRIM_SERVICE_PORT:-3790}"
+      OH_MY_SAGE_PAIR_CODE: "${wizard_oh_my_sage_pair_code:?Private pairing code required}"
+      MIJIA_USE_SETUP: "1"
+      MIJIA_LIVE_GATEWAY: "1"
+      MIJIA_AUTO_LOGIN: "1"
+      MIJIA_ACCOUNT_FILE: "/data/account/private/mijia.json"
+    volumes:
+      - oh-my-sage-state:/var/lib/mijia-geek-mcp
+      - oh-my-sage-account:/data/account
+    labels:
+      com.centurylinklabs.watchtower.enable: "false"
+
+volumes:
+  oh-my-sage-state:
+  oh-my-sage-account:

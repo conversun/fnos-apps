@@ -1,0 +1,15 @@
+[
+    {
+        "stepTitle": "安装后如何登录与添加媒体库",
+        "items": [
+            {
+                "type": "tips",
+                "helpText": "启动 Amane 后，在飞牛 Docker 中打开 amane 容器的日志，找到 api token auth enabled 行的 token。打开 Amane 桌面入口（默认端口 18008），粘贴 API Token 登录。请妥善保管 Token，首次登录请使用可信局域网，远程访问请使用 HTTPS。"
+            },
+            {
+                "type": "tips",
+                "helpText": "如需扫描媒体，先将影片放到飞牛文件管理「应用文件 → Amane」，然后在 Amane「管理 → 媒体库」中添加 /media 或其中的子目录。整理落盘会写入 NFO、图片，并可能移动影片。"
+            }
+        ]
+    }
+]

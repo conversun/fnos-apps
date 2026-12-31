@@ -1,10 +1,10 @@
 # PROJECT KNOWLEDGE BASE
 
-**Updated:** 2026-08-16
+**Updated:** 2026-12-31
 
 ## OVERVIEW
 
-Monorepo packaging **165** third-party apps as `.fpk` installers for fnOS NAS. Pure bash — downloads
+Monorepo packaging **198** third-party apps as `.fpk` installers for fnOS NAS. Pure bash — downloads
 upstream release artifacts (or references upstream Docker images), merges them with a shared lifecycle
 framework, and emits `.fpk` tarballs. Daily CI tracks upstream versions and publishes per-app GitHub
 releases; `apps.json` is regenerated from those releases and is what the app store reads.
@@ -13,8 +13,8 @@ Two packaging modes:
 
 | Mode | Count | Shape |
 |---|---:|---|
-| **Docker** | 106 | `apps/<slug>/fnos/docker/docker-compose.yaml`; `app.tgz` holds only the compose file + UI |
-| **Native** | 59 | upstream binary repackaged into `app.tgz`; driven by `cmd/service-setup` |
+| **Docker** | 119 | `apps/<slug>/fnos/docker/docker-compose.yaml` references the upstream image |
+| **Native** | 79 | upstream binary repackaged into `app.tgz` or original upstream FPK |
 
 ## STRUCTURE
 

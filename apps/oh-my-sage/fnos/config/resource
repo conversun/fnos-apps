@@ -1,0 +1,13 @@
+{
+    "port-config": {
+        "protocol-file": "oh-my-sage.sc"
+    },
+    "docker-project": {
+        "projects": [
+            {
+                "name": "oh-my-sage",
+                "path": "docker"
+            }
+        ]
+    }
+}

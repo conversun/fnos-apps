@@ -1,0 +1,16 @@
+#!/bin/bash
+
+case "${1:-}" in
+    start|stop)
+        exit 0
+        ;;
+    status)
+        if [[ "$(docker inspect --format '{{.State.Running}}' oh-my-sage 2>/dev/null)" == true ]]; then
+            exit 0
+        fi
+        exit 3
+        ;;
+    *)
+        exit 1
+        ;;
+esac

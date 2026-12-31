@@ -1,0 +1,36 @@
+[
+    {
+        "stepTitle": "配置 Oh My Sage 局域网服务",
+        "items": [
+            {
+                "type": "tips",
+                "helpText": "请先下载 <a href=\"https://github.com/allocnode/oh-my-sage/releases\" target=\"_blank\" rel=\"noopener noreferrer\">Oh My Sage 桌面客户端</a>。在桌面端选择「安装到 NAS」→「导入 Compose 文件」，填写相同的 NAS 地址和服务端口 3790。保存文件后展开「查看一次性配对码」，将生成的配对码填到此处。安装启动后，回到桌面端选择「服务已启动，设置访问密码」。"
+            },
+            {
+                "type": "tips",
+                "helpText": "桌面客户端通过明文 HTTP 连接服务。只在可信的局域网使用，禁止将端口转发到公网。请保管好配对码与含该配对码的 Compose 文件。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_oh_my_sage_nas_ip",
+                "label": "NAS 私有 IPv4 地址",
+                "helpText": "填写桌面客户端可访问的 NAS 地址，例如 192.168.1.10。不含协议或端口。",
+                "rules": [
+                    { "required": true, "message": "请填写 NAS 的私有局域网 IPv4 地址" },
+                    { "pattern": "^(10\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])|172\\.(1[6-9]|2[0-9]|3[01])|192\\.168)\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$", "message": "请输入 10.x.x.x、172.16–31.x.x 或 192.168.x.x 格式的 IPv4 地址" }
+                ]
+            },
+            {
+                "type": "password",
+                "field": "wizard_oh_my_sage_pair_code",
+                "label": "一次性配对码",
+                "helpText": "填写为本次安装新生成的 36 字符小写随机 UUID v4，可从桌面客户端复制。每次安装使用新码。",
+                "rules": [
+                    { "required": true, "message": "请填写本次安装生成的配对码" },
+                    { "min": 36, "message": "配对码为 36 个字符" },
+                    { "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$", "message": "请输入 36 字符小写随机 UUID v4，保留连字符" }
+                ]
+            }
+        ]
+    }
+]

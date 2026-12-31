@@ -1,0 +1,15 @@
+{
+    ".url": {
+        "amane.Application":
+        {
+            "title": "Amane",
+            "desc": "影片元数据管理与刮削",
+            "icon": "images/{0}.png",
+            "type": "url",
+            "port": "18008",
+            "protocol": "http",
+            "url": "/",
+            "allUsers": false
+        }
+    }
+}

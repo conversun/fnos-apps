@@ -1,7 +1,7 @@
 # fnOS Apps
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Apps](https://img.shields.io/badge/apps-193-2ea44f)
+![Apps](https://img.shields.io/badge/apps-198-2ea44f)
 ![Platform](https://img.shields.io/badge/fnOS-third--party-orange)
 
 面向飞牛 fnOS 的第三方应用打包仓库。自动跟踪上游版本，构建可直接安装的 `.fpk` 包。
@@ -44,6 +44,7 @@
 | <img src="apps/plex/fnos/ICON.PNG" width="28"> | **Plex** | `32400` | 媒体服务器，支持硬件转码 | [官网](https://www.plex.tv) | [Release][r-plex] |
 | <img src="apps/emby/fnos/ICON.PNG" width="28"> | **Emby** | `8096` | 媒体管理与流式传输 | [官网](https://emby.media) | [Release][r-emby] |
 | <img src="apps/jellyfin/fnos/ICON.PNG" width="28"> | **Jellyfin** | `8097` | 开源媒体系统，内置 FFmpeg | [官网](https://jellyfin.org) | [Release][r-jellyfin] |
+| <img src="apps/amane/fnos/ICON.PNG" width="28"> | **[Amane](apps/amane/README.md)** | `18008` | 私人影库，多源刮削影片信息，为 Emby 和 Jellyfin 生成 NFO 与海报 | [GitHub](https://github.com/sqzw-x/amane) | [Release](https://github.com/conversun/fnos-apps/releases?q=amane) |
 | <img src="apps/m3u-studio/fnos/ICON.PNG" width="28"> | **M3U Studio** | `8324` | IPTV 频道列表、台标和 EPG 编辑器，持久保存频道与账号数据 | [GitHub](https://github.com/cachemiao/m3u-studio) | [Release][r-m3u-studio] |
 | <img src="apps/gaps-2/fnos/ICON.PNG" width="28"> | **GAPS-2** | `4277` | 媒体库缺失影片扫描，保留加密配置与密钥；上游镜像仅支持 x86 | [GitHub](https://github.com/primetime43/GAPS-2) | [Release][r-gaps-2] |
 | <img src="apps/fnysfd/fnos/ICON.PNG" width="28"> | **fnysfd** | `28006` | 飞牛影视原生反代服务，代理端口 `28005`；仅支持 x86，ARM 上游程序尚不兼容 | [GitHub](https://github.com/544849412/fnysfd) | [Release][r-fnysfd] |
@@ -177,6 +178,7 @@
 | <img src="apps/it-tools/fnos/ICON.PNG" width="28"> | **IT-Tools** | `8280` | 开发者工具箱 | [官网](https://it-tools.tech) | [Release][r-it-tools] |
 | <img src="apps/mattermost/fnos/ICON.PNG" width="28"> | **Mattermost** | `8065` | 企业即时通讯，Slack 替代 | [官网](https://mattermost.com) | [Release][r-mattermost] |
 | <img src="apps/homeassistant/fnos/ICON.PNG" width="28"> | **Home Assistant** | `8123` | 智能家居中枢平台 | [官网](https://www.home-assistant.io) | [Release][r-homeassistant] |
+| <img src="apps/oh-my-sage/fnos/ICON.PNG" width="28"> | **[Oh My Sage](apps/oh-my-sage/README.md)** | `3790` | 米家极客版自动化 MCP 服务，需配合桌面客户端和支持极客版的米家中枢 | [GitHub](https://github.com/allocnode/oh-my-sage) | [Release](https://github.com/conversun/fnos-apps/releases?q=oh-my-sage) |
 | <img src="apps/nginx-proxy-manager/fnos/ICON.PNG" width="28"> | **Nginx Proxy Manager** | `81` | 反向代理可视化管理 | [GitHub](https://github.com/NginxProxyManager/nginx-proxy-manager) | [Release][r-npm] |
 | <img src="apps/dpanel/fnos/ICON.PNG" width="28"> | **DPanel** | `8807` | 轻量级 Docker 管理面板 | [GitHub](https://github.com/donknap/dpanel) | [Release][r-dpanel] |
 | <img src="apps/netdata/fnos/ICON.PNG" width="28"> | **Netdata** | `19999` | 实时系统性能监控 | [官网](https://www.netdata.cloud) | [Release][r-netdata] |

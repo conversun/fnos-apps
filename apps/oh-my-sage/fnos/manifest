@@ -1,0 +1,14 @@
+appname         = oh-my-sage
+version         = 0.0.0
+display_name    = Oh My Sage
+platform        = x86
+maintainer      = allocnode
+maintainer_url  = https://github.com/allocnode/oh-my-sage
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+service_port    = 3790
+checkport       = true
+ctl_stop        = true
+desc            = Oh My Sage 桌面客户端的米家局域网服务，支持极客版主中枢的设备查询和自动化管理。通过桌面客户端配对使用。
+source          = thirdparty
+checksum        =

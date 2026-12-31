@@ -1,0 +1,25 @@
+{
+    "port-config": {
+        "protocol-file": "Amane.sc"
+    },
+    "data-share": {
+        "shares": [
+            {
+                "name": "Amane",
+                "permission": {
+                    "rw": [
+                        "amane"
+                    ]
+                }
+            }
+        ]
+    },
+    "docker-project": {
+        "projects": [
+            {
+                "name": "amane",
+                "path": "docker"
+            }
+        ]
+    }
+}

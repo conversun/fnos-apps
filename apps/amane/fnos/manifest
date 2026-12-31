@@ -1,0 +1,14 @@
+appname         = amane
+version         = 0.0.0
+display_name    = Amane
+platform        = x86
+maintainer      = sqzw-x
+maintainer_url  = https://github.com/sqzw-x/amane
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = amane.Application
+service_port    = 18008
+desc            = 私有影片元数据管理服务，支持多源刮削、媒体库扫描和 NFO 整理，可配合 Emby 或 Jellyfin 使用。
+source          = thirdparty
+checksum        =
