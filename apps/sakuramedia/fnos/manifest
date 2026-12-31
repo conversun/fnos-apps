@@ -1,0 +1,15 @@
+appname         = sakuramedia
+version         = 0.0.0
+display_name    = SakuraMedia
+platform        = x86
+maintainer      = SakuraMedia
+maintainer_url  = https://github.com/tinypinglite/sakuramedia
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = sakuramedia.Application
+service_port    = 38000
+checkport       = false
+desc            = 自建私人影库工作台：本地/115/光鸭只读扫描与托管库、多源刮削、缩略图时间轴、以图搜画面、STRM 导出
+source          = thirdparty
+checksum        =

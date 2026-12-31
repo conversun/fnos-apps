@@ -1,0 +1,13 @@
+#!/bin/bash
+# Docker mode: fnOS manages container lifecycle via compose.
+is_docker_running () {
+    docker inspect sakuramedia-postgres 2>/dev/null | grep -q "\"Status\": \"running\"," || return 1
+    docker inspect sakuramedia 2>/dev/null | grep -q "\"Status\": \"running\"," || return 1
+    return 0
+}
+case $1 in
+start) exit 0 ;;
+stop) exit 0 ;;
+status) if is_docker_running; then exit 0; else exit 3; fi ;;
+*) exit 1 ;;
+esac

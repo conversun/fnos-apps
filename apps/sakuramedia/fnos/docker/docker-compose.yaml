@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: ${DOCKER_MIRROR}docker.io/library/postgres:16-alpine
+    container_name: sakuramedia-postgres
+    environment:
+      - POSTGRES_DB=sakuramedia
+      - POSTGRES_USER=sakuramedia
+      - POSTGRES_PASSWORD=sakuramedia
+    volumes:
+      - ${TRIM_PKGVAR:?}/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sakuramedia -d sakuramedia"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  sakuramedia:
+    image: ${DOCKER_MIRROR}ghcr.io/tinypinglite/sakuramediabe:v${VERSION}
+    container_name: sakuramedia
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${TRIM_SERVICE_PORT}:8000"
+    environment:
+      - PUID=0
+      - PGID=0
+      - TZ=Asia/Shanghai
+    volumes:
+      - ${TRIM_PKGVAR:?}/data:/data
+      - ${wizard_media_path:-/vol1}:/mnt
+    restart: unless-stopped
