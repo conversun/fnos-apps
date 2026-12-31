@@ -1,0 +1,14 @@
+appname         = iosbackup
+version         = 0.0.0
+display_name    = iOS Backup
+platform        = x86
+maintainer      = Razeen Cheng
+maintainer_url  = https://github.com/razeencheng/iosbackup
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = iosbackup.Application
+service_port    = 19000
+desc            = 在可信局域网备份 iPhone 和 iPad。使用特权容器、宿主机网络和 USB 设备，安装时须明确确认。
+source          = thirdparty
+checksum        =

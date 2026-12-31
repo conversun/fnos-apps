@@ -1,0 +1,30 @@
+services:
+  trek:
+    image: ${DOCKER_MIRROR}docker.io/mauriceboe/trek:${VERSION}
+    container_name: trek
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - KILL
+    tmpfs:
+      - /tmp:noexec,nosuid,size=128m
+    ports:
+      - "${TRIM_SERVICE_PORT:-13003}:3000"
+    volumes:
+      - "${TRIM_PKGVAR:?}/data:/app/data"
+      - "${TRIM_PKGVAR:?}/uploads:/app/uploads"
+    environment:
+      TZ: Asia/Shanghai
+      COOKIE_SECURE: "false"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped

@@ -1,0 +1,22 @@
+[
+    {
+        "stepTitle": "设置 Foldergram 管理员密码",
+        "items": [
+            {
+                "type": "password",
+                "field": "wizard_foldergram_admin_password",
+                "label": "管理员密码",
+                "helpText": "请设置独立密码。应用在首次启动时启用密码保护，已有数据库会继续使用已保存的密码。",
+                "rules": [
+                    { "required": true, "message": "请设置管理员密码" },
+                    { "min": 8, "max": 256, "message": "请输入 8–256 个字符" },
+                    { "pattern": "\\S", "message": "密码不能全部为空白字符" }
+                ]
+            },
+            {
+                "type": "tips",
+                "helpText": "将原始照片和视频放到飞牛文件管理「应用文件 → Foldergram」。应用以只读方式扫描此目录，缩略图、预览和播放缓存保存在应用数据中。"
+            }
+        ]
+    }
+]

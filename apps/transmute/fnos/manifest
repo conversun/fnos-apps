@@ -1,0 +1,14 @@
+appname         = transmute
+version         = 0.0.0
+display_name    = Transmute
+platform        = x86
+maintainer      = transmute-app
+maintainer_url  = https://github.com/transmute-app/transmute
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = transmute.Application
+service_port    = 3313
+desc            = 自托管文件转换与压缩服务，支持图片、音视频、文档、表格和字幕等格式。
+source          = thirdparty
+checksum        =

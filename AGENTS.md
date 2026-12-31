@@ -4,7 +4,7 @@
 
 ## OVERVIEW
 
-Monorepo packaging **198** third-party apps as `.fpk` installers for fnOS NAS. Pure bash — downloads
+Monorepo packaging **207** third-party apps as `.fpk` installers for fnOS NAS. Pure bash — downloads
 upstream release artifacts (or references upstream Docker images), merges them with a shared lifecycle
 framework, and emits `.fpk` tarballs. Daily CI tracks upstream versions and publishes per-app GitHub
 releases; `apps.json` is regenerated from those releases and is what the app store reads.
@@ -13,7 +13,7 @@ Two packaging modes:
 
 | Mode | Count | Shape |
 |---|---:|---|
-| **Docker** | 119 | `apps/<slug>/fnos/docker/docker-compose.yaml` references the upstream image |
+| **Docker** | 128 | `apps/<slug>/fnos/docker/docker-compose.yaml` references the upstream image |
 | **Native** | 79 | upstream binary repackaged into `app.tgz` or original upstream FPK |
 
 ## STRUCTURE
@@ -56,6 +56,7 @@ fnos-apps/
 | Docker status override | `apps/*/fnos/cmd/main` | Docker apps only — start/stop are no-ops, status uses `docker inspect` |
 | Build locally | `apps/*/update_*.sh` | `--arch x86｜arm` |
 | CI build contract | `scripts/apps/<slug>/` | meta.env, build.sh, get-latest-version.sh, release-notes.tpl |
+| Docker packaging helper | `scripts/lib/docker-package.sh` | GitHub semver releases with versioned Compose images, e.g. `foldergram` |
 | Single-platform apps | `scripts/apps/<slug>/meta.env` | `SUPPORTED_ARCH=x86` (default `"x86 arm"`) |
 | Categories | `scripts/apps/<slug>/meta.env` | ai, automation, browser, content, download, media, network, store, system |
 

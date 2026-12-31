@@ -1,0 +1,12 @@
+#!/bin/bash
+
+address="${wizard_base_url:-}"
+origin_pattern='^https://([A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?|\[[0-9A-Fa-f:.]+\])(:([1-9][0-9]{0,4}))?/?$'
+if [[ ! "$address" =~ $origin_pattern ]] ||
+    [[ -n "${BASH_REMATCH[4]:-}" && "${BASH_REMATCH[4]}" -gt 65535 ]]; then
+    printf '%s\n' "请填写实际使用的 HTTPS 根地址，例如 https://send.example.com。" \
+        > "${TRIM_TEMP_LOGFILE:-/dev/stderr}"
+    exit 1
+fi
+
+exit 0

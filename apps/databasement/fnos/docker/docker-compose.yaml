@@ -1,0 +1,24 @@
+services:
+  databasement:
+    image: ${DOCKER_MIRROR}docker.io/davidcrty/databasement:${VERSION}
+    container_name: databasement
+    user: "${TRIM_UID:?}:${TRIM_GID:?}"
+    ports:
+      - "${TRIM_SERVICE_PORT:-2226}:2226"
+    volumes:
+      - "${TRIM_PKGVAR:?}:/data"
+      - "./start.sh:/usr/local/bin/fnos-databasement-start:ro"
+    command: ["/bin/sh", "/usr/local/bin/fnos-databasement-start"]
+    environment:
+      APP_DISPLAY_TIMEZONE: Asia/Shanghai
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /data/database.sqlite
+      ENABLE_QUEUE_WORKER: "true"
+      ENABLE_SCHEDULER: "true"
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, curl, -fsS, "http://127.0.0.1:2226/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s

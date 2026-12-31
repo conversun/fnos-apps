@@ -1,0 +1,14 @@
+{
+    ".url": {
+        "openfamily.Application": {
+            "title": "OpenFamily",
+            "desc": "家庭日历、家务与菜单",
+            "icon": "images/{0}.png",
+            "type": "url",
+            "port": "13001",
+            "protocol": "http",
+            "url": "/",
+            "allUsers": false
+        }
+    }
+}

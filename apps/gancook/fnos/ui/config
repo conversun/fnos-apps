@@ -1,0 +1,14 @@
+{
+    ".url": {
+        "gancook.Application": {
+            "title": "干饭厨子",
+            "desc": "家庭点菜、菜谱与食材库存",
+            "icon": "images/{0}.png",
+            "type": "url",
+            "port": "13002",
+            "protocol": "http",
+            "url": "/",
+            "allUsers": false
+        }
+    }
+}

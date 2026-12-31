@@ -1,0 +1,37 @@
+services:
+  iosbackup:
+    image: ${DOCKER_MIRROR}ghcr.io/razeencheng/iosbackup:v${VERSION}
+    container_name: iosbackup
+    network_mode: host
+    privileged: true
+    labels:
+      org.fnos-apps.iosbackup.permission-consent: "${wizard_iosbk_confirm:?}"
+    environment:
+      TZ: Asia/Shanghai
+      PORT: "${TRIM_SERVICE_PORT:-19000}"
+      LOG_LEVEL: INFO
+      IOSBK_LISTEN_ADDR: "${wizard_iosbk_listen_addr:?}"
+      IOSBK_AUTH_ENABLED: "true"
+      IOSBK_INSECURE_ALLOW_REMOTE: "false"
+      IOSBK_TRUST_DEVICE_ENABLED: "false"
+      IOSBK_ENABLE_EXPERIMENTAL_OPERATIONS: "false"
+      IOSBK_CONNECTOR_ENABLED: "false"
+      IOSBK_CONFIGS_DIR: /configs
+      IOSBK_BACKUPS_DIR: /backups
+      IOSBK_DEVICE_DISCONNECT_GRACE: 30s
+    volumes:
+      # The upstream application sets its configuration root to mode 0700 before starting.
+      - "${TRIM_PKGVAR:?}/private:/configs"
+      - "${TRIM_PKGVAR:?}/private/backups:/backups"
+      - "${TRIM_PKGVAR:?}/private/lockdown:/var/lib/lockdown"
+      - /dev/bus/usb:/dev/bus/usb
+      - /run/udev:/run/udev:ro
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+      - /var/run:size=16m,mode=0755
+    restart: unless-stopped
+    stop_grace_period: 20s
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"

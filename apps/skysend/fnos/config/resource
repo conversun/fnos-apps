@@ -1,0 +1,13 @@
+{
+    "port-config": {
+        "protocol-file": "SkySend.sc"
+    },
+    "docker-project": {
+        "projects": [
+            {
+                "name": "skysend",
+                "path": "docker"
+            }
+        ]
+    }
+}

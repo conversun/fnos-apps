@@ -1,0 +1,25 @@
+{
+    "port-config": {
+        "protocol-file": "Foldergram.sc"
+    },
+    "data-share": {
+        "shares": [
+            {
+                "name": "Foldergram",
+                "permission": {
+                    "ro": [
+                        "foldergram"
+                    ]
+                }
+            }
+        ]
+    },
+    "docker-project": {
+        "projects": [
+            {
+                "name": "foldergram",
+                "path": "docker"
+            }
+        ]
+    }
+}

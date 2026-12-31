@@ -1,0 +1,4 @@
+{
+    "type": "skip",
+    "note": "本地 FPK 测试容器无法启动 Docker 应用。飞牛宿主可通过 / 检查 GanCook 登录入口。"
+}

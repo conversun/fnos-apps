@@ -1,0 +1,11 @@
+[
+    {
+        "stepTitle": "首次登录 Transmute",
+        "items": [
+            {
+                "type": "tips",
+                "helpText": "首次启动后请在可信局域网打开 Transmute（默认端口 3313），在 Create Admin Account 页面填写用户名和至少 8 个字符的密码。第一个账号将成为管理员，请及时完成设置。"
+            }
+        ]
+    }
+]

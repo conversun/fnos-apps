@@ -1,0 +1,34 @@
+services:
+  backrest:
+    image: ${DOCKER_MIRROR}ghcr.io/garethgeorge/backrest:v${VERSION}
+    container_name: backrest
+    user: "${TRIM_UID:?}:${TRIM_GID:?}"
+    ports:
+      - "${TRIM_SERVICE_PORT:-19898}:9898"
+    volumes:
+      - "${TRIM_PKGVAR:?}:/state"
+      - "/var/apps/backrest/shares/BackrestSource:/source:ro"
+      - "/var/apps/backrest/shares/BackrestRepos:/repos"
+      - "/var/apps/backrest/shares/BackrestRestore:/restore"
+    environment:
+      BACKREST_PORT: "0.0.0.0:9898"
+      BACKREST_CONFIG: /state/config.json
+      BACKREST_DATA: /state
+      XDG_CACHE_HOME: /state/cache
+      XDG_CONFIG_HOME: /state
+      HOME: /state
+      TZ: Asia/Shanghai
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        umask 077
+        chmod 700 /state
+        exec /backrest
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, curl, -fsS, "http://127.0.0.1:9898/readyz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

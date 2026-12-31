@@ -1,0 +1,35 @@
+{
+    "port-config": {
+        "protocol-file": "Backrest.sc"
+    },
+    "data-share": {
+        "shares": [
+            {
+                "name": "BackrestSource",
+                "permission": {
+                    "ro": ["backrest"]
+                }
+            },
+            {
+                "name": "BackrestRepos",
+                "permission": {
+                    "rw": ["backrest"]
+                }
+            },
+            {
+                "name": "BackrestRestore",
+                "permission": {
+                    "rw": ["backrest"]
+                }
+            }
+        ]
+    },
+    "docker-project": {
+        "projects": [
+            {
+                "name": "backrest",
+                "path": "docker"
+            }
+        ]
+    }
+}

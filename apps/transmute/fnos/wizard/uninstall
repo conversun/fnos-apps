@@ -1,0 +1,21 @@
+[
+    {
+        "stepTitle": "卸载 Transmute",
+        "items": [
+            {
+                "type": "tips",
+                "helpText": "卸载前请备份 Transmute 应用数据中的账号、设置、上传文件和转换结果。"
+            },
+            {
+                "type": "radio",
+                "field": "wizard_delete_data",
+                "label": "应用数据",
+                "initValue": "false",
+                "options": [
+                    {"label": "保留应用数据供重新安装使用", "value": "false"},
+                    {"label": "永久删除应用数据", "value": "true"}
+                ]
+            }
+        ]
+    }
+]

@@ -1,0 +1,14 @@
+appname         = openfamily
+version         = 0.0.0
+display_name    = OpenFamily
+platform        = x86
+maintainer      = NexaFlow France
+maintainer_url  = https://github.com/NexaFlowFrance/OpenFamily
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = openfamily.Application
+service_port    = 13001
+desc            = 私有家庭看板，支持共享日历、购物清单、每周菜单和家务分工。
+source          = thirdparty
+checksum        =

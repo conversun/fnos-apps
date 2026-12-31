@@ -286,6 +286,42 @@
       "source_url": "https://github.com/Lansingd/moonlight-fnos/releases/tag/v1.2.0",
       "latest_version": "1.2.0",
       "updated_at": "2026-11-30T01:34:10Z"
+    },
+    {
+      "name": "fast-note-sync",
+      "display_name": "Fast Note Sync",
+      "description": "自托管 Obsidian 笔记同步。需直连 WebSocket，FN Connect 不支持同步。",
+      "source_url": "https://github.com/haierkeys/fast-note-sync-service/releases/latest",
+      "github_repo": "haierkeys/fast-note-sync-service",
+      "latest_version": "3.7.2",
+      "updated_at": "2026-12-28T02:54:19Z"
+    },
+    {
+      "name": "mibee-nvr",
+      "display_name": "MiBee NVR",
+      "description": "ONVIF 摄像头录像与回放，请选原生包。限制录像和摄像头凭据访问。",
+      "source_url": "https://github.com/Mi-Bee-Studio/MiBeeNvr/releases/latest",
+      "github_repo": "Mi-Bee-Studio/MiBeeNvr",
+      "latest_version": "0.17.1",
+      "updated_at": "2026-12-22T08:13:25Z"
+    },
+    {
+      "name": "terma",
+      "display_name": "Terma",
+      "description": "网页 SSH/SFTP/VNC，需 Node.js 22。凭据不按飞牛账号隔离。",
+      "source_url": "https://github.com/zmide/Terma/releases/latest",
+      "github_repo": "zmide/Terma",
+      "latest_version": "1.8.8",
+      "updated_at": "2026-12-30T11:33:00Z"
+    },
+    {
+      "name": "rental",
+      "display_name": "Rental（租房管理）",
+      "description": "管理租约和水电账单，支持飞牛登录。请限制租户资料访问。",
+      "source_url": "https://github.com/TechFunWay/rental/releases/latest",
+      "github_repo": "TechFunWay/rental",
+      "latest_version": "0.18.3",
+      "updated_at": "2026-12-29T07:36:50Z"
     }
   ]
 }

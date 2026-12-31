@@ -1,0 +1,4 @@
+{
+    "type": "skip",
+    "note": "本地 FPK 测试容器无法启动需要宿主机网络和 USB 的 Docker 应用。请在绑定的 NAS 局域网地址上检查 /healthz 并用实际设备验证备份。"
+}

@@ -1,0 +1,15 @@
+services:
+  skysend:
+    image: ${DOCKER_MIRROR}docker.io/skyfay/skysend:v${VERSION}
+    container_name: skysend
+    ports:
+      - "${TRIM_SERVICE_PORT:-13004}:3000"
+    volumes:
+      - "${TRIM_PKGVAR:?}/data:/data"
+      - "${TRIM_PKGVAR:?}/uploads:/uploads"
+    environment:
+      TZ: Asia/Shanghai
+      BASE_URL: "${wizard_base_url:?}"
+      PUID: "${TRIM_UID:?}"
+      PGID: "${TRIM_GID:?}"
+    restart: unless-stopped

@@ -1,0 +1,11 @@
+services:
+  openfamily:
+    image: ghcr.io/nexaflowfrance/openfamily:${VERSION}
+    container_name: openfamily
+    ports:
+      - "${TRIM_SERVICE_PORT:-13001}:3000"
+    volumes:
+      - "${TRIM_PKGVAR:?}/data:/data"
+    environment:
+      TZ: Asia/Shanghai
+    restart: unless-stopped

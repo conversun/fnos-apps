@@ -1,0 +1,13 @@
+{
+    "port-config": {
+        "protocol-file": "GanCook.sc"
+    },
+    "docker-project": {
+        "projects": [
+            {
+                "name": "gancook",
+                "path": "docker"
+            }
+        ]
+    }
+}

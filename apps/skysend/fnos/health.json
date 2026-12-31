@@ -1,0 +1,4 @@
+{
+    "type": "skip",
+    "note": "本地 FPK 测试容器无法启动 Docker 应用。飞牛宿主可通过反代后端的 /api/health 检查 SkySend，再通过配置的 HTTPS 地址验证分享流程。"
+}

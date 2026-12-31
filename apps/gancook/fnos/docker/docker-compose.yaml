@@ -1,0 +1,11 @@
+services:
+  gancook:
+    image: ghcr.io/gloridust/gancook:${VERSION}
+    container_name: gancook
+    ports:
+      - "${TRIM_SERVICE_PORT:-13002}:3000"
+    volumes:
+      - "${TRIM_PKGVAR:?}/data:/data"
+    environment:
+      TZ: Asia/Shanghai
+    restart: unless-stopped

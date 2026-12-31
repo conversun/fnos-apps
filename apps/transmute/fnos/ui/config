@@ -1,0 +1,14 @@
+{
+    ".url": {
+        "transmute.Application": {
+            "title": "Transmute",
+            "desc": "文件转换与压缩",
+            "icon": "images/{0}.png",
+            "type": "url",
+            "port": "3313",
+            "protocol": "http",
+            "url": "/",
+            "allUsers": false
+        }
+    }
+}

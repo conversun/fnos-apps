@@ -1,0 +1,14 @@
+{
+    ".url": {
+        "iosbackup.Application": {
+            "title": "iOS Backup",
+            "desc": "仅在安装时指定的 NAS 局域网地址上管理设备备份",
+            "icon": "images/{0}.png",
+            "type": "url",
+            "port": "19000",
+            "protocol": "http",
+            "url": "/",
+            "allUsers": false
+        }
+    }
+}

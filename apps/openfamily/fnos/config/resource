@@ -1,0 +1,13 @@
+{
+    "port-config": {
+        "protocol-file": "OpenFamily.sc"
+    },
+    "docker-project": {
+        "projects": [
+            {
+                "name": "openfamily",
+                "path": "docker"
+            }
+        ]
+    }
+}

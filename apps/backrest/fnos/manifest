@@ -1,0 +1,14 @@
+appname         = backrest
+version         = 0.0.0
+display_name    = Backrest
+platform        = x86
+maintainer      = Gareth George
+maintainer_url  = https://github.com/garethgeorge/backrest
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = backrest.Application
+service_port    = 19898
+desc            = restic 网页管理工具，支持文件快照、定时备份、保留策略以及从本地或远端仓库恢复。
+source          = thirdparty
+checksum        =

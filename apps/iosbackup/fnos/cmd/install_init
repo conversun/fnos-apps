@@ -1,0 +1,18 @@
+#!/bin/bash
+
+reject_install() {
+    printf '%s\n' "$1" > "${TRIM_TEMP_LOGFILE:-/dev/stderr}"
+    exit 1
+}
+
+if [[ "${wizard_iosbk_confirm:-}" != "accept" ]]; then
+    reject_install "如同意授予特权容器、宿主机网络和 USB 设备访问权限，请在安装向导输入 accept。"
+fi
+
+listen_addr="${wizard_iosbk_listen_addr:-}"
+octet='(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])'
+if [[ ! "$listen_addr" =~ ^(10\.$octet|172\.(1[6-9]|2[0-9]|3[01])|192\.168)\.$octet\.$octet$ ]]; then
+    reject_install "请输入 NAS 在可信局域网使用的私有 IPv4 地址。"
+fi
+
+exit 0

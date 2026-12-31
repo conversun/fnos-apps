@@ -1,0 +1,21 @@
+[
+    {
+        "stepTitle": "卸载 SkySend",
+        "items": [
+            {
+                "type": "tips",
+                "helpText": "卸载前请备份数据库和上传文件。删除应用数据后，现有分享及回传链接将无法恢复。"
+            },
+            {
+                "type": "radio",
+                "field": "wizard_delete_data",
+                "label": "应用数据",
+                "initValue": "false",
+                "options": [
+                    {"label": "保留应用数据供重新安装使用", "value": "false"},
+                    {"label": "永久删除应用数据", "value": "true"}
+                ]
+            }
+        ]
+    }
+]

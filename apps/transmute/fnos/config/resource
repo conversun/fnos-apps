@@ -1,0 +1,13 @@
+{
+    "port-config": {
+        "protocol-file": "Transmute.sc"
+    },
+    "docker-project": {
+        "projects": [
+            {
+                "name": "transmute",
+                "path": "docker"
+            }
+        ]
+    }
+}

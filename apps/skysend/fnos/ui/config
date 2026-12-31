@@ -1,0 +1,14 @@
+{
+    ".url": {
+        "skysend.Application": {
+            "title": "SkySend",
+            "desc": "检查 SkySend 后端。分享文件请使用安装时填写的 HTTPS 地址。",
+            "icon": "images/{0}.png",
+            "type": "url",
+            "port": "13004",
+            "protocol": "http",
+            "url": "/api/health",
+            "allUsers": false
+        }
+    }
+}

@@ -1,0 +1,27 @@
+services:
+  foldergram:
+    image: ${DOCKER_MIRROR}ghcr.io/foldergram/foldergram:${VERSION}
+    container_name: foldergram
+    user: "${TRIM_UID:?}:${TRIM_GID:?}"
+    # Run the upstream server script without relying on root's Corepack cache.
+    command: [node, scripts/run-workspace-script.mjs, server, start]
+    ports:
+      - "${TRIM_SERVICE_PORT:-4141}:4141"
+    volumes:
+      - "${TRIM_PKGVAR:?}:/data"
+      - "/var/apps/foldergram/shares/Foldergram:/gallery:ro"
+    environment:
+      TZ: Asia/Shanghai
+      DATA_ROOT: /data
+      GALLERY_ROOT: /gallery
+      INITIAL_ADMIN_PASSWORD: "${wizard_foldergram_admin_password:?Foldergram admin password required}"
+      IMAGE_DETAIL_SOURCE: preview
+      DERIVATIVE_MODE: eager
+      VIDEO_DELIVERY_MODE: streaming
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:4141/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

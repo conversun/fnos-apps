@@ -1,0 +1,21 @@
+[
+    {
+        "stepTitle": "设置 SkySend 的 HTTPS 地址",
+        "items": [
+            {
+                "type": "tips",
+                "helpText": "先为 SkySend 准备带有效证书的 HTTPS 反向代理，将其转发到 NAS 的 13004 端口。请使用下方填写的地址上传、下载和生成分享链接。13004 是 HTTP 后端端口，请仅允许代理和受信任的管理设备访问。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_base_url",
+                "label": "浏览器访问的 HTTPS 根地址",
+                "initValue": "",
+                "rules": [
+                    {"required": true, "message": "请输入实际使用的 HTTPS 地址"},
+                    {"pattern": "^https://([A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?|\\[[0-9A-Fa-f:.]+\\])(:[1-9][0-9]{0,4})?/?$", "message": "请输入类似 https://send.example.com 的根地址"}
+                ]
+            }
+        ]
+    }
+]

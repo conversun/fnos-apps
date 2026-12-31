@@ -1,0 +1,14 @@
+appname         = databasement
+version         = 0.0.0
+display_name    = Databasement
+platform        = x86
+maintainer      = David-Crty
+maintainer_url  = https://github.com/David-Crty/databasement
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = databasement.Application
+service_port    = 2226
+desc            = 数据库备份与恢复工具，支持多种数据库、定时备份、本地目录及远端存储。
+source          = thirdparty
+checksum        =

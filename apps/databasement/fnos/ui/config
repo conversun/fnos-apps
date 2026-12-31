@@ -1,0 +1,14 @@
+{
+    ".url": {
+        "databasement.Application": {
+            "title": "Databasement",
+            "desc": "数据库定时备份与恢复",
+            "icon": "images/{0}.png",
+            "type": "url",
+            "port": "2226",
+            "protocol": "http",
+            "url": "/",
+            "allUsers": false
+        }
+    }
+}

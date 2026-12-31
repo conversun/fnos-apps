@@ -1,0 +1,14 @@
+appname         = foldergram
+version         = 0.0.0
+display_name    = Foldergram
+platform        = x86
+maintainer      = foldergram
+maintainer_url  = https://github.com/foldergram/foldergram
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = foldergram.Application
+service_port    = 4141
+desc            = 浏览 NAS 文件夹中的照片和视频，支持时间流、相册和只读接入 Immich。
+source          = thirdparty
+checksum        =

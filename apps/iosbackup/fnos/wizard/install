@@ -1,0 +1,40 @@
+[
+    {
+        "stepTitle": "单独确认宿主机访问权限",
+        "items": [
+            {
+                "type": "tips",
+                "helpText": "<b>高权限应用</b>。iOS Backup 使用特权容器和宿主机网络（host），可访问宿主机 USB 设备及 udev 信息。特权容器拥有宿主机级权限。请仅在你管理的 NAS 和可信局域网中安装。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_iosbk_confirm",
+                "label": "如同意授予以上权限，请输入 accept",
+                "initValue": "",
+                "rules": [
+                    {"required": true, "message": "如同意授予以上权限，请输入 accept"},
+                    {"pattern": "^accept$", "message": "请完整输入小写 accept"}
+                ]
+            }
+        ]
+    },
+    {
+        "stepTitle": "限制管理页面的监听地址",
+        "items": [
+            {
+                "type": "tips",
+                "helpText": "管理页面只在填写的私有 IPv4 地址和 19000 端口监听。请使用可信局域网中的固定地址，禁止公网转发。管理认证始终开启，首次启动生成随机密码，管理员可在飞牛 Docker 的 iosbackup 容器日志中查看。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_iosbk_listen_addr",
+                "label": "NAS 的私有局域网 IPv4 地址",
+                "initValue": "",
+                "rules": [
+                    {"required": true, "message": "请输入 NAS 的私有 IPv4 地址"},
+                    {"pattern": "^(10\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])|172\\.(1[6-9]|2[0-9]|3[01])|192\\.168)\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$", "message": "请输入 NAS 使用的 10.x、172.16–31.x 或 192.168.x 私有 IPv4 地址"}
+                ]
+            }
+        ]
+    }
+]

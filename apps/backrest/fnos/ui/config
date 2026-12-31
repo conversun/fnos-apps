@@ -1,0 +1,14 @@
+{
+    ".url": {
+        "backrest.Application": {
+            "title": "Backrest",
+            "desc": "restic 文件备份与恢复",
+            "icon": "images/{0}.png",
+            "type": "url",
+            "port": "19898",
+            "protocol": "http",
+            "url": "/",
+            "allUsers": false
+        }
+    }
+}

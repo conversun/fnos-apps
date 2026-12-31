@@ -1,0 +1,14 @@
+{
+    ".url": {
+        "trek.Application": {
+            "title": "TREK",
+            "desc": "协作旅行规划与费用分摊",
+            "icon": "images/{0}.png",
+            "type": "url",
+            "port": "13003",
+            "protocol": "http",
+            "url": "/",
+            "allUsers": false
+        }
+    }
+}

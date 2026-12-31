@@ -1,0 +1,13 @@
+{
+    "port-config": {
+        "protocol-file": "Databasement.sc"
+    },
+    "docker-project": {
+        "projects": [
+            {
+                "name": "databasement",
+                "path": "docker"
+            }
+        ]
+    }
+}

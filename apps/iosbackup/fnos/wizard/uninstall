@@ -1,0 +1,11 @@
+[
+    {
+        "stepTitle": "卸载 iOS Backup",
+        "items": [
+            {
+                "type": "tips",
+                "helpText": "卸载默认保留设备备份、应用配置、凭据、主密钥和 USB/Wi-Fi 配对记录。如需彻底清理，请由 NAS 管理员在卸载前记录 <code>/var/apps/iosbackup/var</code> 指向的实际路径。卸载后核对该路径，确认无需保留数据后，再谨慎清理其中的 <code>private</code> 目录。"
+            }
+        ]
+    }
+]

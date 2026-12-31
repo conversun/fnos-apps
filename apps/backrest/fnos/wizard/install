@@ -1,0 +1,15 @@
+[
+    {
+        "stepTitle": "首次登录与备份目录",
+        "items": [
+            {
+                "type": "tips",
+                "helpText": "安装后请立即在可信局域网打开 Backrest（默认端口 19898），创建管理员并保持认证开启。仓库密码请单独保存。"
+            },
+            {
+                "type": "tips",
+                "helpText": "把备份源文件放在飞牛「应用文件 → BackrestSource」，应用以只读方式访问 /source。本地仓库放在 BackrestRepos（/repos），恢复目标选 BackrestRestore（/restore）内的独立目录。"
+            }
+        ]
+    }
+]

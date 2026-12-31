@@ -1,0 +1,14 @@
+appname         = gancook
+version         = 0.0.0
+display_name    = 干饭厨子
+platform        = x86
+maintainer      = Gloridust
+maintainer_url  = https://github.com/Gloridust/GanCook
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = gancook.Application
+service_port    = 13002
+desc            = 家庭点菜系统，支持发起饭局、认领做饭、管理菜谱和食材库存。
+source          = thirdparty
+checksum        =

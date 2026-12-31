@@ -1,7 +1,7 @@
 # fnOS Apps
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Apps](https://img.shields.io/badge/apps-198-2ea44f)
+![Apps](https://img.shields.io/badge/apps-207-2ea44f)
 ![Platform](https://img.shields.io/badge/fnOS-third--party-orange)
 
 面向飞牛 fnOS 的第三方应用打包仓库。自动跟踪上游版本，构建可直接安装的 `.fpk` 包。
@@ -74,6 +74,7 @@
 | <img src="apps/lyranest/fnos/ICON.PNG" width="28"> | **LyraNest** | `8080` | 律巢音乐：自托管多端音乐服务，共享曲库/歌单/播放队列，支持歌词偏移与离线下载 | [GitHub](https://github.com/WHWgogogo/LyraNest) | [Release][r-lyranest] |
 | <img src="apps/miair-next/fnos/ICON.PNG" width="28"> | **MiAir Next** | `8300` | 将小米小爱音箱转换为 DLNA 渲染器与 AirPlay 接收器，含 Web 管理后台 | [GitHub](https://github.com/deerwan/miair-next) | [Release][r-miair-next] |
 | <img src="apps/fntv-plus/fnos/ICON.PNG" width="28"> | **Fntv-Plus** | `22350` | 飞牛影视网页端增强（官方 fpk 直通）：海报墙/B站弹幕/豆瓣·Trakt 同步/跳片头，反代注入、卸载还原 | [GitHub](https://github.com/YDMY007/Fntv-Plus-fpk) | [Release][r-fntv-plus] |
+| <img src="apps/foldergram/fnos/ICON.PNG" width="28"> | **[Foldergram](apps/foldergram/README.md)** | `4141` | 使用只读照片目录浏览本地相册和视频，支持接入 Immich | [GitHub](https://github.com/foldergram/foldergram) | [Release](https://github.com/conversun/fnos-apps/releases?q=foldergram) |
 
 ### ⬇️ 下载工具
 
@@ -123,6 +124,11 @@
 | <img src="apps/menote/fnos/ICON.PNG" width="28"> | **MeNote** | `3107` | 轻量笔记知识库（官方 fpk 直通）：Markdown/双链/知识图谱，P2P 隧道供手机直连 | [GitHub](https://github.com/yafoo/menote) | [Release][r-menote] |
 | <img src="apps/litepan/fnos/ICON.PNG" width="28"> | **LitePan** | `桌面` | 多网盘聚合挂载与浏览（官方 fpk 直通） | [GitHub](https://github.com/qilin-zhu/LitePan-fpk) | [Release][r-litepan] |
 | <img src="apps/niupic/fnos/ICON.PNG" width="28"> | **NiuPic 牛图** | `桌面` | 图片素材检索浏览（官方 fpk 直通）：数十万级图库、RAW/HEIC 支持；仅 x86 | [GitHub](https://github.com/LiuFudi/NiuPic) | [Release][r-niupic] |
+| <img src="apps/openfamily/fnos/ICON.PNG" width="28"> | **[OpenFamily](apps/openfamily/README.md)** | `13001` | 家庭共享日历、购物清单与家务看板，支持中文和 Home Assistant | [GitHub](https://github.com/NexaFlowFrance/OpenFamily) | [Release](https://github.com/conversun/fnos-apps/releases?q=openfamily) |
+| <img src="apps/gancook/fnos/ICON.PNG" width="28"> | **[GanCook](apps/gancook/README.md)** | `13002` | 家人一起点菜、认领做饭和餐后评分，首次注册者成为管理员 | [GitHub](https://github.com/Gloridust/GanCook) | [Release](https://github.com/conversun/fnos-apps/releases?q=gancook) |
+| <img src="apps/trek/fnos/ICON.PNG" width="28"> | **[TREK](apps/trek/README.md)** | `13003` | 共同规划旅行路线，管理预订、行李清单和费用分摊 | [GitHub](https://github.com/liketrek/TREK) | [Release](https://github.com/conversun/fnos-apps/releases?q=trek) |
+| <img src="apps/skysend/fnos/ICON.PNG" width="28"> | **[SkySend](apps/skysend/README.md)** | `13004` | 加密分享文件与便笺，支持回传链接和到期清理，需配置 HTTPS | [GitHub](https://github.com/Skyfay/SkySend) | [Release](https://github.com/conversun/fnos-apps/releases?q=skysend) |
+| <img src="apps/transmute/fnos/ICON.PNG" width="28"> | **[Transmute](apps/transmute/README.md)** | `3313` | 在局域网转换和压缩图片、音视频、文档与字幕 | [GitHub](https://github.com/transmute-app/transmute) | [Release](https://github.com/conversun/fnos-apps/releases?q=transmute) |
 
 ### 🎵 媒体自动化
 
@@ -194,6 +200,9 @@
 | <img src="apps/fnmonitor/fnos/ICON.PNG" width="28"> | **fnmonitor 飞牛监控** | `8777` | 系统监控面板（官方 fpk 直通）：CPU/内存/磁盘/温度/风扇/Docker，流量功耗统计与硬盘休眠保护 | [GitHub](https://github.com/MisiteQ/fnmonitor) | [Release][r-fnmonitor] |
 | <img src="apps/fnos-oidc-bridge/fnos/ICON.PNG" width="28"> | **OIDC SSO Bridge** | `4223` | 飞牛 OIDC 单点登录桥接（官方 fpk 直通），为第三方应用提供统一认证 | [GitHub](https://github.com/BeFortune/fnos-oidc-bridge) | [Release][r-fnos-oidc-bridge] |
 | <img src="apps/pushme-server/fnos/ICON.PNG" width="28"> | **PushMe Server** | `3010` | 自托管消息推送服务端（官方 fpk 直通），Web 面板/API 3010、MQTT/WebSocket 3100 | [GitHub](https://github.com/yafoo/pushme-server) | [Release][r-pushme-server] |
+| <img src="apps/backrest/fnos/ICON.PNG" width="28"> | **[Backrest](apps/backrest/README.md)** | `19898` | 通过网页管理 restic 备份计划、浏览快照和恢复文件 | [GitHub](https://github.com/garethgeorge/backrest) | [Release](https://github.com/conversun/fnos-apps/releases?q=backrest) |
+| <img src="apps/databasement/fnos/ICON.PNG" width="28"> | **[Databasement](apps/databasement/README.md)** | `2226` | 为多种数据库安排定时备份、保留策略和跨服务器恢复 | [GitHub](https://github.com/David-Crty/databasement) | [Release](https://github.com/conversun/fnos-apps/releases?q=databasement) |
+| <img src="apps/iosbackup/fnos/ICON.PNG" width="28"> | **[iOS Backup](apps/iosbackup/README.md)** | `19000` | 通过 USB 配对后在局域网备份 iPhone 和 iPad，需特权容器和主机网络，实验性恢复默认关闭 | [GitHub](https://github.com/razeencheng/iosbackup) | [Release](https://github.com/conversun/fnos-apps/releases?q=iosbackup) |
 
 ### 🌐 网络工具
 

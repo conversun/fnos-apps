@@ -1,0 +1,14 @@
+appname         = skysend
+version         = 0.0.0
+display_name    = SkySend
+platform        = x86
+maintainer      = Skyfay
+maintainer_url  = https://github.com/Skyfay/SkySend
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = skysend.Application
+service_port    = 13004
+desc            = 自托管的加密文件和笔记分享服务，支持有效期、下载次数限制及文件回传。
+source          = thirdparty
+checksum        =

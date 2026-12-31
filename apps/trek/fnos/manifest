@@ -1,0 +1,14 @@
+appname         = trek
+version         = 0.0.0
+display_name    = TREK
+platform        = x86
+maintainer      = liketrek
+maintainer_url  = https://github.com/liketrek/TREK
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = trek.Application
+service_port    = 13003
+desc            = 协作旅行规划工具，支持行程路线、预订管理、行李清单与费用分摊。
+source          = thirdparty
+checksum        =
