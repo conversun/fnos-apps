@@ -13,7 +13,7 @@ Two packaging modes:
 
 | Mode | Count | Shape |
 |---|---:|---|
-| **Docker** | 128 | `apps/<slug>/fnos/docker/docker-compose.yaml` references the upstream image |
+| **Docker** | 131 | `apps/<slug>/fnos/docker/docker-compose.yaml` references the upstream image |
 | **Native** | 79 | upstream binary repackaged into `app.tgz` or original upstream FPK |
 
 ## STRUCTURE

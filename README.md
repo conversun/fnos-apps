@@ -81,6 +81,7 @@
 | <img src="apps/melody-hub/fnos/ICON.PNG" width="28"> | **[MelodyHub](apps/melody-hub/README.md)** | `3006` | 聚合音乐搜索、下载与歌曲管理（仅 x86） | [GitHub](https://github.com/gefl24/melody-hub) | [Release](https://github.com/conversun/fnos-apps/releases?q=melody-hub) |
 | <img src="apps/songloft/fnos/ICON.PNG" width="28"> | **[Songloft](apps/songloft/README.md)** | `58091` | 管理本地音乐并通过浏览器播放 | [GitHub](https://github.com/songloft-org/songloft) | [Release](https://github.com/conversun/fnos-apps/releases?q=songloft) |
 | <img src="apps/vibenvr/fnos/ICON.PNG" width="28"> | **[VibeNVR](apps/vibenvr/README.md)** | `8087` | 管理网络摄像头与录像，支持硬件加速转码（仅 x86） | [GitHub](https://github.com/spupuz/VibeNVR) | [Release](https://github.com/conversun/fnos-apps/releases?q=vibenvr) |
+| <img src="apps/sakuramedia/fnos/ICON.PNG" width="28"> | **[SakuraMedia](apps/sakuramedia/README.md)** | `38000` | 成人影片（JAV / NSFW）私人影库，支持本地与 115 / 光鸭网盘、元数据刮削和 STRM 导出 | [GitHub](https://github.com/tinypinglite/sakuramedia) | [Release](https://github.com/conversun/fnos-apps/releases?q=sakuramedia) |
 
 ### ⬇️ 下载工具
 
@@ -133,6 +134,7 @@
 | <img src="apps/niupic/fnos/ICON.PNG" width="28"> | **NiuPic 牛图** | `桌面` | 图片素材检索浏览（官方 fpk 直通）：数十万级图库、RAW/HEIC 支持；仅 x86 | [GitHub](https://github.com/LiuFudi/NiuPic) | [Release][r-niupic] |
 | <img src="apps/openfamily/fnos/ICON.PNG" width="28"> | **[OpenFamily](apps/openfamily/README.md)** | `13001` | 家庭共享日历、购物清单与家务看板，支持中文和 Home Assistant | [GitHub](https://github.com/NexaFlowFrance/OpenFamily) | [Release](https://github.com/conversun/fnos-apps/releases?q=openfamily) |
 | <img src="apps/gancook/fnos/ICON.PNG" width="28"> | **[GanCook](apps/gancook/README.md)** | `13002` | 家人一起点菜、认领做饭和餐后评分，首次注册者成为管理员 | [GitHub](https://github.com/Gloridust/GanCook) | [Release](https://github.com/conversun/fnos-apps/releases?q=gancook) |
+| <img src="apps/screencast/fnos/ICON.PNG" width="28"> | **[ScreenCast](apps/screencast/README.md)** | `3700` | 远程大屏与数字标牌播控，管理后台设密码，播放页免登录 | [GitHub](https://github.com/hopekayo/ScreenCast) | [Release](https://github.com/conversun/fnos-apps/releases?q=screencast) |
 | <img src="apps/trek/fnos/ICON.PNG" width="28"> | **[TREK](apps/trek/README.md)** | `13003` | 共同规划旅行路线，管理预订、行李清单和费用分摊 | [GitHub](https://github.com/liketrek/TREK) | [Release](https://github.com/conversun/fnos-apps/releases?q=trek) |
 | <img src="apps/skysend/fnos/ICON.PNG" width="28"> | **[SkySend](apps/skysend/README.md)** | `13004` | 加密分享文件与便笺，支持回传链接和到期清理，需配置 HTTPS | [GitHub](https://github.com/Skyfay/SkySend) | [Release](https://github.com/conversun/fnos-apps/releases?q=skysend) |
 | <img src="apps/transmute/fnos/ICON.PNG" width="28"> | **[Transmute](apps/transmute/README.md)** | `3313` | 在局域网转换和压缩图片、音视频、文档与字幕 | [GitHub](https://github.com/transmute-app/transmute) | [Release](https://github.com/conversun/fnos-apps/releases?q=transmute) |

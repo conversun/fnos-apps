@@ -2,18 +2,6 @@
     "port-config": {
         "protocol-file": "ScreenCast.sc"
     },
-    "data-share": {
-        "shares": [
-            {
-                "name": "ScreenCast",
-                "permission": {
-                    "rw": [
-                        "screencast"
-                    ]
-                }
-            }
-        ]
-    },
     "docker-project": {
         "projects": [
             {

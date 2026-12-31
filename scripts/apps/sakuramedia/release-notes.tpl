@@ -4,7 +4,7 @@
 - 平台: fnOS
 - 默认端口: ${DEFAULT_PORT}${REVISION_NOTE}
 - 包含 PostgreSQL 16 数据库容器
-- 默认账号密码: account / account（首次登录后请立即修改）
+- 成人影片（JAV / NSFW）私人影库，登录账号 account，初始密码在安装向导中设置
 - 配套客户端下载: https://github.com/tinypinglite/sakuramedia/releases/latest
 ${CHANGELOG}
 **国内镜像**:

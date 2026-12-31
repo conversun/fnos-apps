@@ -2,12 +2,13 @@ services:
   postgres:
     image: ${DOCKER_MIRROR}docker.io/library/postgres:16-alpine
     container_name: sakuramedia-postgres
+    # Reachable only from this project's network; no host port is published.
     environment:
-      - POSTGRES_DB=sakuramedia
-      - POSTGRES_USER=sakuramedia
-      - POSTGRES_PASSWORD=sakuramedia
+      POSTGRES_DB: sakuramedia
+      POSTGRES_USER: sakuramedia
+      POSTGRES_PASSWORD: sakuramedia
     volumes:
-      - ${TRIM_PKGVAR:?}/postgres:/var/lib/postgresql/data
+      - "${TRIM_PKGVAR:?}/postgres:/var/lib/postgresql/data"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U sakuramedia -d sakuramedia"]
       interval: 10s
@@ -22,12 +23,15 @@ services:
       postgres:
         condition: service_healthy
     ports:
-      - "${TRIM_SERVICE_PORT}:8000"
+      - "${TRIM_SERVICE_PORT:-38000}:8000"
     environment:
-      - PUID=0
-      - PGID=0
-      - TZ=Asia/Shanghai
+      PUID: "${TRIM_UID:?}"
+      PGID: "${TRIM_GID:?}"
+      TZ: Asia/Shanghai
+      # Seeds the first account only; later changes made in the app win.
+      AUTH: '{"username":"account","password":"${wizard_sakuramedia_password:?SakuraMedia password required}"}'
+      SAKURAMEDIA_TELEMETRY_ENABLED: "${wizard_sakuramedia_telemetry:-false}"
     volumes:
-      - ${TRIM_PKGVAR:?}/data:/data
-      - ${wizard_media_path:-/vol1}:/mnt
+      - "${TRIM_PKGVAR:?}/data:/data"
+      - "${wizard_media_path:-/var/apps/sakuramedia/shares/SakuraMedia}:/mnt"
     restart: unless-stopped
