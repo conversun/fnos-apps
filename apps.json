@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T10:21:37Z",
+  "generated_at": "2026-12-31T10:46:54Z",
   "source": {
     "name": "conversun/fnos-apps",
     "url": "https://github.com/conversun/fnos-apps"
@@ -23,7 +23,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:34Z",
-      "download_count": 6334,
+      "download_count": 6337,
       "app_type": "native",
       "category": "system",
       "install_wizard": []
@@ -45,7 +45,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:27Z",
-      "download_count": 8213,
+      "download_count": 8216,
       "app_type": "docker",
       "category": "system",
       "install_wizard": []
@@ -67,7 +67,7 @@
         "arm"
       ],
       "updated_at": "2026-12-22T08:04:14Z",
-      "download_count": 14788,
+      "download_count": 14791,
       "app_type": "docker",
       "category": "system",
       "install_wizard": []
@@ -89,7 +89,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:42:53Z",
-      "download_count": 8355,
+      "download_count": 8356,
       "app_type": "native",
       "category": "network",
       "install_wizard": [
@@ -137,7 +137,7 @@
         "arm"
       ],
       "updated_at": "2026-12-31T09:52:46Z",
-      "download_count": 12,
+      "download_count": 16,
       "app_type": "docker",
       "category": "ai",
       "post_install_note": "首次启动约需 1 分钟。打开网页后输入安装时设置的访问密钥，再到设置中配置模型或已有的 Claude Code、Codex 账号。项目放在「应用文件 → AgentCanvas」，容器内路径为 /projects。",
@@ -191,7 +191,7 @@
         "arm"
       ],
       "updated_at": "2026-12-18T08:03:59Z",
-      "download_count": 21439,
+      "download_count": 21442,
       "app_type": "native",
       "category": "download",
       "install_wizard": []
@@ -213,7 +213,7 @@
         "arm"
       ],
       "updated_at": "2026-12-31T03:26:18Z",
-      "download_count": 77,
+      "download_count": 80,
       "app_type": "docker",
       "category": "media",
       "post_install_note": "从飞牛 Docker 的 amane 容器日志获取首次登录用的 API Token。将影片放到「应用文件 → Amane」，在网页中添加媒体目录 /media。",
@@ -291,7 +291,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:42:47Z",
-      "download_count": 3864,
+      "download_count": 3867,
       "app_type": "docker",
       "category": "content",
       "post_install_note": "AppFlowy Cloud 需要配合 AppFlowy 客户端使用。",
@@ -415,7 +415,7 @@
         "arm"
       ],
       "updated_at": "2026-12-15T08:02:48Z",
-      "download_count": 15923,
+      "download_count": 15926,
       "app_type": "docker",
       "category": "download",
       "install_wizard": []
@@ -437,7 +437,7 @@
         "arm"
       ],
       "updated_at": "2026-12-16T08:02:50Z",
-      "download_count": 14350,
+      "download_count": 14353,
       "app_type": "docker",
       "category": "ai",
       "install_wizard": []
@@ -505,7 +505,7 @@
         "arm"
       ],
       "updated_at": "2026-12-28T08:04:19Z",
-      "download_count": 6787,
+      "download_count": 6790,
       "app_type": "docker",
       "category": "automation",
       "install_wizard": [
@@ -537,7 +537,7 @@
         "arm"
       ],
       "updated_at": "2026-12-31T04:05:25Z",
-      "download_count": 108,
+      "download_count": 111,
       "app_type": "docker",
       "category": "system",
       "post_install_note": "请在可信局域网创建 Backrest 管理员并保持认证开启。源文件放入 BackrestSource（/source，只读），本地仓库使用 BackrestRepos（/repos），恢复到 BackrestRestore（/restore）。",
@@ -574,7 +574,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:52Z",
-      "download_count": 4659,
+      "download_count": 4662,
       "app_type": "docker",
       "category": "automation",
       "install_wizard": []
@@ -640,7 +640,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:13Z",
-      "download_count": 5757,
+      "download_count": 5760,
       "app_type": "docker",
       "category": "content",
       "install_wizard": []
@@ -662,7 +662,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:01Z",
-      "download_count": 4066,
+      "download_count": 4069,
       "app_type": "docker",
       "category": "",
       "install_wizard": []
@@ -684,7 +684,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:07Z",
-      "download_count": 13683,
+      "download_count": 13686,
       "app_type": "native",
       "category": "system",
       "install_wizard": []
@@ -728,7 +728,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:37Z",
-      "download_count": 6124,
+      "download_count": 6127,
       "app_type": "native",
       "category": "automation",
       "install_wizard": []
@@ -750,7 +750,7 @@
         "arm"
       ],
       "updated_at": "2026-12-23T08:04:37Z",
-      "download_count": 13884,
+      "download_count": 13887,
       "app_type": "docker",
       "category": "browser",
       "install_wizard": [
@@ -790,7 +790,7 @@
         "x86"
       ],
       "updated_at": "2026-12-13T18:43:53Z",
-      "download_count": 2995,
+      "download_count": 2998,
       "app_type": "docker",
       "category": "system",
       "install_wizard": [
@@ -822,7 +822,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:42Z",
-      "download_count": 23475,
+      "download_count": 23479,
       "app_type": "native",
       "category": "network",
       "install_wizard": []
@@ -866,7 +866,7 @@
         "arm"
       ],
       "updated_at": "2026-12-22T08:04:12Z",
-      "download_count": 12380,
+      "download_count": 12383,
       "app_type": "docker",
       "category": "network",
       "install_wizard": []
@@ -888,7 +888,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:42:03Z",
-      "download_count": 6468,
+      "download_count": 6471,
       "app_type": "native",
       "category": "download",
       "install_wizard": []
@@ -910,7 +910,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:41Z",
-      "download_count": 23048,
+      "download_count": 23051,
       "app_type": "native",
       "category": "download",
       "install_wizard": [
@@ -942,7 +942,7 @@
         "arm"
       ],
       "updated_at": "2026-12-21T08:04:06Z",
-      "download_count": 14192,
+      "download_count": 14195,
       "app_type": "docker",
       "category": "system",
       "install_wizard": []
@@ -964,7 +964,7 @@
         "arm"
       ],
       "updated_at": "2026-12-25T08:04:21Z",
-      "download_count": 15876,
+      "download_count": 15879,
       "app_type": "docker",
       "category": "ai",
       "install_wizard": []
@@ -986,7 +986,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:34Z",
-      "download_count": 7903,
+      "download_count": 7906,
       "app_type": "docker",
       "category": "download",
       "install_wizard": [
@@ -1150,7 +1150,7 @@
         "arm"
       ],
       "updated_at": "2026-12-31T04:05:08Z",
-      "download_count": 101,
+      "download_count": 105,
       "app_type": "docker",
       "category": "system",
       "post_install_note": "请在可信局域网打开 Databasement 并创建首个管理员。在网页中添加专用数据库账号及备份存储，本地存储可填 /data/backups。请私密备份应用数据中的 .app-key。",
@@ -1281,7 +1281,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:38Z",
-      "download_count": 5900,
+      "download_count": 5903,
       "app_type": "docker",
       "category": "content",
       "install_wizard": []
@@ -1303,7 +1303,7 @@
         "arm"
       ],
       "updated_at": "2026-12-19T08:03:56Z",
-      "download_count": 10882,
+      "download_count": 10885,
       "app_type": "docker",
       "category": "system",
       "install_wizard": [
@@ -1335,7 +1335,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:44Z",
-      "download_count": 15427,
+      "download_count": 15430,
       "app_type": "docker",
       "category": "system",
       "install_wizard": [
@@ -1367,7 +1367,7 @@
         "arm"
       ],
       "updated_at": "2026-12-18T08:03:57Z",
-      "download_count": 14812,
+      "download_count": 14815,
       "app_type": "native",
       "category": "network",
       "install_wizard": [
@@ -1407,7 +1407,7 @@
         "arm"
       ],
       "updated_at": "2026-12-24T08:04:12Z",
-      "download_count": 10127,
+      "download_count": 10130,
       "app_type": "native",
       "category": "network",
       "install_wizard": []
@@ -1518,7 +1518,7 @@
         "arm"
       ],
       "updated_at": "2026-12-22T08:04:12Z",
-      "download_count": 7744,
+      "download_count": 7747,
       "app_type": "native",
       "category": "media",
       "install_wizard": [
@@ -1630,7 +1630,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:00Z",
-      "download_count": 7573,
+      "download_count": 7576,
       "app_type": "native",
       "category": "download",
       "install_wizard": []
@@ -1652,7 +1652,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:17Z",
-      "download_count": 5390,
+      "download_count": 5393,
       "app_type": "docker",
       "category": "content",
       "install_wizard": [
@@ -1684,7 +1684,7 @@
         "arm"
       ],
       "updated_at": "2026-12-30T17:45:02Z",
-      "download_count": 15025,
+      "download_count": 15029,
       "app_type": "docker",
       "category": "browser",
       "install_wizard": [
@@ -1725,7 +1725,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:50Z",
-      "download_count": 6390,
+      "download_count": 6393,
       "app_type": "docker",
       "category": "network",
       "install_wizard": []
@@ -1747,7 +1747,7 @@
         "arm"
       ],
       "updated_at": "2026-12-23T08:04:35Z",
-      "download_count": 26623,
+      "download_count": 26626,
       "app_type": "native",
       "category": "content",
       "install_wizard": [
@@ -1865,7 +1865,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:16Z",
-      "download_count": 21586,
+      "download_count": 21589,
       "app_type": "native",
       "category": "download",
       "install_wizard": [
@@ -2088,7 +2088,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:42:16Z",
-      "download_count": 8204,
+      "download_count": 8207,
       "app_type": "native",
       "category": "system",
       "install_wizard": [
@@ -2148,7 +2148,7 @@
         "x86"
       ],
       "updated_at": "2026-09-28T02:22:17Z",
-      "download_count": 1122,
+      "download_count": 1125,
       "app_type": "native",
       "category": "media",
       "install_wizard": [
@@ -2215,7 +2215,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:06Z",
-      "download_count": 13252,
+      "download_count": 13255,
       "app_type": "native",
       "category": "system",
       "install_wizard": [
@@ -2246,7 +2246,7 @@
         "x86"
       ],
       "updated_at": "2026-12-13T18:43:41Z",
-      "download_count": 5030,
+      "download_count": 5033,
       "app_type": "native",
       "category": "media",
       "install_wizard": []
@@ -2268,7 +2268,7 @@
         "arm"
       ],
       "updated_at": "2026-12-31T04:05:29Z",
-      "download_count": 117,
+      "download_count": 118,
       "app_type": "docker",
       "category": "media",
       "post_install_note": "用安装时设置的管理员密码登录。将照片和视频放到「应用文件 → Foldergram」，应用会以只读方式访问 /gallery。",
@@ -2354,7 +2354,7 @@
         "arm"
       ],
       "updated_at": "2026-12-25T08:04:22Z",
-      "download_count": 11631,
+      "download_count": 11634,
       "app_type": "docker",
       "category": "content",
       "install_wizard": []
@@ -2376,7 +2376,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:42:52Z",
-      "download_count": 10806,
+      "download_count": 10809,
       "app_type": "docker",
       "category": "media",
       "install_wizard": [
@@ -2408,7 +2408,7 @@
         "arm"
       ],
       "updated_at": "2026-12-30T08:03:59Z",
-      "download_count": 17558,
+      "download_count": 17561,
       "app_type": "native",
       "category": "network",
       "install_wizard": [
@@ -2442,7 +2442,7 @@
         "arm"
       ],
       "updated_at": "2026-12-31T04:05:08Z",
-      "download_count": 69,
+      "download_count": 72,
       "app_type": "docker",
       "category": "content",
       "post_install_note": "先在可信局域网注册，首位注册者成为管理员。在「我的 → 家庭管理」设置注册口令，或在家人加入后关闭注册。",
@@ -2474,7 +2474,7 @@
         "x86"
       ],
       "updated_at": "2026-12-19T08:03:49Z",
-      "download_count": 4219,
+      "download_count": 4222,
       "app_type": "docker",
       "category": "media",
       "install_wizard": []
@@ -2496,7 +2496,7 @@
         "arm"
       ],
       "updated_at": "2026-12-29T08:04:20Z",
-      "download_count": 27491,
+      "download_count": 27494,
       "app_type": "native",
       "category": "system",
       "install_wizard": []
@@ -2518,7 +2518,7 @@
         "arm"
       ],
       "updated_at": "2026-12-26T08:04:02Z",
-      "download_count": 14094,
+      "download_count": 14097,
       "app_type": "native",
       "category": "system",
       "install_wizard": []
@@ -2540,7 +2540,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:36Z",
-      "download_count": 8290,
+      "download_count": 8293,
       "app_type": "docker",
       "category": "system",
       "install_wizard": [
@@ -2594,7 +2594,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:15Z",
-      "download_count": 11855,
+      "download_count": 11858,
       "app_type": "native",
       "category": "system",
       "install_wizard": []
@@ -2637,7 +2637,7 @@
         "x86"
       ],
       "updated_at": "2026-12-24T08:04:01Z",
-      "download_count": 5834,
+      "download_count": 5837,
       "app_type": "docker",
       "category": "media",
       "install_wizard": []
@@ -2659,7 +2659,7 @@
         "arm"
       ],
       "updated_at": "2026-12-23T08:05:00Z",
-      "download_count": 21958,
+      "download_count": 21961,
       "app_type": "native",
       "category": "network",
       "install_wizard": []
@@ -2681,7 +2681,7 @@
         "arm"
       ],
       "updated_at": "2026-12-28T08:03:56Z",
-      "download_count": 3268,
+      "download_count": 3271,
       "app_type": "docker",
       "category": "ai",
       "install_wizard": [
@@ -2728,7 +2728,7 @@
         "arm"
       ],
       "updated_at": "2026-12-20T08:04:01Z",
-      "download_count": 16269,
+      "download_count": 16272,
       "app_type": "docker",
       "category": "system",
       "install_wizard": []
@@ -2794,7 +2794,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:43:16Z",
-      "download_count": 14731,
+      "download_count": 14736,
       "app_type": "native",
       "category": "system",
       "install_wizard": []
@@ -2816,7 +2816,7 @@
         "arm"
       ],
       "updated_at": "2026-12-23T08:04:55Z",
-      "download_count": 17293,
+      "download_count": 17296,
       "app_type": "docker",
       "category": "system",
       "install_wizard": []
@@ -2888,7 +2888,7 @@
         "arm"
       ],
       "updated_at": "2026-12-31T04:05:21Z",
-      "download_count": 122,
+      "download_count": 125,
       "app_type": "docker",
       "category": "system",
       "post_install_note": "安装时须输入 accept 确认特权容器、宿主机网络和 USB 设备权限。仅通过安装时指定的私有局域网地址访问 19000 端口。请从飞牛 Docker 容器首次启动日志获取随机管理员密码，禁止公网转发。",
@@ -2962,7 +2962,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:40Z",
-      "download_count": 7091,
+      "download_count": 7094,
       "app_type": "docker",
       "category": "system",
       "install_wizard": [
@@ -3038,7 +3038,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:33Z",
-      "download_count": 7507,
+      "download_count": 7510,
       "app_type": "docker",
       "category": "media",
       "install_wizard": []
@@ -3060,7 +3060,7 @@
         "arm"
       ],
       "updated_at": "2026-09-09T08:02:37Z",
-      "download_count": 164,
+      "download_count": 167,
       "app_type": "docker",
       "category": "media",
       "install_wizard": [
@@ -3092,7 +3092,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:14Z",
-      "download_count": 7543,
+      "download_count": 7546,
       "app_type": "docker",
       "category": "media",
       "install_wizard": [
@@ -3133,7 +3133,7 @@
         "arm"
       ],
       "updated_at": "2026-12-23T08:04:35Z",
-      "download_count": 11634,
+      "download_count": 11637,
       "app_type": "docker",
       "category": "content",
       "install_wizard": []
@@ -3155,7 +3155,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:24Z",
-      "download_count": 8383,
+      "download_count": 8386,
       "app_type": "docker",
       "category": "media",
       "install_wizard": [
@@ -3201,7 +3201,7 @@
         "arm"
       ],
       "updated_at": "2026-12-29T08:04:14Z",
-      "download_count": 12706,
+      "download_count": 12709,
       "app_type": "docker",
       "category": "system",
       "install_wizard": [
@@ -3233,7 +3233,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:22Z",
-      "download_count": 11473,
+      "download_count": 11476,
       "app_type": "docker",
       "category": "media",
       "install_wizard": [
@@ -3265,7 +3265,7 @@
         "arm"
       ],
       "updated_at": "2026-12-23T08:04:42Z",
-      "download_count": 12758,
+      "download_count": 12761,
       "app_type": "docker",
       "category": "media",
       "install_wizard": [
@@ -3297,7 +3297,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:11Z",
-      "download_count": 7904,
+      "download_count": 7907,
       "app_type": "docker",
       "category": "content",
       "install_wizard": []
@@ -3319,7 +3319,7 @@
         "arm"
       ],
       "updated_at": "2026-12-30T08:04:06Z",
-      "download_count": 9059,
+      "download_count": 9062,
       "app_type": "docker",
       "category": "ai",
       "post_install_note": "安装后请在 Web 界面配置 OpenAI/Anthropic 等 API Key。",
@@ -3378,7 +3378,7 @@
         "arm"
       ],
       "updated_at": "2026-12-23T08:04:59Z",
-      "download_count": 11817,
+      "download_count": 11820,
       "app_type": "docker",
       "category": "content",
       "install_wizard": []
@@ -3400,7 +3400,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:30Z",
-      "download_count": 26251,
+      "download_count": 26254,
       "app_type": "native",
       "category": "content",
       "install_wizard": [
@@ -3496,7 +3496,7 @@
         "arm"
       ],
       "updated_at": "2026-12-24T08:04:03Z",
-      "download_count": 12788,
+      "download_count": 12791,
       "app_type": "docker",
       "category": "ai",
       "install_wizard": [
@@ -3528,7 +3528,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:36Z",
-      "download_count": 16794,
+      "download_count": 16797,
       "app_type": "native",
       "category": "system",
       "install_wizard": []
@@ -3550,7 +3550,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:19Z",
-      "download_count": 10939,
+      "download_count": 10941,
       "app_type": "native",
       "category": "system",
       "install_wizard": []
@@ -3572,7 +3572,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:14Z",
-      "download_count": 9416,
+      "download_count": 9418,
       "app_type": "docker",
       "category": "media",
       "install_wizard": [
@@ -3618,7 +3618,7 @@
         "arm"
       ],
       "updated_at": "2026-12-30T08:04:09Z",
-      "download_count": 8219,
+      "download_count": 8221,
       "app_type": "docker",
       "category": "media",
       "install_wizard": []
@@ -3640,7 +3640,7 @@
         "arm"
       ],
       "updated_at": "2026-12-19T08:04:10Z",
-      "download_count": 13933,
+      "download_count": 13935,
       "app_type": "docker",
       "category": "content",
       "install_wizard": [
@@ -3684,7 +3684,7 @@
         "arm"
       ],
       "updated_at": "2026-12-25T08:05:05Z",
-      "download_count": 7229,
+      "download_count": 7231,
       "app_type": "docker",
       "category": "system",
       "post_install_note": "首次访问后请完成初始化向导并创建管理员账号。",
@@ -3753,7 +3753,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:40Z",
-      "download_count": 15691,
+      "download_count": 15693,
       "app_type": "docker",
       "category": "content",
       "install_wizard": []
@@ -3775,7 +3775,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:21Z",
-      "download_count": 13656,
+      "download_count": 13658,
       "app_type": "docker",
       "category": "automation",
       "install_wizard": [
@@ -3806,7 +3806,7 @@
         "x86"
       ],
       "updated_at": "2026-12-13T18:44:12Z",
-      "download_count": 4342,
+      "download_count": 4344,
       "app_type": "docker",
       "category": "media",
       "install_wizard": [
@@ -3838,7 +3838,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:00Z",
-      "download_count": 12502,
+      "download_count": 12504,
       "app_type": "native",
       "category": "content",
       "install_wizard": []
@@ -3860,7 +3860,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:16Z",
-      "download_count": 7700,
+      "download_count": 7702,
       "app_type": "native",
       "category": "content",
       "install_wizard": [
@@ -3909,7 +3909,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:41Z",
-      "download_count": 12336,
+      "download_count": 12338,
       "app_type": "native",
       "category": "media",
       "install_wizard": []
@@ -3975,7 +3975,7 @@
         "arm"
       ],
       "updated_at": "2026-12-25T08:04:40Z",
-      "download_count": 30083,
+      "download_count": 30085,
       "app_type": "native",
       "category": "network",
       "install_wizard": []
@@ -3997,7 +3997,7 @@
         "arm"
       ],
       "updated_at": "2026-12-30T17:17:46Z",
-      "download_count": 277,
+      "download_count": 279,
       "app_type": "docker",
       "category": "system",
       "install_wizard": [
@@ -4042,7 +4042,7 @@
         "arm"
       ],
       "updated_at": "2026-12-24T08:04:27Z",
-      "download_count": 12661,
+      "download_count": 12663,
       "app_type": "docker",
       "category": "content",
       "install_wizard": [
@@ -4090,7 +4090,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:23Z",
-      "download_count": 9392,
+      "download_count": 9394,
       "app_type": "native",
       "category": "network",
       "install_wizard": []
@@ -4192,7 +4192,7 @@
         "arm"
       ],
       "updated_at": "2026-12-30T08:04:04Z",
-      "download_count": 15719,
+      "download_count": 15721,
       "app_type": "native",
       "category": "network",
       "install_wizard": [
@@ -4264,7 +4264,7 @@
         "arm"
       ],
       "updated_at": "2026-12-15T08:02:59Z",
-      "download_count": 18247,
+      "download_count": 18249,
       "app_type": "docker",
       "category": "ai",
       "install_wizard": []
@@ -4286,7 +4286,7 @@
         "arm"
       ],
       "updated_at": "2026-12-23T08:04:59Z",
-      "download_count": 19355,
+      "download_count": 19357,
       "app_type": "native",
       "category": "media",
       "install_wizard": []
@@ -4351,7 +4351,7 @@
         "arm"
       ],
       "updated_at": "2026-12-30T08:04:29Z",
-      "download_count": 13472,
+      "download_count": 13474,
       "app_type": "docker",
       "category": "system",
       "install_wizard": [
@@ -4423,7 +4423,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:07Z",
-      "download_count": 11790,
+      "download_count": 11792,
       "app_type": "docker",
       "category": "content",
       "install_wizard": [
@@ -4469,7 +4469,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:15Z",
-      "download_count": 33227,
+      "download_count": 33229,
       "app_type": "native",
       "category": "system",
       "install_wizard": []
@@ -4491,7 +4491,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:54Z",
-      "download_count": 8351,
+      "download_count": 8353,
       "app_type": "docker",
       "category": "system",
       "install_wizard": [
@@ -4566,7 +4566,7 @@
         "x86"
       ],
       "updated_at": "2026-12-13T18:44:03Z",
-      "download_count": 8324,
+      "download_count": 8326,
       "app_type": "native",
       "category": "content",
       "install_wizard": [
@@ -4635,7 +4635,7 @@
         "arm"
       ],
       "updated_at": "2026-12-19T08:03:55Z",
-      "download_count": 13327,
+      "download_count": 13329,
       "app_type": "docker",
       "category": "system",
       "install_wizard": [
@@ -4688,7 +4688,7 @@
         "x86"
       ],
       "updated_at": "2026-12-15T08:03:06Z",
-      "download_count": 13489,
+      "download_count": 13491,
       "app_type": "native",
       "category": "system",
       "install_wizard": []
@@ -4710,7 +4710,7 @@
         "arm"
       ],
       "updated_at": "2026-12-28T08:04:13Z",
-      "download_count": 9001,
+      "download_count": 9003,
       "app_type": "docker",
       "category": "content",
       "install_wizard": []
@@ -4732,7 +4732,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:01Z",
-      "download_count": 14381,
+      "download_count": 14383,
       "app_type": "native",
       "category": "system",
       "install_wizard": [
@@ -4772,7 +4772,7 @@
         "arm"
       ],
       "updated_at": "2026-12-31T03:26:34Z",
-      "download_count": 75,
+      "download_count": 77,
       "app_type": "docker",
       "category": "system",
       "post_install_note": "请回到 Oh My Sage 桌面客户端，点击「服务已启动，设置访问密码」。3790 端口供客户端连接，无网页管理界面。仅在可信局域网使用。",
@@ -4845,7 +4845,7 @@
         "arm"
       ],
       "updated_at": "2026-12-25T08:04:43Z",
-      "download_count": 5642,
+      "download_count": 5644,
       "app_type": "docker",
       "category": "ai",
       "install_wizard": [
@@ -4881,7 +4881,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:16Z",
-      "download_count": 7393,
+      "download_count": 7395,
       "app_type": "docker",
       "category": "media",
       "install_wizard": [
@@ -4913,7 +4913,7 @@
         "arm"
       ],
       "updated_at": "2026-12-19T08:04:16Z",
-      "download_count": 13166,
+      "download_count": 13168,
       "app_type": "docker",
       "category": "ai",
       "install_wizard": [
@@ -4945,7 +4945,7 @@
         "arm"
       ],
       "updated_at": "2026-12-31T04:05:14Z",
-      "download_count": 125,
+      "download_count": 127,
       "app_type": "docker",
       "category": "content",
       "post_install_note": "在可信局域网打开 OpenFamily，注册账户并创建家庭。在「家庭」中邀请成员，分享免登录展示链接前核对其可见信息。",
@@ -5018,7 +5018,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:56Z",
-      "download_count": 7718,
+      "download_count": 7720,
       "app_type": "docker",
       "category": "network",
       "install_wizard": [
@@ -5098,7 +5098,7 @@
         "arm"
       ],
       "updated_at": "2026-12-22T08:04:29Z",
-      "download_count": 6845,
+      "download_count": 6847,
       "app_type": "docker",
       "category": "content",
       "install_wizard": []
@@ -5120,7 +5120,7 @@
         "arm"
       ],
       "updated_at": "2026-12-23T08:05:00Z",
-      "download_count": 12097,
+      "download_count": 12099,
       "app_type": "docker",
       "category": "download",
       "install_wizard": []
@@ -5164,7 +5164,7 @@
         "arm"
       ],
       "updated_at": "2026-12-24T08:04:08Z",
-      "download_count": 11432,
+      "download_count": 11434,
       "app_type": "docker",
       "category": "media",
       "install_wizard": []
@@ -5186,7 +5186,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:20Z",
-      "download_count": 12117,
+      "download_count": 12119,
       "app_type": "native",
       "category": "ai",
       "install_wizard": []
@@ -5208,7 +5208,7 @@
         "arm"
       ],
       "updated_at": "2026-12-21T08:04:23Z",
-      "download_count": 10170,
+      "download_count": 10172,
       "app_type": "docker",
       "category": "network",
       "install_wizard": [
@@ -5290,7 +5290,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:57Z",
-      "download_count": 18210,
+      "download_count": 18212,
       "app_type": "native",
       "category": "system",
       "install_wizard": []
@@ -5334,7 +5334,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:51Z",
-      "download_count": 7284,
+      "download_count": 7286,
       "app_type": "native",
       "category": "system",
       "install_wizard": [
@@ -5404,7 +5404,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:08Z",
-      "download_count": 8697,
+      "download_count": 8699,
       "app_type": "docker",
       "category": "content",
       "install_wizard": [
@@ -5436,7 +5436,7 @@
         "arm"
       ],
       "updated_at": "2026-12-25T08:05:03Z",
-      "download_count": 21030,
+      "download_count": 21033,
       "app_type": "native",
       "category": "download",
       "install_wizard": []
@@ -5458,7 +5458,7 @@
         "arm"
       ],
       "updated_at": "2026-12-20T08:04:09Z",
-      "download_count": 13449,
+      "download_count": 13451,
       "app_type": "docker",
       "category": "system",
       "install_wizard": [
@@ -5490,7 +5490,7 @@
         "arm"
       ],
       "updated_at": "2026-12-25T08:04:41Z",
-      "download_count": 17121,
+      "download_count": 17123,
       "app_type": "docker",
       "category": "system",
       "install_wizard": []
@@ -5534,7 +5534,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:56Z",
-      "download_count": 21584,
+      "download_count": 21586,
       "app_type": "native",
       "category": "download",
       "install_wizard": []
@@ -5556,7 +5556,7 @@
         "arm"
       ],
       "updated_at": "2026-12-28T08:04:14Z",
-      "download_count": 13136,
+      "download_count": 13138,
       "app_type": "docker",
       "category": "content",
       "install_wizard": [
@@ -5592,7 +5592,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:20Z",
-      "download_count": 1663,
+      "download_count": 1665,
       "app_type": "native",
       "category": "automation",
       "install_wizard": []
@@ -5614,7 +5614,7 @@
         "arm"
       ],
       "updated_at": "2026-12-23T08:04:57Z",
-      "download_count": 12364,
+      "download_count": 12366,
       "app_type": "docker",
       "category": "system",
       "install_wizard": [
@@ -5646,7 +5646,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:11Z",
-      "download_count": 9083,
+      "download_count": 9085,
       "app_type": "native",
       "category": "network",
       "install_wizard": []
@@ -5668,7 +5668,7 @@
         "arm"
       ],
       "updated_at": "2026-12-31T08:04:18Z",
-      "download_count": 14448,
+      "download_count": 14451,
       "app_type": "docker",
       "category": "download",
       "install_wizard": [
@@ -5700,7 +5700,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:22Z",
-      "download_count": 8001,
+      "download_count": 8003,
       "app_type": "docker",
       "category": "network",
       "post_install_note": "SakuraFrp 容器使用 host 网络模式运行。首次安装后，请通过远程管理面板创建并启动隧道。",
@@ -5762,7 +5762,7 @@
         "arm"
       ],
       "updated_at": "2026-12-31T10:11:56Z",
-      "download_count": 0,
+      "download_count": 9,
       "app_type": "docker",
       "category": "media",
       "install_wizard": [
@@ -5840,7 +5840,7 @@
         "arm"
       ],
       "updated_at": "2026-12-31T10:12:11Z",
-      "download_count": 0,
+      "download_count": 6,
       "app_type": "docker",
       "category": "content",
       "install_wizard": [
@@ -5872,7 +5872,7 @@
         "arm"
       ],
       "updated_at": "2026-12-28T08:04:13Z",
-      "download_count": 13182,
+      "download_count": 13184,
       "app_type": "docker",
       "category": "content",
       "install_wizard": [
@@ -5990,7 +5990,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:23Z",
-      "download_count": 8958,
+      "download_count": 8960,
       "app_type": "docker",
       "category": "media",
       "install_wizard": [
@@ -6022,7 +6022,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T19:12:49Z",
-      "download_count": 7583,
+      "download_count": 7585,
       "app_type": "docker",
       "category": "network",
       "install_wizard": [
@@ -6070,7 +6070,7 @@
         "arm"
       ],
       "updated_at": "2026-12-25T08:04:30Z",
-      "download_count": 14303,
+      "download_count": 14305,
       "app_type": "docker",
       "category": "content",
       "install_wizard": [
@@ -6114,7 +6114,7 @@
         "arm"
       ],
       "updated_at": "2026-12-31T04:05:20Z",
-      "download_count": 109,
+      "download_count": 111,
       "app_type": "docker",
       "category": "content",
       "post_install_note": "安装时填写浏览器访问的 HTTPS 根地址，将 HTTPS 反向代理转发到 NAS 的 13004 端口。请使用填写的 HTTPS 地址上传和分享文件。",
@@ -6163,7 +6163,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:22Z",
-      "download_count": 17541,
+      "download_count": 17543,
       "app_type": "native",
       "category": "network",
       "install_wizard": []
@@ -6185,7 +6185,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:32Z",
-      "download_count": 867,
+      "download_count": 869,
       "app_type": "native",
       "category": "automation",
       "install_wizard": []
@@ -6207,7 +6207,7 @@
         "arm"
       ],
       "updated_at": "2026-12-26T08:04:18Z",
-      "download_count": 13130,
+      "download_count": 13132,
       "app_type": "docker",
       "category": "media",
       "install_wizard": []
@@ -6304,7 +6304,7 @@
         "x86"
       ],
       "updated_at": "2026-12-13T18:38:53Z",
-      "download_count": 6657,
+      "download_count": 6659,
       "app_type": "native",
       "category": "system",
       "post_install_note": "从飞牛桌面打开随言记账，首次设置管理员密码和模型服务；需安装官方 Python 3.12 与 Node.js v22。",
@@ -6337,7 +6337,7 @@
         "arm"
       ],
       "updated_at": "2026-12-29T08:04:31Z",
-      "download_count": 14048,
+      "download_count": 14050,
       "app_type": "native",
       "category": "system",
       "install_wizard": []
@@ -6359,7 +6359,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:35Z",
-      "download_count": 7642,
+      "download_count": 7644,
       "app_type": "docker",
       "category": "media",
       "install_wizard": [
@@ -6390,7 +6390,7 @@
         "x86"
       ],
       "updated_at": "2026-12-13T18:45:39Z",
-      "download_count": 4242,
+      "download_count": 4244,
       "app_type": "native",
       "category": "system",
       "install_wizard": [
@@ -6434,7 +6434,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:22Z",
-      "download_count": 7793,
+      "download_count": 7795,
       "app_type": "docker",
       "category": "system",
       "install_wizard": []
@@ -6456,7 +6456,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:12Z",
-      "download_count": 8422,
+      "download_count": 8424,
       "app_type": "docker",
       "category": "media",
       "install_wizard": []
@@ -6478,7 +6478,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:19Z",
-      "download_count": 13498,
+      "download_count": 13500,
       "app_type": "native",
       "category": "download",
       "install_wizard": []
@@ -6490,17 +6490,17 @@
       "display_name": "Tailscale",
       "description": "Tailscale VPN 客户端，零配置组建安全私有网络，支持远程访问 NAS。",
       "version": "1.106.6",
-      "fpk_version": "1.106.6",
-      "release_tag": "tailscale/v1.106.6",
-      "service_port": 8088,
+      "fpk_version": "1.106.6-r1",
+      "release_tag": "tailscale/v1.106.6-r1",
+      "service_port": 0,
       "homepage_url": "https://github.com/tailscale/tailscale",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/tailscale/fnos/ICON_256.PNG",
       "platforms": [
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-15T08:03:03Z",
-      "download_count": 21321,
+      "updated_at": "2026-12-31T10:46:39Z",
+      "download_count": 21324,
       "app_type": "docker",
       "category": "network",
       "install_wizard": [
@@ -6509,7 +6509,7 @@
           "items": [
             {
               "type": "tips",
-              "helpText": "Tailscale 是零配置 VPN。安装后需要通过 docker logs tailscale 查看认证链接，在浏览器中完成登录。"
+              "helpText": "Tailscale 是零配置 VPN。安装后点击桌面上的 Tailscale 图标，在页面中登录即可。"
             }
           ]
         }
@@ -6532,7 +6532,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:37Z",
-      "download_count": 10794,
+      "download_count": 10796,
       "app_type": "docker",
       "category": "media",
       "install_wizard": [
@@ -6564,7 +6564,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:34Z",
-      "download_count": 11860,
+      "download_count": 11862,
       "app_type": "docker",
       "category": "media",
       "install_wizard": [
@@ -6632,7 +6632,7 @@
         "arm"
       ],
       "updated_at": "2026-12-31T04:05:18Z",
-      "download_count": 109,
+      "download_count": 111,
       "app_type": "docker",
       "category": "content",
       "post_install_note": "首次启动后在可信局域网打开网页，先创建管理员账号，再上传文件进行转换或压缩。",
@@ -6665,7 +6665,7 @@
         "arm"
       ],
       "updated_at": "2026-12-31T04:05:27Z",
-      "download_count": 97,
+      "download_count": 99,
       "app_type": "docker",
       "category": "content",
       "post_install_note": "在飞牛 Docker 的 trek 容器首启日志获取管理员邮箱和随机密码，在可信局域网登录后修改密码。请一并备份 data 中的密钥和 uploads。",
@@ -6742,7 +6742,7 @@
         "arm"
       ],
       "updated_at": "2026-12-31T08:04:19Z",
-      "download_count": 9111,
+      "download_count": 9113,
       "app_type": "docker",
       "category": "system",
       "install_wizard": []
@@ -6764,7 +6764,7 @@
         "arm"
       ],
       "updated_at": "2026-12-21T08:04:17Z",
-      "download_count": 12864,
+      "download_count": 12866,
       "app_type": "docker",
       "category": "system",
       "install_wizard": [
@@ -6796,7 +6796,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:08Z",
-      "download_count": 11104,
+      "download_count": 11106,
       "app_type": "native",
       "category": "download",
       "install_wizard": [
@@ -6831,7 +6831,7 @@
         "x86"
       ],
       "updated_at": "2026-12-28T08:04:02Z",
-      "download_count": 7312,
+      "download_count": 7314,
       "app_type": "docker",
       "category": "media",
       "install_wizard": [
@@ -6930,7 +6930,7 @@
         "arm"
       ],
       "updated_at": "2026-12-19T08:04:17Z",
-      "download_count": 18696,
+      "download_count": 18698,
       "app_type": "native",
       "category": "content",
       "install_wizard": []
@@ -6952,7 +6952,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:57Z",
-      "download_count": 7792,
+      "download_count": 7794,
       "app_type": "docker",
       "category": "system",
       "install_wizard": [
@@ -6984,7 +6984,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:19Z",
-      "download_count": 8091,
+      "download_count": 8093,
       "app_type": "docker",
       "category": "network",
       "install_wizard": [
@@ -7027,7 +7027,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:14Z",
-      "download_count": 7750,
+      "download_count": 7752,
       "app_type": "docker",
       "category": "content",
       "install_wizard": []
@@ -7049,7 +7049,7 @@
         "arm"
       ],
       "updated_at": "2026-12-22T08:04:29Z",
-      "download_count": 12042,
+      "download_count": 12044,
       "app_type": "docker",
       "category": "media",
       "install_wizard": [
@@ -7081,7 +7081,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:14Z",
-      "download_count": 8724,
+      "download_count": 8726,
       "app_type": "native",
       "category": "system",
       "install_wizard": []
@@ -7103,7 +7103,7 @@
         "arm"
       ],
       "updated_at": "2026-12-14T08:03:01Z",
-      "download_count": 24441,
+      "download_count": 24443,
       "app_type": "native",
       "category": "ai",
       "install_wizard": []
@@ -7125,7 +7125,7 @@
         "arm"
       ],
       "updated_at": "2026-12-29T08:04:31Z",
-      "download_count": 9736,
+      "download_count": 9738,
       "app_type": "docker",
       "category": "network",
       "install_wizard": []
@@ -7147,7 +7147,7 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:59Z",
-      "download_count": 7738,
+      "download_count": 7740,
       "app_type": "docker",
       "category": "automation",
       "post_install_note": "ZoneFoundry Bridge 客户端容器使用 host 网络模式运行。首次启动后到容器日志里找一行『Setup code: ZF-XXXX』，在 ZoneFoundry iOS app → 更多 → 桥接 → + → 输入设置码 中填入即可（~5 秒内自动配对完成）。",
