@@ -9,6 +9,8 @@ OUTPUT="${REPO_ROOT}/apps.json"
 
 # shellcheck source=../lib/service-port.sh
 source "${REPO_ROOT}/scripts/lib/service-port.sh"
+# shellcheck source=../lib/install-wizard.sh
+source "${REPO_ROOT}/scripts/lib/install-wizard.sh"
 
 command -v jq >/dev/null 2>&1 || { echo "[ERROR] jq is required" >&2; exit 1; }
 command -v gh >/dev/null 2>&1 || { echo "[ERROR] gh CLI is required" >&2; exit 1; }
@@ -16,6 +18,25 @@ command -v gh >/dev/null 2>&1 || { echo "[ERROR] gh CLI is required" >&2; exit 1
 parse_manifest() {
   local file="$1" key="$2"
   sed -n "s/^${key}[[:space:]]*=[[:space:]]*//p" "$file" | head -1
+}
+
+FPK_TMP="$(mktemp -d)"
+trap 'rm -rf "$FPK_TMP"' EXIT
+
+# release_wizard <slug> <release_tag> <asset> -> the released package's install
+# form, taken from the previous catalog while the release stays the same.
+release_wizard() {
+  local slug="$1" tag="$2" asset="$3" known
+  known=$(jq -c --arg slug "$slug" --arg tag "$tag" \
+    '.apps[]? | select(.slug == $slug and .release_tag == $tag) | .install_wizard // empty' \
+    <<< "${EXISTING_APPS_JSON:-null}")
+  if [ -n "$known" ]; then
+    printf '%s\n' "$known"
+    return 0
+  fi
+  curl -fsSL --retry 3 --connect-timeout 20 --max-time 600 -o "$FPK_TMP/app.fpk" \
+    "https://github.com/${REPO}/releases/download/${tag}/${asset}" || return 1
+  install_wizard "$FPK_TMP/app.fpk"
 }
 
 echo "Fetching release list from ${REPO}..."
@@ -125,6 +146,11 @@ for app_dir in "${REPO_ROOT}"/scripts/apps/*/; do
     app_type="docker"
   fi
 
+  if ! wizard=$(release_wizard "$slug" "$release_tag" "${FILE_PREFIX}_${fpk_version}_${SUPPORTED_ARCH%% *}.fpk"); then
+    echo "[WARN] ${slug}: 无法读取安装向导，商店将在安装时读取" >&2
+    wizard=null
+  fi
+
   app_obj=$(jq -n \
     --arg slug "$slug" \
     --arg appname "$appname" \
@@ -144,6 +170,7 @@ for app_dir in "${REPO_ROOT}"/scripts/apps/*/; do
     --arg category "$CATEGORY" \
     --arg supported_arch "$SUPPORTED_ARCH" \
     --arg post_install_note "$POST_INSTALL_NOTE" \
+    --argjson wizard "$wizard" \
     '{
       slug: $slug,
       appname: $appname,
@@ -162,7 +189,8 @@ for app_dir in "${REPO_ROOT}"/scripts/apps/*/; do
       app_type: $app_type,
       category: $category
     } + (if $service_port_spec != "" then {service_port_spec: $service_port_spec} else {} end)
-      + (if $post_install_note != "" then {post_install_note: $post_install_note} else {} end)')
+      + (if $post_install_note != "" then {post_install_note: $post_install_note} else {} end)
+      + (if $wizard then {install_wizard: $wizard} else {} end)')
 
   APPS_JSON=$(echo "$APPS_JSON" | jq --argjson app "$app_obj" '. + [$app]')
   echo "  ✓ ${slug} → ${release_tag}"

@@ -16,6 +16,8 @@ REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 CATALOG="${RECOMMENDED_JSON:-$REPO_ROOT/recommended.json}"
 API=https://api.github.com
 WORK="$(mktemp -d)"
+# shellcheck source=../lib/install-wizard.sh
+source "$REPO_ROOT/scripts/lib/install-wizard.sh"
 trap 'rm -rf "$WORK"' EXIT
 
 warn() { printf '[WARN] %s\n' "$*" >&2; }
@@ -51,7 +53,7 @@ resolve_file() {
     digest=$(jq -r '.digest // "" | ltrimstr("sha256:")' <<< "$asset")
 
     if [ -n "$digest" ] && jq -e --arg a "$arch" --arg u "$url" --arg d "$digest" \
-        '.files[$a].url == $u and .files[$a].sha256 == $d' <<< "$old" >/dev/null; then
+        '.files[$a] | .url == $u and .sha256 == $d and has("install_wizard")' <<< "$old" >/dev/null; then
         jq -c --arg a "$arch" '{meta: (del(.files)), file: .files[$a]}' <<< "$old"
         return 0
     fi
@@ -67,7 +69,7 @@ resolve_file() {
 
     manifest="$WORK/$name-$arch.manifest"
     read_member "$fpk" manifest > "$manifest" || { warn "$name/$arch: 缺少 manifest"; return 1; }
-    local appname version fpk_version platform port type=native
+    local appname version fpk_version platform port wizard type=native
     appname=$(manifest_value "$manifest" appname)
     version=$(manifest_value "$manifest" version)
     fpk_version=$(manifest_value "$manifest" fpk_version)
@@ -81,14 +83,16 @@ resolve_file() {
         *) warn "$name/$arch: 安装包声明的平台是 $platform"; return 1 ;;
     esac
     if read_member "$fpk" config/resource | grep -q '"docker-project"'; then type=docker; fi
+    wizard=$(install_wizard "$fpk") || { warn "$name/$arch: 无法读取安装向导"; wizard=null; }
     # Quoted because a port can be a literal, a list or ${wizard_port}.
     jq -nc --arg appname "$appname" --arg version "$version" --arg fv "${fpk_version:-$version}" \
         --arg port "$port" --arg type "$type" --arg url "$url" --arg sha "$actual" \
-        --argjson size "$(wc -c < "$fpk")" '
+        --argjson size "$(wc -c < "$fpk")" --argjson wizard "$wizard" '
         {meta: ({appname: $appname, version: $version, fpk_version: $fv, app_type: $type}
                 + (if $port | test("^[1-9][0-9]{0,4}$") then {service_port: ($port | tonumber)}
                    elif $port != "" and $port != "0" then {service_port_spec: $port} else {} end)),
-         file: {url: $url, sha256: $sha, size: $size}}'
+         file: ({url: $url, sha256: $sha, size: $size}
+                + (if $wizard then {install_wizard: $wizard} else {} end))}'
     rm -f "$fpk"
 }
 

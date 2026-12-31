@@ -9,7 +9,7 @@ trap 'rm -rf -- "$sandbox"' EXIT
 
 mkdir -p "$sandbox/scripts/ci" "$sandbox/scripts/lib"
 cp "$REPO_ROOT/scripts/ci/generate-apps-json.sh" "$sandbox/scripts/ci/"
-cp "$REPO_ROOT/scripts/lib/service-port.sh" "$sandbox/scripts/lib/"
+cp "$REPO_ROOT/scripts/lib/service-port.sh" "$REPO_ROOT/scripts/lib/install-wizard.sh" "$sandbox/scripts/lib/"
 
 cat >"$sandbox/cases" <<'EOF'
 legacy|8080|8080||8080|
@@ -95,7 +95,30 @@ gh() {
 }
 export -f gh
 
-printf '{"schema_version":1,"apps":[{"slug":"legacy","service_port":8080,"download_count":42}]}\n' \
+# Released packages: "wizard" declares a form, "legacy" cannot be fetched and
+# "zero-padded" must be answered from the previous catalog.
+mkdir -p "$sandbox/plain" "$sandbox/form/wizard"
+echo 'appname=fixture' | tee "$sandbox/plain/manifest" >"$sandbox/form/manifest"
+echo '[ {"stepTitle": "端口"} ]' >"$sandbox/form/wizard/install"
+tar -czf "$sandbox/plain.fpk" -C "$sandbox/plain" manifest
+tar -czf "$sandbox/form.fpk" -C "$sandbox/form" manifest wizard
+export PORT_TEST_SANDBOX="$sandbox"
+curl() {
+    local out=''
+    while [ $# -gt 1 ]; do
+        [ "$1" != -o ] || out="$2"
+        shift
+    done
+    case "$1" in
+        */legacy/v1.2.3-r2/*|*/zero-padded/*) return 22 ;;
+        */wizard/v1.2.3-r2/wizard_1.2.3-r2_x86.fpk) cp "$PORT_TEST_SANDBOX/form.fpk" "$out" ;;
+        *) cp "$PORT_TEST_SANDBOX/plain.fpk" "$out" ;;
+    esac
+}
+export -f curl
+
+printf '{"schema_version":1,"apps":[{"slug":"legacy","service_port":8080,"download_count":42},
+    {"slug":"zero-padded","release_tag":"zero-padded/v1.2.3-r2","install_wizard":[{"stepTitle":"known"}]}]}\n' \
     >"$sandbox/apps.json"
 bash "$sandbox/scripts/ci/generate-apps-json.sh"
 jq -e --slurpfile expected "$PORT_TEST_CASES" '
@@ -104,6 +127,8 @@ jq -e --slurpfile expected "$PORT_TEST_CASES" '
     (all(.apps[]; (.service_port | type) == "number")) and
     ([.apps[] | {slug, service_port} +
         (if has("service_port_spec") then {service_port_spec} else {} end)] == $expected[0]) and
+    ([.apps[] | select(.slug == ("wizard", "zero-padded", "no-listener")) | [.slug, .install_wizard]] | sort) ==
+        [["no-listener", []], ["wizard", [{stepTitle: "端口"}]], ["zero-padded", [{stepTitle: "known"}]]] and
     (.apps[] | select(.slug == "legacy")) == {
         slug: "legacy", appname: "legacy", file_prefix: "legacy", display_name: "legacy",
         description: "fixture", version: "1.2.3", fpk_version: "1.2.3-r2",

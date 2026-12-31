@@ -31,7 +31,11 @@ make_release() {
     mkdir -p "$SANDBOX/pkg/config"
     printf 'appname = %s\nversion = 2.0-1\nplatform = %s\nservice_port = 81\n' "$1" "$2" > "$SANDBOX/pkg/manifest"
     echo '{"docker-project": {}}' > "$SANDBOX/pkg/config/resource"
-    tar -czf "$SANDBOX/app.fpk" -C "$SANDBOX/pkg" manifest config
+    mkdir -p "$SANDBOX/pkg/wizard"
+    local form="${MOCK_WIZARD:-}"
+    [ -n "$form" ] || form='[{"stepTitle": "s"}]'
+    echo "$form" > "$SANDBOX/pkg/wizard/install"
+    tar -czf "$SANDBOX/app.fpk" -C "$SANDBOX/pkg" manifest config wizard
     local sha="${3:-$(shasum -a 256 "$SANDBOX/app.fpk" | cut -d' ' -f1)}"
     jq -n --arg d "sha256:$sha" '{tag_name: "v2.0", published_at: "2026-01-01T00:00:00Z", assets: [
         {name: "app_x86.fpk", digest: $d, browser_download_url: "https://github.com/o/r/releases/download/v2.0/app_x86.fpk"},
@@ -53,9 +57,15 @@ reset_catalog; make_release Real.Name x86
 check "identity comes from the package manifest" '["Real.Name","2.0-1","docker",81,"2.0-1"]' \
     '.apps[0] | [.package.appname, .package.version, .package.app_type, .package.service_port, .latest_version]'
 
+check "the install form is copied" '[{"stepTitle":"s"}]' '.apps[0].package.files.x86.install_wizard'
+
 : > "$SANDBOX/downloads"
 "$RESOLVER" >/dev/null 2>&1
 if [ ! -s "$SANDBOX/downloads" ]; then pass "unchanged asset is not downloaded again"; else fail "unchanged asset was downloaded again"; fi
+
+jq 'del(.apps[0].package.files.x86.install_wizard)' "$RECOMMENDED_JSON" > "$SANDBOX/old.json" && cp "$SANDBOX/old.json" "$RECOMMENDED_JSON"
+"$RESOLVER" >/dev/null 2>&1
+check "an entry without the form is completed" '[{"stepTitle":"s"}]' '.apps[0].package.files.x86.install_wizard'
 
 make_release Real.Name x86 "$(printf 'b%.0s' {1..64})"
 "$RESOLVER" >/dev/null 2>&1
@@ -74,5 +84,10 @@ check "wrong architecture is rejected" 'null' '.apps[0].package'
 reset_catalog; make_release ../evil x86
 "$RESOLVER" >/dev/null 2>&1
 check "unsafe appname is rejected" 'null' '.apps[0].package'
+
+reset_catalog; MOCK_WIZARD='not json' make_release Real.Name x86
+"$RESOLVER" >/dev/null 2>&1
+check "an unreadable form is left out" '["Real.Name",false]' \
+    '.apps[0].package | [.appname, (.files.x86 | has("install_wizard"))]'
 
 report_summary "test-resolve-recommended"
