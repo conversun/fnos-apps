@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T10:12:33Z",
+  "generated_at": "2026-12-31T10:21:37Z",
   "source": {
     "name": "conversun/fnos-apps",
     "url": "https://github.com/conversun/fnos-apps"
@@ -25,7 +25,8 @@
       "updated_at": "2026-12-13T18:43:34Z",
       "download_count": 6334,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "actual-budget",
@@ -46,7 +47,8 @@
       "updated_at": "2026-12-13T18:43:27Z",
       "download_count": 8213,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "adguardhome",
@@ -67,7 +69,8 @@
       "updated_at": "2026-12-22T08:04:14Z",
       "download_count": 14788,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "aellus",
@@ -86,9 +89,36 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:42:53Z",
-      "download_count": 8352,
+      "download_count": 8355,
       "app_type": "native",
-      "category": "network"
+      "category": "network",
+      "install_wizard": [
+        {
+          "stepTitle": "端口设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Aellus 默认使用 5115 端口。如该端口已被占用，可在此自定义。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_port",
+              "label": "服务端口",
+              "initValue": "5115",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入端口号"
+                },
+                {
+                  "pattern": "^(102[4-9]|10[3-9][0-9]|1[1-9][0-9]{2}|[2-9][0-9]{3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$",
+                  "message": "端口范围 1024-65535"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "agent-canvas",
@@ -107,10 +137,42 @@
         "arm"
       ],
       "updated_at": "2026-12-31T09:52:46Z",
-      "download_count": 11,
+      "download_count": 12,
       "app_type": "docker",
       "category": "ai",
-      "post_install_note": "首次启动约需 1 分钟。打开网页后输入安装时设置的访问密钥，再到设置中配置模型或已有的 Claude Code、Codex 账号。项目放在「应用文件 → AgentCanvas」，容器内路径为 /projects。"
+      "post_install_note": "首次启动约需 1 分钟。打开网页后输入安装时设置的访问密钥，再到设置中配置模型或已有的 Claude Code、Codex 账号。项目放在「应用文件 → AgentCanvas」，容器内路径为 /projects。",
+      "install_wizard": [
+        {
+          "stepTitle": "设置 Agent Canvas 访问密钥",
+          "items": [
+            {
+              "type": "password",
+              "field": "wizard_agent_canvas_key",
+              "label": "访问密钥",
+              "helpText": "首次打开网页时需要输入。请使用 16–128 位字母、数字、下划线或短横线，不要复用其他密码。",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请设置访问密钥"
+                },
+                {
+                  "min": 16,
+                  "max": 128,
+                  "message": "请输入 16–128 个字符"
+                },
+                {
+                  "pattern": "^[A-Za-z0-9_-]+$",
+                  "message": "只能使用字母、数字、下划线和短横线"
+                }
+              ]
+            },
+            {
+              "type": "tips",
+              "helpText": "镜像下载约 1.7 GB，解压后约 5 GB，请为 Docker 所在存储空间预留至少 12 GB。智能体可以在容器内执行任意命令，并读写「应用文件 → AgentCanvas」中的项目，请勿将端口直接暴露到公网。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "alist",
@@ -129,9 +191,10 @@
         "arm"
       ],
       "updated_at": "2026-12-18T08:03:59Z",
-      "download_count": 21425,
+      "download_count": 21439,
       "app_type": "native",
-      "category": "download"
+      "category": "download",
+      "install_wizard": []
     },
     {
       "slug": "amane",
@@ -153,7 +216,22 @@
       "download_count": 77,
       "app_type": "docker",
       "category": "media",
-      "post_install_note": "从飞牛 Docker 的 amane 容器日志获取首次登录用的 API Token。将影片放到「应用文件 → Amane」，在网页中添加媒体目录 /media。"
+      "post_install_note": "从飞牛 Docker 的 amane 容器日志获取首次登录用的 API Token。将影片放到「应用文件 → Amane」，在网页中添加媒体目录 /media。",
+      "install_wizard": [
+        {
+          "stepTitle": "安装后如何登录与添加媒体库",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "启动 Amane 后，在飞牛 Docker 中打开 amane 容器的日志，找到 api token auth enabled 行的 token。打开 Amane 桌面入口（默认端口 18008），粘贴 API Token 登录。请妥善保管 Token，首次登录请使用可信局域网，远程访问请使用 HTTPS。"
+            },
+            {
+              "type": "tips",
+              "helpText": "如需扫描媒体，先将影片放到飞牛文件管理「应用文件 → Amane」，然后在 Amane「管理 → 媒体库」中添加 /media 或其中的子目录。整理落盘会写入 NFO、图片，并可能移动影片。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "ani-rss",
@@ -174,7 +252,27 @@
       "updated_at": "2026-12-28T08:04:03Z",
       "download_count": 3412,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "安装设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "ANI-RSS 是动漫自动追番和下载工具，支持自动识别季数集数和重命名。<br>默认登录账号：<b>admin</b> / 密码：<b>admin</b>，请在首次登录后修改密码。"
+            },
+            {
+              "type": "tips",
+              "helpText": "请填写 NAS 上的绝对路径（如 <code>/vol1/anime</code>）。<br>留空则使用应用默认数据目录，安装后可在应用设置中修改。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_download_dir",
+              "label": "下载目录（动漫）"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "appflowy",
@@ -196,7 +294,22 @@
       "download_count": 3864,
       "app_type": "docker",
       "category": "content",
-      "post_install_note": "AppFlowy Cloud 需要配合 AppFlowy 客户端使用。"
+      "post_install_note": "AppFlowy Cloud 需要配合 AppFlowy 客户端使用。",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "AppFlowy Cloud 是协作文档平台的服务端。需要配合 AppFlowy 客户端使用。"
+            },
+            {
+              "type": "tips",
+              "helpText": "当前采用简化单服务部署（gotrue 端口映射为 8025）。首次启动需要拉取镜像并初始化服务。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "arcane",
@@ -217,7 +330,26 @@
       "updated_at": "2026-12-31T08:03:55Z",
       "download_count": 7522,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Arcane 是现代化的 Docker 管理界面，可管理容器、镜像、Compose 项目、存储卷与网络。<br><br><b>运行原理：</b>本应用通过挂载宿主机 <code>/var/run/docker.sock</code> 管理 Docker，拥有与 Docker 守护进程等同的权限，请妥善保管访问账号。"
+            },
+            {
+              "type": "tips",
+              "helpText": "<b>镜像说明：</b>应用镜像 <code>ghcr.io/getarcaneapp/manager</code> 托管在 GitHub Container Registry，支持 amd64 与 arm64。<br>Docker「镜像加速器」通常仅对 Docker Hub 生效，<b>对 ghcr.io 可能不生效</b>；如拉取失败，请确保 NAS 能直连 ghcr.io。"
+            },
+            {
+              "type": "tips",
+              "helpText": "安装向导中填写的加密密钥与 JWT 密钥会在创建容器前由 fnOS 直接替换进 docker-compose 环境变量；本应用不使用 .env / env_file。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "arcreel",
@@ -238,7 +370,33 @@
       "updated_at": "2026-12-30T08:03:57Z",
       "download_count": 10931,
       "app_type": "docker",
-      "category": "ai"
+      "category": "ai",
+      "install_wizard": [
+        {
+          "stepTitle": "管理员密码",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "管理员用户名为 admin。安装后请在网页中配置 AI 服务商和 API 密钥。"
+            },
+            {
+              "type": "password",
+              "field": "wizard_password",
+              "label": "管理员密码（至少 8 位）",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入管理员密码"
+                },
+                {
+                  "min": 8,
+                  "message": "密码至少 8 位"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "aria2-next",
@@ -259,7 +417,8 @@
       "updated_at": "2026-12-15T08:02:48Z",
       "download_count": 15923,
       "app_type": "docker",
-      "category": "download"
+      "category": "download",
+      "install_wizard": []
     },
     {
       "slug": "astrbot",
@@ -280,7 +439,8 @@
       "updated_at": "2026-12-16T08:02:50Z",
       "download_count": 14350,
       "app_type": "docker",
-      "category": "ai"
+      "category": "ai",
+      "install_wizard": []
     },
     {
       "slug": "audiobookshelf",
@@ -301,7 +461,32 @@
       "updated_at": "2026-12-23T08:04:32Z",
       "download_count": 10730,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "目录设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Audiobookshelf 是有声书和播客服务器，支持多用户管理和进度同步。<br>首次访问时需创建管理员账号。"
+            },
+            {
+              "type": "tips",
+              "helpText": "请填写 NAS 上的绝对路径（如 <code>/vol1/audiobooks</code>）。<br>留空则使用应用默认数据目录，安装后可在应用设置中修改。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_audiobook_dir",
+              "label": "有声书目录"
+            },
+            {
+              "type": "text",
+              "field": "wizard_podcast_dir",
+              "label": "播客目录"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "auto-bangumi",
@@ -322,7 +507,18 @@
       "updated_at": "2026-12-28T08:04:19Z",
       "download_count": 6787,
       "app_type": "docker",
-      "category": "automation"
+      "category": "automation",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "AutoBangumi 是基于 RSS 的全自动追番下载整理工具。<br>默认账号: admin / adminadmin<br>需要配合 qBittorrent 使用。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "backrest",
@@ -344,7 +540,22 @@
       "download_count": 108,
       "app_type": "docker",
       "category": "system",
-      "post_install_note": "请在可信局域网创建 Backrest 管理员并保持认证开启。源文件放入 BackrestSource（/source，只读），本地仓库使用 BackrestRepos（/repos），恢复到 BackrestRestore（/restore）。"
+      "post_install_note": "请在可信局域网创建 Backrest 管理员并保持认证开启。源文件放入 BackrestSource（/source，只读），本地仓库使用 BackrestRepos（/repos），恢复到 BackrestRestore（/restore）。",
+      "install_wizard": [
+        {
+          "stepTitle": "首次登录与备份目录",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "安装后请立即在可信局域网打开 Backrest（默认端口 19898），创建管理员并保持认证开启。仓库密码请单独保存。"
+            },
+            {
+              "type": "tips",
+              "helpText": "把备份源文件放在飞牛「应用文件 → BackrestSource」，应用以只读方式访问 /source。本地仓库放在 BackrestRepos（/repos），恢复目标选 BackrestRestore（/restore）内的独立目录。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "bazarr",
@@ -365,7 +576,8 @@
       "updated_at": "2026-12-13T18:43:52Z",
       "download_count": 4659,
       "app_type": "docker",
-      "category": "automation"
+      "category": "automation",
+      "install_wizard": []
     },
     {
       "slug": "beszel",
@@ -386,7 +598,8 @@
       "updated_at": "2026-12-30T08:04:39Z",
       "download_count": 12586,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "bililive-go",
@@ -407,7 +620,8 @@
       "updated_at": "2026-12-13T18:43:09Z",
       "download_count": 12805,
       "app_type": "native",
-      "category": "media"
+      "category": "media",
+      "install_wizard": []
     },
     {
       "slug": "blinko",
@@ -428,7 +642,8 @@
       "updated_at": "2026-12-13T18:43:13Z",
       "download_count": 5757,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": []
     },
     {
       "slug": "calibre-web",
@@ -449,7 +664,8 @@
       "updated_at": "2026-12-13T18:43:01Z",
       "download_count": 4066,
       "app_type": "docker",
-      "category": ""
+      "category": "",
+      "install_wizard": []
     },
     {
       "slug": "cangzhou",
@@ -470,7 +686,8 @@
       "updated_at": "2026-12-13T18:43:07Z",
       "download_count": 13683,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "certimate",
@@ -491,7 +708,8 @@
       "updated_at": "2026-12-28T08:04:29Z",
       "download_count": 21302,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "chinesesubfinder",
@@ -512,7 +730,8 @@
       "updated_at": "2026-12-13T18:43:37Z",
       "download_count": 6124,
       "app_type": "native",
-      "category": "automation"
+      "category": "automation",
+      "install_wizard": []
     },
     {
       "slug": "chromium",
@@ -533,7 +752,27 @@
       "updated_at": "2026-12-23T08:04:37Z",
       "download_count": 13884,
       "app_type": "docker",
-      "category": "browser"
+      "category": "browser",
+      "install_wizard": [
+        {
+          "stepTitle": "Chromium 设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Chromium 通过浏览器（noVNC）远程访问。<b>默认无密码</b>，任何能访问端口的人都可以使用此 Chromium 浏览你的内网。<b>强烈建议在下方设置访问密码</b>。"
+            },
+            {
+              "type": "tips",
+              "helpText": "<b>关于密码的几点说明：</b><br>1. 密码用于 noVNC 网页访问和 VNC 客户端连接（同一密码）<br>2. 留空则不启用密码（保持原有行为，<b>仅推荐内网隔离环境</b>）<br>3. <b>密码最多 8 位有效</b>（VNC 协议限制，超长部分被截断）<br>4. 安装后修改密码：编辑 <code>/var/apps/chromium/docker/.env</code> 后重启应用"
+            },
+            {
+              "type": "password",
+              "field": "wizard_password",
+              "label": "访问密码（留空则不启用）"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "clamav",
@@ -553,7 +792,18 @@
       "updated_at": "2026-12-13T18:43:53Z",
       "download_count": 2995,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "ClamAV 是开源杀毒引擎。通过 TCP 端口 3310 提供扫描服务，可配合其他工具使用。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "clash-for-fnos",
@@ -574,7 +824,8 @@
       "updated_at": "2026-12-13T18:43:42Z",
       "download_count": 23475,
       "app_type": "native",
-      "category": "network"
+      "category": "network",
+      "install_wizard": []
     },
     {
       "slug": "clouddrive2",
@@ -595,7 +846,8 @@
       "updated_at": "2026-12-26T08:04:11Z",
       "download_count": 10317,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "cloudflared",
@@ -616,7 +868,8 @@
       "updated_at": "2026-12-22T08:04:12Z",
       "download_count": 12380,
       "app_type": "docker",
-      "category": "network"
+      "category": "network",
+      "install_wizard": []
     },
     {
       "slug": "cloudreve",
@@ -637,7 +890,8 @@
       "updated_at": "2026-12-13T18:42:03Z",
       "download_count": 6468,
       "app_type": "native",
-      "category": "download"
+      "category": "download",
+      "install_wizard": []
     },
     {
       "slug": "cloudreve-v4",
@@ -658,7 +912,18 @@
       "updated_at": "2026-12-13T18:43:41Z",
       "download_count": 23048,
       "app_type": "native",
-      "category": "download"
+      "category": "download",
+      "install_wizard": [
+        {
+          "stepTitle": "独立 Cloudreve V4",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "本应用使用独立数据目录和端口 5213，不升级或迁移现有 Cloudreve V3。首次打开网页注册账户，第一个账户为管理员。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "coolercontrol",
@@ -679,7 +944,8 @@
       "updated_at": "2026-12-21T08:04:06Z",
       "download_count": 14192,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "copaw",
@@ -700,7 +966,8 @@
       "updated_at": "2026-12-25T08:04:21Z",
       "download_count": 15876,
       "app_type": "docker",
-      "category": "ai"
+      "category": "ai",
+      "install_wizard": []
     },
     {
       "slug": "copyparty",
@@ -721,7 +988,18 @@
       "updated_at": "2026-12-13T18:43:34Z",
       "download_count": 7903,
       "app_type": "docker",
-      "category": "download"
+      "category": "download",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "CopyParty 是文件共享工具。首次访问即可上传和共享文件。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "cowagent",
@@ -742,7 +1020,38 @@
       "updated_at": "2026-12-30T08:03:58Z",
       "download_count": 15988,
       "app_type": "docker",
-      "category": "ai"
+      "category": "ai",
+      "install_wizard": [
+        {
+          "stepTitle": "Web 控制台",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "CowAgent 的 Web 控制台<b>只有在设置了密码之后才会对外开放</b>。<br>这是上游的安全设计：未设密码时它只监听容器内的 <code>127.0.0.1</code>，此时即使端口已映射，你也<b>无法从 NAS 之外访问</b>。"
+            },
+            {
+              "type": "tips",
+              "helpText": "<b>请在下方设置一个访问密码</b>，安装完成后即可通过 <code>http://&lt;NAS地址&gt;:9899/</code> 打开控制台。<br>留空则控制台仅限容器内访问（相当于不可用）。<br>安装后如需修改，可在「CowAgent」数据目录的 <code>data/config.json</code> 中调整 <code>web_password</code>。"
+            },
+            {
+              "type": "password",
+              "field": "wizard_web_password",
+              "label": "Web 控制台密码",
+              "placeholder": "留空则控制台不对外开放",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请设置 Web 控制台密码"
+                },
+                {
+                  "min": 6,
+                  "message": "密码至少 6 位"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "daidai-panel",
@@ -763,7 +1072,8 @@
       "updated_at": "2026-12-30T08:04:01Z",
       "download_count": 8260,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "danmu-api",
@@ -784,7 +1094,44 @@
       "updated_at": "2026-12-27T08:03:53Z",
       "download_count": 13322,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "基本说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Danmu API 是自托管弹幕 API 服务器：支持爱优腾芒哔咪人韩巴狐乐西埋帆红等平台弹幕直接获取，兼容弹弹play 的搜索、详情查询和弹幕获取接口规范，并提供日志记录与 Web 管理界面。<br><br>安装后访问 <code>http://&lt;NAS地址&gt;:9321/</code> 打开管理界面；在弹弹play 等客户端中填写 <code>http://&lt;NAS地址&gt;:9321/&lt;TOKEN&gt;</code> 作为自定义弹幕 API 地址。"
+            }
+          ]
+        },
+        {
+          "stepTitle": "访问令牌",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "TOKEN 用于保护 API 访问，请求路径形如 <code>/&lt;TOKEN&gt;/api/v2/search/anime</code>。<br>保持默认 <code>87654321</code> 时客户端可省略 TOKEN 路径段。<br>更多环境变量（B 站 Cookie、源排序、Redis 等）可在安装后于「Danmu API」数据目录的 <code>config/.env</code> 中配置，保存后自动热更新，无需重启。"
+            },
+            {
+              "type": "password",
+              "field": "wizard_token",
+              "label": "API 访问令牌 (TOKEN)",
+              "placeholder": "默认 87654321",
+              "initValue": "87654321",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请设置 API 访问令牌"
+                },
+                {
+                  "min": 4,
+                  "message": "令牌至少 4 位"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "databasement",
@@ -806,7 +1153,22 @@
       "download_count": 101,
       "app_type": "docker",
       "category": "system",
-      "post_install_note": "请在可信局域网打开 Databasement 并创建首个管理员。在网页中添加专用数据库账号及备份存储，本地存储可填 /data/backups。请私密备份应用数据中的 .app-key。"
+      "post_install_note": "请在可信局域网打开 Databasement 并创建首个管理员。在网页中添加专用数据库账号及备份存储，本地存储可填 /data/backups。请私密备份应用数据中的 .app-key。",
+      "install_wizard": [
+        {
+          "stepTitle": "首次注册与数据库备份",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "安装后请立即在可信局域网打开 Databasement（默认端口 2226），填写姓名、电子邮箱和独立强密码。首个注册者成为管理员，请在开放访问前完成注册。"
+            },
+            {
+              "type": "tips",
+              "helpText": "在网页中为源库配置专用低权限账号，先备份并恢复到单独的测试库。本地备份路径可填 /data/backups。请私密保存应用数据及其中的 .app-key。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "ddns-go",
@@ -827,7 +1189,8 @@
       "updated_at": "2026-12-31T08:04:22Z",
       "download_count": 19491,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "deepseek-harness",
@@ -848,7 +1211,58 @@
       "updated_at": "2026-12-28T08:04:28Z",
       "download_count": 534,
       "app_type": "native",
-      "category": "ai"
+      "category": "ai",
+      "install_wizard": [
+        {
+          "stepTitle": "DeepSeek Harness 配置",
+          "items": [
+            {
+              "type": "password",
+              "field": "wizard_deepseek_api_key",
+              "label": "DeepSeek API Key",
+              "initValue": "",
+              "placeholder": "«redacted:sk-…»",
+              "tip": "DeepSeek 开放平台 API Key（sk- 开头）。可不填，之后在应用内设置。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_proxy_ip",
+              "label": "代理 IP（可选）",
+              "initValue": "",
+              "placeholder": "127.0.0.1",
+              "tip": "HTTP 代理 IP（如 127.0.0.1）。访问 GitHub/外部 API 超时再填，留空默认不走代理。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_proxy_port",
+              "label": "代理端口（可选）",
+              "initValue": "",
+              "placeholder": "7890",
+              "tip": "代理端口（纯数字），需与代理 IP 一起填。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_fnos_id",
+              "label": "FN Connect ID（可选）",
+              "initValue": "",
+              "placeholder": "techysy",
+              "tip": "只填 ID（如 techysy），自动匹配 https://ID.fnos.net 与 https://fnos.net/ID 信任域，远程访问不 403。留空仅局域网可访问。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_custom_domain",
+              "label": "自定义域名（可选）",
+              "initValue": "",
+              "placeholder": "dsh.yourdomain.com",
+              "tip": "若用自定义域名做 DDNS 远程访问（非 FN Connect），填完整域名（如 dsh.myhome.com，不带 https://）。加入 dsh 信任列表，域名访问 API 不再 403。留空则仅局域网/FN Connect 可访问。"
+            },
+            {
+              "type": "tips",
+              "helpText": "安装后通过桌面图标或 http://<NAS_IP>:28000 访问。代理与 FN ID 留空则分别走默认/仅局域网。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "docsify",
@@ -869,7 +1283,8 @@
       "updated_at": "2026-12-13T18:43:38Z",
       "download_count": 5900,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": []
     },
     {
       "slug": "dpanel",
@@ -890,7 +1305,18 @@
       "updated_at": "2026-12-19T08:03:56Z",
       "download_count": 10882,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "DPanel 是 Docker 管理面板。首次访问创建管理员账号。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "duplicati",
@@ -911,7 +1337,18 @@
       "updated_at": "2026-12-13T18:43:44Z",
       "download_count": 15427,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Duplicati 首次使用时请先确认备份源目录映射。<br>默认映射 ${BACKUP_SOURCE:-/vol1} 到容器内 /source。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "dynv6",
@@ -932,7 +1369,26 @@
       "updated_at": "2026-12-18T08:03:57Z",
       "download_count": 14812,
       "app_type": "native",
-      "category": "network"
+      "category": "network",
+      "install_wizard": [
+        {
+          "stepTitle": "欢迎使用 Dynv6 管家",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "安装后请打开应用，在「设置」中填写 dynv6 域名与 HTTP Token（邮箱可选）。DDNS 更新和证书签发共用同一个 HTTP Token。本应用不申请 root 权限，不会改动飞牛系统证书目录，也不会修改系统定时任务。"
+            },
+            {
+              "type": "tips",
+              "helpText": "应用通过飞牛统一网关访问（入口 /app/dynv6，Unix Socket 通信），不监听任何 TCP 端口，无需手动开放端口或做端口映射，也不存在公网 IPv6 暴露问题。飞牛网关会先校验 NAS 登录态，应用仍使用本地管理员账号登录。"
+            },
+            {
+              "type": "tips",
+              "helpText": "证书默认导出到应用私有数据目录（不在 SMB/WebDAV 共享目录），可在设置中改成任意已授权路径。飞牛系统自身的 SSL 证书如需使用本证书，请在飞牛后台「系统设置 → 安全性 → SSL 证书」手动上传一次。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "easytier",
@@ -951,9 +1407,10 @@
         "arm"
       ],
       "updated_at": "2026-12-24T08:04:12Z",
-      "download_count": 10117,
+      "download_count": 10127,
       "app_type": "native",
-      "category": "network"
+      "category": "network",
+      "install_wizard": []
     },
     {
       "slug": "emby",
@@ -974,7 +1431,8 @@
       "updated_at": "2026-12-15T11:29:17Z",
       "download_count": 2422,
       "app_type": "native",
-      "category": "media"
+      "category": "media",
+      "install_wizard": []
     },
     {
       "slug": "ente",
@@ -996,7 +1454,30 @@
       "download_count": 3870,
       "app_type": "docker",
       "category": "media",
-      "post_install_note": "首次启动会初始化 PostgreSQL 和 MinIO，请耐心等待。"
+      "post_install_note": "首次启动会初始化 PostgreSQL 和 MinIO，请耐心等待。",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Ente 是端到端加密照片备份和存储服务。<br><br>应用包含 3 个服务容器（Ente、PostgreSQL、MinIO），首次启动需要拉取镜像并初始化依赖。"
+            },
+            {
+              "type": "tips",
+              "helpText": "<b>⚠／镜像拉取说明（中国大陆用户注意）：</b><br>Ente 需要拉取 3 个容器镜像：<br>  • <code>postgres:15-alpine</code>（Docker Hub）— <b>镜像加速器可加速</b><br>  • <code>minio/minio:latest</code>（Docker Hub）— <b>镜像加速器可加速</b><br>  • <code>ghcr.io/ente-io/server:latest</code>（GitHub Container Registry）— <b>镜像加速器 ⛔ 不生效</b><br><br>Docker 的“镜像加速器”机制仅对 Docker Hub（docker.io）生效。<br>ghcr.io 镜像需直连 GitHub，请确保你的网络可正常访问 ghcr.io。<br><br>如拉取失败，请尝试：<br>  1. 在“飞牛 NAS 设置 → Docker → 镜像加速器”配置加速源（至少能加速 postgres 和 minio）<br>  2. 使用网络代理或 VPN 确保能访问 ghcr.io<br>  3. 或在终端执行 <code>docker pull ghcr.io/ente-io/server:latest</code> 测试连通性"
+            },
+            {
+              "type": "tips",
+              "helpText": "默认数据库与对象存储账号为示例值，仅用于快速启动。<br>生产环境建议修改 docker-compose 中的默认密码并启用 HTTPS。"
+            },
+            {
+              "type": "tips",
+              "helpText": "<b>📸 关于照片上传（重要）：</b><br>Ente 使用内置 MinIO 对象存储保存照片，客户端上传时会被<b>直接重定向到 MinIO 地址</b>（NAS 局域网 IP + 端口 <code>3200</code>，HTTP）。<br>因此「NAS 局域网 IP」<b>必须填写</b>本 NAS 的局域网 IP（如 <code>192.168.1.100</code>），否则手机/浏览器<b>无法上传照片</b>。<br>⚠️ 当前仅支持<b>局域网 HTTP 直传</b>；若通过 HTTPS 反向代理/域名访问 Ente，照片直传需额外配置 S3 公网 endpoint（参考 issue <a href=\"https://github.com/conversun/fnos-apps/issues/164\">#164</a>）。<br>若上传失败，通常是该 IP 不可达或端口 3200 被占用。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "ezbookkeeping",
@@ -1017,7 +1498,8 @@
       "updated_at": "2026-12-13T18:42:59Z",
       "download_count": 13046,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "faststrm",
@@ -1036,9 +1518,28 @@
         "arm"
       ],
       "updated_at": "2026-12-22T08:04:12Z",
-      "download_count": 7733,
+      "download_count": 7744,
       "app_type": "native",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "欢迎安装 FastStrm",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "FastStrm 是一款免费开源的 115 网盘 STRM 生成器，纯 Go 单二进制，零运行时依赖。"
+            },
+            {
+              "type": "tips",
+              "helpText": "支持监控 115 Life 事件、定时扫描导出目录、生成 Emby/Infuse 可用的 .strm 文件、接入 Emby Webhook 与 Telegram 通知。"
+            },
+            {
+              "type": "tips",
+              "helpText": "服务端口固定为 8090，桌面快捷方式与反向代理默认均指向该端口。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "feigram",
@@ -1059,7 +1560,58 @@
       "updated_at": "2026-12-31T08:05:09Z",
       "download_count": 8296,
       "app_type": "native",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "Feigram 配置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Feigram 是第三方非官方 Telegram 客户端。建议在 my.telegram.org 注册并填写自己的 api_id 与 api_hash；留空时会使用上游默认值。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_app_port",
+              "label": "访问端口",
+              "initValue": "3088",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入访问端口"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "field": "wizard_public_base_url",
+              "label": "公开访问地址",
+              "initValue": "http://127.0.0.1:3088",
+              "helpText": "局域网可填写 http://飞牛IP:3088；公网部署建议使用 HTTPS。"
+            },
+            {
+              "type": "password",
+              "field": "wizard_app_password",
+              "label": "应用访问密码",
+              "initValue": "",
+              "helpText": "可选；也可首次打开后在 Feigram 内创建管理员账户。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_telegram_api_id",
+              "label": "Telegram api_id",
+              "initValue": "",
+              "helpText": "推荐从 https://my.telegram.org 获取自己的 api_id。"
+            },
+            {
+              "type": "password",
+              "field": "wizard_telegram_api_hash",
+              "label": "Telegram api_hash",
+              "initValue": "",
+              "helpText": "推荐从 https://my.telegram.org 获取自己的 api_hash。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "filebrowser",
@@ -1080,7 +1632,8 @@
       "updated_at": "2026-12-13T18:44:00Z",
       "download_count": 7573,
       "app_type": "native",
-      "category": "download"
+      "category": "download",
+      "install_wizard": []
     },
     {
       "slug": "fileview",
@@ -1101,7 +1654,18 @@
       "updated_at": "2026-12-13T18:43:17Z",
       "download_count": 5390,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Fileview 是在线文件预览服务，支持 Office、PDF、OFD、CAD、图片、代码文件等多种格式。安装后通过 Web UI 访问并按上游文档接入预览接口。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "firefox",
@@ -1120,9 +1684,29 @@
         "arm"
       ],
       "updated_at": "2026-12-30T17:45:02Z",
-      "download_count": 15006,
+      "download_count": 15025,
       "app_type": "docker",
-      "category": "browser"
+      "category": "browser",
+      "install_wizard": [
+        {
+          "stepTitle": "Firefox 设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Firefox 通过浏览器（noVNC）远程访问。<b>默认无密码</b>，任何能访问端口的人都可以使用此 Firefox 浏览你的内网。<b>强烈建议在下方设置访问密码</b>。"
+            },
+            {
+              "type": "tips",
+              "helpText": "noVNC 网页和 VNC 客户端共用此密码。受 VNC 协议限制，<b>仅前 8 位有效</b>。建议使用 8 位随机英文字母和数字。留空会关闭密码保护，仅适合隔离网络。"
+            },
+            {
+              "type": "password",
+              "field": "wizard_password",
+              "label": "访问密码（留空则不启用）"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "flaresolverr",
@@ -1143,7 +1727,8 @@
       "updated_at": "2026-12-13T18:43:50Z",
       "download_count": 6390,
       "app_type": "docker",
-      "category": "network"
+      "category": "network",
+      "install_wizard": []
     },
     {
       "slug": "fncal",
@@ -1162,9 +1747,106 @@
         "arm"
       ],
       "updated_at": "2026-12-23T08:04:35Z",
-      "download_count": 26615,
+      "download_count": 26623,
       "app_type": "native",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "管理员账号",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "安装时设置管理员用户名与密码。密码只写入应用数据目录的 0600 文件，不会写入日志；安装后可在「账号与设置」里修改密码。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_admin_username",
+              "label": "管理员用户名",
+              "placeholder": "admin",
+              "default": "admin",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请填写管理员用户名"
+                },
+                {
+                  "pattern": "^[a-z0-9][a-z0-9._-]{1,31}$",
+                  "message": "2-32 位，仅小写字母、数字、点、下划线、连字符，且以字母或数字开头"
+                }
+              ]
+            },
+            {
+              "type": "password",
+              "field": "wizard_admin_password",
+              "label": "管理员密码",
+              "placeholder": "至少 8 位",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请设置管理员密码"
+                },
+                {
+                  "pattern": "^.{8,}$",
+                  "message": "管理员密码至少 8 位"
+                }
+              ]
+            },
+            {
+              "type": "password",
+              "field": "wizard_admin_password_confirm",
+              "label": "确认管理员密码",
+              "placeholder": "再次输入管理员密码",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请再次输入管理员密码"
+                },
+                {
+                  "pattern": "^.{8,}$",
+                  "message": "管理员密码至少 8 位"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stepTitle": "服务端口",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "端口决定桌面卡片与 CalDAV 客户端使用的地址。HTTP 端口用于普通访问（之后可在应用内开启 HTTPS 并自动跳转）；HTTPS 端口在开启 HTTPS 后才监听。请在本次全新安装时填写你现在能用的端口；覆盖升级不会重跑安装向导，所以升级前的端口请以已安装配置为准。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_port",
+              "label": "HTTP 服务端口",
+              "placeholder": "5280",
+              "default": "5280",
+              "helpText": "留空就用默认 5280；只有端口被占用时才需要改成 1024–65535 的空闲端口。桌面卡片与 CalDAV 客户端使用该端口。",
+              "rules": [
+                {
+                  "pattern": "^$|^(1(0(2[4-9]|[3-9][0-9])|[1-9][0-9]{2})|[2-9][0-9]{3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$",
+                  "message": "端口留空（用默认 5280）或填 1024–65535 之间的数字（例如 5290）"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "field": "wizard_https_port",
+              "label": "HTTPS 服务端口",
+              "placeholder": "5243",
+              "default": "5243",
+              "helpText": "留空就用默认 5243；开启 HTTPS 后才监听该端口。不能与上面的 HTTP 端口相同。",
+              "rules": [
+                {
+                  "pattern": "^$|^(1(0(2[4-9]|[3-9][0-9])|[1-9][0-9]{2})|[2-9][0-9]{3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$",
+                  "message": "端口留空（用默认 5243）或填 1024–65535 之间的数字（例如 5243）"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "fnmedia-dl",
@@ -1185,7 +1867,135 @@
       "updated_at": "2026-12-13T18:43:16Z",
       "download_count": 21586,
       "app_type": "native",
-      "category": "download"
+      "category": "download",
+      "install_wizard": [
+        {
+          "stepTitle": "免责声明与使用许可",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "安装前请仔细阅读并同意以下条款：\n\n1. 本工具是开源、免费的下载任务管理工具，仅在你自己的 NAS 上运行。它本身不提供、不存储、不上传、不分发任何内容资源，也不内置任何内容源或下载内容索引。\n\n2. 本工具仅负责把你自行提供的下载链接（磁力、thunder、直链、种子等）提交给下载引擎（迅雷通道或 aria2），下载内容来自互联网上的第三方网络，相关版权归原权利人所有。\n\n3. 本工具仅供学习交流与个人合法下载自有或已获授权内容使用，请遵守所在地法律法规，请勿用于商业用途，请勿下载或传播侵权内容。因使用本工具产生的任何法律责任，由使用者自行承担，与作者无关。\n\n4. 迅雷相关通道属于第三方接口，可能随官方调整而失效或改变行为；使用迅雷账号功能时，凭据仅保存在你本机，不上传任何服务器。\n\n5. 如任何第三方认为本工具涉及其权益，可通过项目仓库 Issue 联系作者处理。\n\n只有勾选下方“我已阅读并同意”，才能继续安装。"
+            },
+            {
+              "type": "checkbox",
+              "field": "wizard_agree_terms",
+              "label": "我已阅读并同意上述免责声明，并承诺仅用于学习交流与合法的个人用途",
+              "options": [
+                {
+                  "label": "我已阅读并同意",
+                  "value": "agree"
+                }
+              ],
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请先勾选同意免责声明后再安装"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stepTitle": "下载目录说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "关于保存目录与目录授权：\n\n1. 下载文件由下载引擎（迅雷引擎 / aria2）负责写入，保存目录请填引擎可写的路径。\n\n2. 留空保存目录 = 使用引擎各自的默认目录（免授权，推荐首次使用先这样跑通）。\n\n3. 应用已内置共享目录 fnmedia-dl/downloads（文件管理 → 应用文件 中可见），免授权即可用，可在管理页一键填入。\n\n4. 自定义 NAS 目录（如 /vol1/downloads）如需本应用做目录检测，请到：应用中心 → 批量下载助手 → 应用设置 → 授权目录，授予读写权限（fnOS 系统自带机制）。\n\n5. 若引擎报目录不可写，请在对应引擎（迅雷插件 / aria2）自身的设置里确认该目录可写。\n\n6. 迅雷下载引擎通道仅支持 Docker / 群晖套件版迅雷（cnk3x/xunlei）。没有也没关系——下一步可选「帮我自动部署」，插件装好后会自动拉取镜像、启动容器并配好面板地址；手动安装说明也在管理页「迅雷下载引擎」卡片内的折叠指南里。应用中心官方原生迅雷（社区版）不支持本地直连，请改用「迅雷远程」通道投递。"
+            }
+          ]
+        },
+        {
+          "stepTitle": "Docker 版迅雷（可选）",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "「迅雷下载引擎」通道需要 Docker 版迅雷（cnk3x/xunlei）的 web 面板。\n\n选「帮我自动部署」：安装完成后插件会自动拉取镜像、启动容器、并配好面板地址，随后你在管理页登录迅雷账号即可使用。部署进度与结果见管理页「迅雷下载引擎」卡片；需要 NAS 已安装并启用 Docker（应用中心 → Docker）。\n\n首次登录迅雷账号后，面板会弹出「内测邀请码」输入框，填「迅雷牛通」（注意是「通」字，官方内测码）即可激活；若提示码已失效，可到 https://docs.qq.com/form/page/DQUJXZUdtRlNGWkxr#/fill 重新申请一个。\n\n下方可为 Docker 版迅雷指定两个存放位置（选「帮我自动部署」时生效）：配置文件位置存放迅雷账号/配置（重装不丢），下载文件位置是下载内容的保存目录。不确定就用默认——默认放在应用共享目录，重装/升级不会丢数据。\n\n已在用 Docker / 群晖套件版迅雷：选第二项，装好后在管理页填面板地址。\n\n应用中心官方原生迅雷（社区版）没有本地面板接口，不支持直连，请改用「迅雷远程」通道。"
+            },
+            {
+              "type": "radio",
+              "field": "wizard_xunlei_docker",
+              "label": "是否已安装 Docker 版迅雷（cnk3x/xunlei）？",
+              "initValue": "deploy",
+              "options": [
+                {
+                  "label": "没装，请帮我自动部署（推荐）",
+                  "value": "deploy"
+                },
+                {
+                  "label": "已经装了，我自己在管理页填面板地址",
+                  "value": "existing"
+                },
+                {
+                  "label": "不用迅雷下载引擎",
+                  "value": "skip"
+                }
+              ],
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请选择一项"
+                }
+              ]
+            },
+            {
+              "type": "radio",
+              "field": "wizard_xunlei_data_mode",
+              "label": "Docker 版配置文件存放位置（账号 / 配置持久化，自动部署时生效）",
+              "initValue": "default",
+              "options": [
+                {
+                  "label": "用默认位置（应用数据共享目录，推荐）",
+                  "value": "default"
+                },
+                {
+                  "label": "自己设置",
+                  "value": "custom"
+                }
+              ],
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请选择一项"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "field": "wizard_xunlei_data_dir",
+              "label": "配置文件存放位置（上一项选「自己设置」时填写，NAS 绝对路径，如 /vol1/1000/docker/xunlei/data）",
+              "initValue": ""
+            },
+            {
+              "type": "radio",
+              "field": "wizard_xunlei_dl_mode",
+              "label": "下载文件存放位置（下载内容保存目录，自动部署时生效）",
+              "initValue": "default",
+              "options": [
+                {
+                  "label": "用默认位置（应用下载共享目录，推荐）",
+                  "value": "default"
+                },
+                {
+                  "label": "自己设置",
+                  "value": "custom"
+                }
+              ],
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请选择一项"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "field": "wizard_xunlei_dl_dir",
+              "label": "下载文件存放位置（上一项选「自己设置」时填写，NAS 绝对路径，如 /vol1/1000/downloads）",
+              "initValue": ""
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "fnmonitor",
@@ -1206,7 +2016,38 @@
       "updated_at": "2026-12-29T08:04:11Z",
       "download_count": 6649,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "欢迎安装 fnMonitor",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "📊 <b>fnMonitor</b> 是一款 fnOS 系统监控面板，帮助您实时掌握 NAS 运行状况。"
+            },
+            {
+              "type": "tips",
+              "helpText": "🔍 <b>系统资源：</b>CPU / 内存 / 磁盘 / 网络 / 温度 / 负载"
+            },
+            {
+              "type": "tips",
+              "helpText": "🐳 <b>Docker 容器：</b>容器列表、运行状态、CPU / 内存占用、端口"
+            },
+            {
+              "type": "tips",
+              "helpText": "📦 <b>功能模块：</b>文件共享、影视、相册、下载、SSH 等模块运行状态"
+            },
+            {
+              "type": "tips",
+              "helpText": "📈 <b>历史趋势：</b>资源使用情况自动记录，可查看 1 小时至 7 天曲线"
+            },
+            {
+              "type": "tips",
+              "helpText": "ℹ️ <b>访问方式：</b>安装完成后，在飞牛桌面点击「fnMonitor」图标即可打开面板"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "fnos-apps-store",
@@ -1227,7 +2068,8 @@
       "updated_at": "2026-12-31T09:53:14Z",
       "download_count": 21583,
       "app_type": "native",
-      "category": "store"
+      "category": "store",
+      "install_wizard": []
     },
     {
       "slug": "fnos-oidc-bridge",
@@ -1248,7 +2090,47 @@
       "updated_at": "2026-12-13T18:42:16Z",
       "download_count": 8204,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "初始配置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "以下配置稍后都可以在桌面「OIDC SSO Bridge」配置页修改；不确定就保持默认，装好后再填。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_base_url",
+              "label": "Issuer 对外地址（反代后的完整地址，可留空稍后填）",
+              "initValue": "",
+              "rules": [
+                {
+                  "required": false,
+                  "pattern": "^(|https?://\\S+)$",
+                  "message": "留空或填完整 URL，如 https://oidc.example.com"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "field": "wizard_listen",
+              "label": "监听地址（反代上游端口）",
+              "initValue": "127.0.0.1:4223",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "监听地址不能为空"
+                },
+                {
+                  "pattern": "^\\S+:[0-9]+$",
+                  "message": "格式：主机:端口，如 127.0.0.1:4223 或 0.0.0.0:8321"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "fntv-plus",
@@ -1266,9 +2148,55 @@
         "x86"
       ],
       "updated_at": "2026-09-28T02:22:17Z",
-      "download_count": 1121,
+      "download_count": 1122,
       "app_type": "native",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "title": "Fntv-Plus 安装配置",
+          "stepTitle": "Fntv-Plus 端口配置",
+          "items": [
+            {
+              "type": "tips",
+              "field": "wizard_welcome_note",
+              "label": "应用说明",
+              "helpText": "Fntv-Plus 为飞牛影视网页端增强应用（第三方）。安装后通过桌面入口打开增强页面，不修改飞牛系统与影视应用的任何文件，卸载即完全还原。请先确认下方端口，再点下一步。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_service_port",
+              "label": "Fntv-Plus 服务端口（本增强的反代服务端口）",
+              "initValue": "22350",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请填写服务端口"
+                },
+                {
+                  "pattern": "^[0-9]{2,5}$",
+                  "message": "端口须为 2-5 位数字"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "field": "wizard_upstream_port",
+              "label": "飞牛影视（fnOS 影视应用）Web 端口",
+              "initValue": "5666",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请填写影视端口"
+                },
+                {
+                  "pattern": "^[0-9]{2,5}$",
+                  "message": "端口须为 2-5 位数字"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "fnvista",
@@ -1289,7 +2217,18 @@
       "updated_at": "2026-12-13T18:43:06Z",
       "download_count": 13252,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "安装后，飞牛登录页与桌面背景将每天自动更换为 Bing 每日壁纸（默认每天 07:00）。系统原始壁纸会自动备份，可随时在设置页一键还原。\n\n打开桌面「飞牛视野」图标：最上方的「壁纸」是统一壁纸池，点缩略图即可立即换桌面（网页不断连）；设置里可修改更换时间、开启最快 30 秒的轮播，以及按图片或视频分别把本地文件加进池子。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "fnysfd",
@@ -1307,9 +2246,10 @@
         "x86"
       ],
       "updated_at": "2026-12-13T18:43:41Z",
-      "download_count": 5028,
+      "download_count": 5030,
       "app_type": "native",
-      "category": "media"
+      "category": "media",
+      "install_wizard": []
     },
     {
       "slug": "foldergram",
@@ -1328,10 +2268,42 @@
         "arm"
       ],
       "updated_at": "2026-12-31T04:05:29Z",
-      "download_count": 114,
+      "download_count": 117,
       "app_type": "docker",
       "category": "media",
-      "post_install_note": "用安装时设置的管理员密码登录。将照片和视频放到「应用文件 → Foldergram」，应用会以只读方式访问 /gallery。"
+      "post_install_note": "用安装时设置的管理员密码登录。将照片和视频放到「应用文件 → Foldergram」，应用会以只读方式访问 /gallery。",
+      "install_wizard": [
+        {
+          "stepTitle": "设置 Foldergram 管理员密码",
+          "items": [
+            {
+              "type": "password",
+              "field": "wizard_foldergram_admin_password",
+              "label": "管理员密码",
+              "helpText": "请设置独立密码。应用在首次启动时启用密码保护，已有数据库会继续使用已保存的密码。",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请设置管理员密码"
+                },
+                {
+                  "min": 8,
+                  "max": 256,
+                  "message": "请输入 8–256 个字符"
+                },
+                {
+                  "pattern": "\\S",
+                  "message": "密码不能全部为空白字符"
+                }
+              ]
+            },
+            {
+              "type": "tips",
+              "helpText": "将原始照片和视频放到飞牛文件管理「应用文件 → Foldergram」。应用以只读方式扫描此目录，缩略图、预览和播放缓存保存在应用数据中。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "forgejo",
@@ -1352,7 +2324,18 @@
       "updated_at": "2026-12-24T08:04:17Z",
       "download_count": 22735,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Forgejo 是轻量级 Git 托管。首次访问完成初始设置，支持 SSH (端口 2223) 和 HTTP。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "freshrss",
@@ -1373,7 +2356,8 @@
       "updated_at": "2026-12-25T08:04:22Z",
       "download_count": 11631,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": []
     },
     {
       "slug": "frigate",
@@ -1394,7 +2378,18 @@
       "updated_at": "2026-12-13T18:42:52Z",
       "download_count": 10806,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "Frigate 设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Frigate 是 AI 视频监控系统。<br>需要 GPU 支持进行物体检测。<br>请在 /config/config.yml 中配置摄像头。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "frps",
@@ -1413,9 +2408,22 @@
         "arm"
       ],
       "updated_at": "2026-12-30T08:03:59Z",
-      "download_count": 17554,
+      "download_count": 17558,
       "app_type": "native",
-      "category": "network"
+      "category": "network",
+      "install_wizard": [
+        {
+          "stepTitle": "FRP Server",
+          "items": [
+            {
+              "type": "text",
+              "field": "wizard_frps_token",
+              "label": "鉴权 token（可留空，frpc 客户端需一致）",
+              "initValue": ""
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "gancook",
@@ -1437,7 +2445,18 @@
       "download_count": 69,
       "app_type": "docker",
       "category": "content",
-      "post_install_note": "先在可信局域网注册，首位注册者成为管理员。在「我的 → 家庭管理」设置注册口令，或在家人加入后关闭注册。"
+      "post_install_note": "先在可信局域网注册，首位注册者成为管理员。在「我的 → 家庭管理」设置注册口令，或在家人加入后关闭注册。",
+      "install_wizard": [
+        {
+          "stepTitle": "创建家庭管理员",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "先在可信局域网打开干饭厨子（默认端口 13002），填写家庭名、昵称和六位密码。首位注册者成为管理员。请在「我的 → 家庭管理」设置注册口令，或在成员加入后关闭注册。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "gaps-2",
@@ -1457,7 +2476,8 @@
       "updated_at": "2026-12-19T08:03:49Z",
       "download_count": 4219,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": []
     },
     {
       "slug": "gitea",
@@ -1476,9 +2496,10 @@
         "arm"
       ],
       "updated_at": "2026-12-29T08:04:20Z",
-      "download_count": 27478,
+      "download_count": 27491,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "glance",
@@ -1497,9 +2518,10 @@
         "arm"
       ],
       "updated_at": "2026-12-26T08:04:02Z",
-      "download_count": 14083,
+      "download_count": 14094,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "glances",
@@ -1520,7 +2542,18 @@
       "updated_at": "2026-12-13T18:45:36Z",
       "download_count": 8290,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Glances 以宿主模式运行以监控 NAS 系统资源。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "gopeed",
@@ -1541,7 +2574,8 @@
       "updated_at": "2026-12-13T18:44:52Z",
       "download_count": 12379,
       "app_type": "native",
-      "category": "download"
+      "category": "download",
+      "install_wizard": []
     },
     {
       "slug": "gotify",
@@ -1562,7 +2596,8 @@
       "updated_at": "2026-12-13T18:44:15Z",
       "download_count": 11855,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "grafana",
@@ -1583,7 +2618,8 @@
       "updated_at": "2026-12-23T08:06:39Z",
       "download_count": 1832,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "handbrake",
@@ -1603,7 +2639,8 @@
       "updated_at": "2026-12-24T08:04:01Z",
       "download_count": 5834,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": []
     },
     {
       "slug": "headscale",
@@ -1622,9 +2659,10 @@
         "arm"
       ],
       "updated_at": "2026-12-23T08:05:00Z",
-      "download_count": 21946,
+      "download_count": 21958,
       "app_type": "native",
-      "category": "network"
+      "category": "network",
+      "install_wizard": []
     },
     {
       "slug": "hermes-agent",
@@ -1645,7 +2683,33 @@
       "updated_at": "2026-12-28T08:03:56Z",
       "download_count": 3268,
       "app_type": "docker",
-      "category": "ai"
+      "category": "ai",
+      "install_wizard": [
+        {
+          "stepTitle": "管理员密码",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "管理员用户名为 admin。安装后请在网页中配置 AI 服务商和 API 密钥。"
+            },
+            {
+              "type": "password",
+              "field": "wizard_password",
+              "label": "管理员密码（至少 8 位）",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入管理员密码"
+                },
+                {
+                  "min": 8,
+                  "message": "密码至少 8 位"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "homarr",
@@ -1666,7 +2730,8 @@
       "updated_at": "2026-12-20T08:04:01Z",
       "download_count": 16269,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "homeassistant",
@@ -1687,7 +2752,30 @@
       "updated_at": "2026-12-29T08:04:17Z",
       "download_count": 25468,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "Home Assistant 设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Home Assistant 使用宿主网络模式（host），确保局域网设备（如小米、Aqara）能被自动发现。"
+            },
+            {
+              "type": "tips",
+              "helpText": "已预装 HACS 极速版。首次启动后，在「设置 → 设备与服务 → 添加集成」中搜索 HACS 完成初始化。"
+            },
+            {
+              "type": "tips",
+              "helpText": "推荐国内集成：小米 Miot Auto、Tuya、LocalTuya、Yeelight、Aqara。在 HACS 中搜索安装。"
+            },
+            {
+              "type": "tips",
+              "helpText": "已配置清华 pip 镜像。安装自定义组件时依赖包下载更快。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "homebox",
@@ -1708,7 +2796,8 @@
       "updated_at": "2026-12-13T18:43:16Z",
       "download_count": 14731,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "homepage",
@@ -1729,7 +2818,8 @@
       "updated_at": "2026-12-23T08:04:55Z",
       "download_count": 17293,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "immich",
@@ -1750,7 +2840,36 @@
       "updated_at": "2026-12-31T08:03:53Z",
       "download_count": 3039,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "基本说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Immich 是自托管的照片和视频备份方案，支持人脸识别、智能搜索和时间线浏览。<br><br>应用包含 4 个服务容器（Web 服务、机器学习、PostgreSQL、Redis），首次启动需要较长时间拉取镜像。"
+            },
+            {
+              "type": "tips",
+              "helpText": "<b>⚠️ 镜像拉取说明（中国大陆用户注意）：</b><br>Immich 需拉取 4 个镜像，其中 3 个托管在 <b>GitHub Container Registry (ghcr.io)</b>：<br>  • <code>ghcr.io/immich-app/immich-server:release</code><br>  • <code>ghcr.io/immich-app/immich-machine-learning:release</code><br>  • <code>ghcr.io/immich-app/postgres</code><br>  • <code>valkey/valkey</code>（Docker Hub）<br><br>Docker「镜像加速器」仅对 Docker Hub（docker.io）生效，<b>对 ghcr.io ⛔ 不生效</b>。<br>如拉取失败（manifest unknown / 拉取超时），请确保 NAS 能直连 ghcr.io（可配置网络代理），或在终端执行 <code>docker pull ghcr.io/immich-app/immich-server:release</code> 测试连通性。参考 issue <a href=\"https://github.com/conversun/fnos-apps/issues/175\">#175</a>。"
+            }
+          ]
+        },
+        {
+          "stepTitle": "目录设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "请填写 NAS 上的绝对路径（如 <code>/vol1/photos</code>）。<br>留空则使用应用默认数据目录。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_upload_dir",
+              "label": "照片/视频上传目录"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "iosbackup",
@@ -1772,7 +2891,59 @@
       "download_count": 122,
       "app_type": "docker",
       "category": "system",
-      "post_install_note": "安装时须输入 accept 确认特权容器、宿主机网络和 USB 设备权限。仅通过安装时指定的私有局域网地址访问 19000 端口。请从飞牛 Docker 容器首次启动日志获取随机管理员密码，禁止公网转发。"
+      "post_install_note": "安装时须输入 accept 确认特权容器、宿主机网络和 USB 设备权限。仅通过安装时指定的私有局域网地址访问 19000 端口。请从飞牛 Docker 容器首次启动日志获取随机管理员密码，禁止公网转发。",
+      "install_wizard": [
+        {
+          "stepTitle": "单独确认宿主机访问权限",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "<b>高权限应用</b>。iOS Backup 使用特权容器和宿主机网络（host），可访问宿主机 USB 设备及 udev 信息。特权容器拥有宿主机级权限。请仅在你管理的 NAS 和可信局域网中安装。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_iosbk_confirm",
+              "label": "如同意授予以上权限，请输入 accept",
+              "initValue": "",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "如同意授予以上权限，请输入 accept"
+                },
+                {
+                  "pattern": "^accept$",
+                  "message": "请完整输入小写 accept"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stepTitle": "限制管理页面的监听地址",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "管理页面只在填写的私有 IPv4 地址和 19000 端口监听。请使用可信局域网中的固定地址，禁止公网转发。管理认证始终开启，首次启动生成随机密码，管理员可在飞牛 Docker 的 iosbackup 容器日志中查看。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_iosbk_listen_addr",
+              "label": "NAS 的私有局域网 IPv4 地址",
+              "initValue": "",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入 NAS 的私有 IPv4 地址"
+                },
+                {
+                  "pattern": "^(10\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])|172\\.(1[6-9]|2[0-9]|3[01])|192\\.168)\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$",
+                  "message": "请输入 NAS 使用的 10.x、172.16–31.x 或 192.168.x 私有 IPv4 地址"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "it-tools",
@@ -1793,7 +2964,18 @@
       "updated_at": "2026-12-13T18:44:40Z",
       "download_count": 7091,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "IT-Tools 是无状态的开发者工具箱。无需配置，安装后即可使用。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "jackett",
@@ -1814,7 +2996,8 @@
       "updated_at": "2026-12-31T08:04:16Z",
       "download_count": 3141,
       "app_type": "native",
-      "category": "automation"
+      "category": "automation",
+      "install_wizard": []
     },
     {
       "slug": "jellyfin",
@@ -1835,7 +3018,8 @@
       "updated_at": "2026-12-13T18:45:34Z",
       "download_count": 6411,
       "app_type": "native",
-      "category": "media"
+      "category": "media",
+      "install_wizard": []
     },
     {
       "slug": "jellyseerr",
@@ -1856,7 +3040,8 @@
       "updated_at": "2026-12-13T18:44:33Z",
       "download_count": 7507,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": []
     },
     {
       "slug": "jellystat",
@@ -1877,7 +3062,18 @@
       "updated_at": "2026-09-09T08:02:37Z",
       "download_count": 164,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Jellystat 是 Jellyfin 统计面板。需要先安装 Jellyfin，然后在设置中填入 Jellyfin 服务器地址。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "kavita",
@@ -1898,7 +3094,27 @@
       "updated_at": "2026-12-13T18:44:14Z",
       "download_count": 7543,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "目录设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Kavita 是漫画、轻小说和电子书阅读服务器。<br>首次访问时需创建管理员账号。"
+            },
+            {
+              "type": "tips",
+              "helpText": "请填写 NAS 上的绝对路径（如 <code>/vol1/books</code>）。<br>留空则使用应用默认数据目录，安装后可在应用设置中修改。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_library_dir",
+              "label": "书库目录（漫画/小说/电子书）"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "kodbox",
@@ -1919,7 +3135,8 @@
       "updated_at": "2026-12-23T08:04:35Z",
       "download_count": 11634,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": []
     },
     {
       "slug": "koel",
@@ -1940,7 +3157,32 @@
       "updated_at": "2026-12-13T18:44:24Z",
       "download_count": 8383,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "基本说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Koel 是个人音乐流媒体服务器，支持在线播放本地音乐库。<br><br>默认管理员账号: <code>admin@koel.dev</code><br>默认密码: <code>KoelIsCool</code><br><br>首次登录后请立即修改密码。"
+            }
+          ]
+        },
+        {
+          "stepTitle": "目录设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "请填写 NAS 上音乐库的绝对路径（如 <code>/vol1/music</code>）。<br>留空则使用应用默认数据目录。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_music_dir",
+              "label": "音乐库目录"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "komari",
@@ -1961,7 +3203,18 @@
       "updated_at": "2026-12-29T08:04:14Z",
       "download_count": 12706,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Komari 是轻量级自托管服务器监控工具。<br><br>首次安装后，默认管理员账号密码会在容器启动日志中打印。可以通过查看容器日志获取：<br><code>docker logs komari</code><br><br>访问 http://your-nas-ip:${TRIM_SERVICE_PORT} 即可使用。<br><br>另外被监控的服务器需要安装 Komari agent，详见 <a href='https://komari-document.pages.dev/' target='_blank'>官方文档</a>。<br><br>⚠️ 镜像源说明：Komari 镜像托管在 ghcr.io，DaoCloud 公益镜像源未收录，建议使用 <code>docker.1ms.run</code> 或 <code>docker.1panel.live</code>。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "komga",
@@ -1982,7 +3235,18 @@
       "updated_at": "2026-12-13T18:44:22Z",
       "download_count": 11473,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Komga 是漫画/电子书管理器。首次访问创建管理员账号，然后添加漫画库目录。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "koodo-reader",
@@ -2003,7 +3267,18 @@
       "updated_at": "2026-12-23T08:04:42Z",
       "download_count": 12758,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Koodo Reader 是电子书阅读器。首次访问即可上传和阅读电子书。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "lanraragi",
@@ -2024,7 +3299,8 @@
       "updated_at": "2026-12-13T18:45:11Z",
       "download_count": 7904,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": []
     },
     {
       "slug": "librechat",
@@ -2046,7 +3322,22 @@
       "download_count": 9059,
       "app_type": "docker",
       "category": "ai",
-      "post_install_note": "安装后请在 Web 界面配置 OpenAI/Anthropic 等 API Key。"
+      "post_install_note": "安装后请在 Web 界面配置 OpenAI/Anthropic 等 API Key。",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "LibreChat 是 AI 聊天界面，支持 OpenAI、Anthropic 等多种模型。<br><br>应用包含 2 个服务容器（LibreChat、MongoDB），首次启动需要拉取镜像。"
+            },
+            {
+              "type": "tips",
+              "helpText": "安装后请在 Web 界面中配置 API Key（OpenAI、Anthropic 等）。<br>默认 JWT/凭据密钥为示例值，生产环境建议自行修改 docker-compose 中的环境变量。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "lidarr",
@@ -2067,7 +3358,8 @@
       "updated_at": "2026-12-13T18:44:58Z",
       "download_count": 7400,
       "app_type": "native",
-      "category": "automation"
+      "category": "automation",
+      "install_wizard": []
     },
     {
       "slug": "linkwarden",
@@ -2088,7 +3380,8 @@
       "updated_at": "2026-12-23T08:04:59Z",
       "download_count": 11817,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": []
     },
     {
       "slug": "litepan",
@@ -2107,9 +3400,84 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:30Z",
-      "download_count": 26250,
+      "download_count": 26251,
       "app_type": "native",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "默认配置设置",
+          "items": [
+            {
+              "type": "tips",
+              "field": "wizard_default",
+              "label": "示例项",
+              "rules": [],
+              "options": [],
+              "helpText": "请设置应用端口和strm本地储存路径，安装完成后可在应用设置中修改。"
+            },
+            {
+              "type": "tips",
+              "field": "wizard_default",
+              "label": "示例项",
+              "rules": [],
+              "options": [],
+              "helpText": "安装完成后修改方法：\n1. 先修改LitePan后台的端口设置\n2. 再到应用中心 → LitePan → 应用设置中最底下编辑按钮修改对应端口和strm路径"
+            },
+            {
+              "type": "text",
+              "field": "port",
+              "label": "端口号设置",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "端口号不能为空"
+                }
+              ],
+              "options": [],
+              "placeholder": "默认端口5211",
+              "initValue": "5211"
+            },
+            {
+              "type": "tips",
+              "field": "wizard_default",
+              "label": "示例项",
+              "rules": [],
+              "options": [],
+              "helpText": "默认端口5211，安装完成后,先修改LitePan后台的端口设置,然后在修改应用中心→LitePan→应用设置中修改"
+            },
+            {
+              "type": "text",
+              "field": "strm",
+              "label": "strm本地储存路径",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "访问路径不能为空"
+                }
+              ],
+              "options": [],
+              "placeholder": "应用安装后，需要到应用设置里添加路径的权限",
+              "initValue": "/vol1/1000/strm"
+            },
+            {
+              "type": "tips",
+              "field": "wizard_default",
+              "label": "示例项",
+              "rules": [],
+              "options": [],
+              "helpText": "⚠️ 注意：应用安装后，第一次运行不能启动，需要到应用设置里添加strm路径权限才能启动"
+            },
+            {
+              "type": "tips",
+              "field": "wizard_default",
+              "label": "示例项",
+              "rules": [],
+              "options": [],
+              "helpText": "📌 修改方法：\n1. 先修改LitePan后台的配置\n2. 再到应用中心→LitePan→应用设置中修改对应设置\n3. 文件权限添加刚才修改的路径"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "localai",
@@ -2130,7 +3498,18 @@
       "updated_at": "2026-12-24T08:04:03Z",
       "download_count": 12788,
       "app_type": "docker",
-      "category": "ai"
+      "category": "ai",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "LocalAI 兼容 OpenAI API。将模型文件放入模型目录即可使用。默认使用 CPU 推理。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "loki",
@@ -2151,7 +3530,8 @@
       "updated_at": "2026-12-13T18:44:36Z",
       "download_count": 16794,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "lucky",
@@ -2172,7 +3552,8 @@
       "updated_at": "2026-12-13T18:45:19Z",
       "download_count": 10939,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "lyranest",
@@ -2193,7 +3574,32 @@
       "updated_at": "2026-12-13T18:45:14Z",
       "download_count": 9416,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "基本说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "LyraNest（律巢音乐）是自托管多端音乐服务：Web、Windows、Android 客户端共用服务端曲库、收藏、歌单与播放队列。<br><br>安装后访问 <code>http://&lt;NAS地址&gt;:8080/</code> 打开 Web 端；Android / Windows 客户端请在官网或 GitHub Release 下载。"
+            }
+          ]
+        },
+        {
+          "stepTitle": "音乐库目录",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "请填写 NAS 上已有音乐库的绝对路径（如 <code>/vol1/music</code>），将以<b>只读</b>方式挂载到容器内 <code>/music</code>。<br>留空则使用 fnOS 文件管理器中的「LyraNest」共享文件夹（可把音乐上传到该文件夹）。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_music_dir",
+              "label": "音乐库目录（可选）"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "m3u-studio",
@@ -2214,7 +3620,8 @@
       "updated_at": "2026-12-30T08:04:09Z",
       "download_count": 8219,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": []
     },
     {
       "slug": "mail-archiver",
@@ -2235,7 +3642,30 @@
       "updated_at": "2026-12-19T08:04:10Z",
       "download_count": 13933,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Mail Archiver 是用于归档、搜索和导出 IMAP / Microsoft 365 邮箱的系统。应用包含 2 个容器：Mail Archiver 与 PostgreSQL。首次启动会拉取镜像并初始化数据库，可能需要数分钟。"
+            },
+            {
+              "type": "tips",
+              "helpText": "<b>镜像说明：</b><br>应用镜像 <code>s1t5/mailarchiver</code> 与数据库镜像 <code>postgres:17-alpine</code> 均来自 Docker Hub，支持 amd64 与 arm64。"
+            },
+            {
+              "type": "tips",
+              "helpText": "请在上一步设置管理员密码和数据库密码。fnOS 会在创建容器前将向导变量直接替换到 docker-compose 环境变量中；本应用不会使用 .env / env_file。"
+            },
+            {
+              "type": "tips",
+              "helpText": "Mail Archiver 自身只提供 HTTP。若通过公网访问，请在反向代理中配置 HTTPS。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "mattermost",
@@ -2257,7 +3687,22 @@
       "download_count": 7229,
       "app_type": "docker",
       "category": "system",
-      "post_install_note": "首次访问后请完成初始化向导并创建管理员账号。"
+      "post_install_note": "首次访问后请完成初始化向导并创建管理员账号。",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Mattermost 是企业级即时通讯平台，Slack 的开源替代方案。<br><br>应用包含 2 个服务容器（Mattermost、PostgreSQL），首次启动需要拉取镜像并初始化数据库。"
+            },
+            {
+              "type": "tips",
+              "helpText": "首次访问后需要完成初始化向导并创建管理员账号。<br>内置数据库默认账号/密码为 <b>mattermost/mattermost</b>，可在 docker-compose 中自行修改。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "maxkb",
@@ -2278,7 +3723,18 @@
       "updated_at": "2026-12-31T08:03:55Z",
       "download_count": 13309,
       "app_type": "docker",
-      "category": "ai"
+      "category": "ai",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "MaxKB 是企业级智能体平台，支持 RAG 知识库和多模型对话。<br><br>首次启动需要拉取 Docker 镜像，可能需要几分钟时间。<br>启动后访问管理界面，默认账号：<b>admin</b>，密码：<b>MaxKB@123..</b><br><br>建议内存 4GB 以上以获得最佳体验。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "mealie",
@@ -2299,7 +3755,8 @@
       "updated_at": "2026-12-13T18:44:40Z",
       "download_count": 15691,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": []
     },
     {
       "slug": "medusa",
@@ -2320,7 +3777,18 @@
       "updated_at": "2026-12-13T18:45:21Z",
       "download_count": 13656,
       "app_type": "docker",
-      "category": "automation"
+      "category": "automation",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Medusa 是电视剧自动化管理。首次访问完成初始配置，添加索引器和下载客户端。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "melody-hub",
@@ -2340,7 +3808,18 @@
       "updated_at": "2026-12-13T18:44:12Z",
       "download_count": 4342,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "MelodyHub 是 Web 音乐搜索与下载服务，基于 lx-music 核心逻辑开发。<br>首次访问时需进入「系统设置 → 音源管理」上传自定义源文件。<br>下载的音乐文件保存在应用数据目录的 music 子目录中。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "memos",
@@ -2359,9 +3838,10 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:00Z",
-      "download_count": 12495,
+      "download_count": 12502,
       "app_type": "native",
-      "category": "content"
+      "category": "content",
+      "install_wizard": []
     },
     {
       "slug": "menote",
@@ -2382,7 +3862,35 @@
       "updated_at": "2026-12-13T18:45:16Z",
       "download_count": 7700,
       "app_type": "native",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "服务配置",
+          "items": [
+            {
+              "type": "text",
+              "field": "wizard_panel_port",
+              "label": "访问端口",
+              "initValue": "3107",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入端口号"
+                },
+                {
+                  "pattern": "^[0-9]+$",
+                  "message": "端口号必须是数字"
+                },
+                {
+                  "min": 1,
+                  "max": 65535,
+                  "message": "端口号范围 1-65535"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "metatube",
@@ -2401,9 +3909,10 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:41Z",
-      "download_count": 12330,
+      "download_count": 12336,
       "app_type": "native",
-      "category": "media"
+      "category": "media",
+      "install_wizard": []
     },
     {
       "slug": "metube",
@@ -2424,7 +3933,8 @@
       "updated_at": "2026-12-26T08:04:08Z",
       "download_count": 8823,
       "app_type": "docker",
-      "category": "download"
+      "category": "download",
+      "install_wizard": []
     },
     {
       "slug": "miair-next",
@@ -2445,7 +3955,8 @@
       "updated_at": "2026-12-31T08:03:59Z",
       "download_count": 10295,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": []
     },
     {
       "slug": "mihomo",
@@ -2464,9 +3975,10 @@
         "arm"
       ],
       "updated_at": "2026-12-25T08:04:40Z",
-      "download_count": 30055,
+      "download_count": 30083,
       "app_type": "native",
-      "category": "network"
+      "category": "network",
+      "install_wizard": []
     },
     {
       "slug": "mijascope",
@@ -2487,7 +3999,31 @@
       "updated_at": "2026-12-30T17:17:46Z",
       "download_count": 277,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "MijaScope 访问地址",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "通过局域网 IP 或 .local 主机名访问时可留空。通过域名或远程访问时，填写浏览器实际打开的地址。应用启动后，在网页中创建管理员账号。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_mijascope_public_url",
+              "label": "访问地址（可选）",
+              "initValue": "",
+              "placeholder": "https://bi.example.com",
+              "rules": [
+                {
+                  "pattern": "^(https?://([A-Za-z0-9.-]+|\\[[0-9A-Fa-f:.]+\\])(:[0-9]+)?/?)?$",
+                  "message": "请输入包含 http:// 或 https:// 的访问地址，省略路径、查询参数和片段"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "miniflux",
@@ -2508,7 +4044,34 @@
       "updated_at": "2026-12-24T08:04:27Z",
       "download_count": 12661,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "Miniflux 设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Miniflux 首次启动会创建管理员账号，用户名为 <b>admin</b>。<br>请在下方设置密码 —— Miniflux <b>要求至少 6 位</b>，过短会导致初始化失败。"
+            },
+            {
+              "type": "password",
+              "field": "wizard_password",
+              "label": "管理员密码",
+              "placeholder": "至少 6 位字符",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请设置管理员密码"
+                },
+                {
+                  "min": 6,
+                  "message": "密码至少 6 位（Miniflux 要求）"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "mosdns",
@@ -2527,9 +4090,10 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:23Z",
-      "download_count": 9380,
+      "download_count": 9392,
       "app_type": "native",
-      "category": "network"
+      "category": "network",
+      "install_wizard": []
     },
     {
       "slug": "motrix",
@@ -2550,7 +4114,8 @@
       "updated_at": "2026-12-30T08:04:27Z",
       "download_count": 6386,
       "app_type": "docker",
-      "category": "download"
+      "category": "download",
+      "install_wizard": []
     },
     {
       "slug": "moviepilot",
@@ -2572,7 +4137,43 @@
       "download_count": 3031,
       "app_type": "docker",
       "category": "content",
-      "post_install_note": "请在 Web UI 中设置媒体库和下载目录，确保与下载工具（如 qBittorrent）使用的路径一致。"
+      "post_install_note": "请在 Web UI 中设置媒体库和下载目录，确保与下载工具（如 qBittorrent）使用的路径一致。",
+      "install_wizard": [
+        {
+          "stepTitle": "目录设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "MoviePilot 是影视自动化管理工具，支持自动订阅、下载、整理和通知。<br>默认管理员用户名为 <b>admin</b>，<b>仅在首次安装 / 首次初始化时生效</b>。<br>如果你是重新安装但没有删除 Docker 数据卷，旧数据库会保留，密码不会重置；请在 MoviePilot 容器日志或设置中检查/修改管理员密码。"
+            },
+            {
+              "type": "tips",
+              "helpText": "<b>初始密码：</b>下方留空则默认使用 <code>password</code>，建议在此处设置一个自定义初始密码（仅首次初始化时写入数据库）。"
+            },
+            {
+              "type": "password",
+              "field": "wizard_password",
+              "label": "admin 初始密码（留空默认 password，仅首次初始化生效）"
+            },
+            {
+              "type": "tips",
+              "helpText": "MoviePilot 需要访问下载工具（如 qBittorrent）的下载目录和媒体库目录，才能完成自动整理和刮削。<br><br><b>请确保填写的路径与下载工具实际使用的目录一致</b>，否则 MoviePilot 将无法找到已下载的文件。<br><br>路径填写 NAS 上的绝对路径，例如 <code>/vol1/downloads</code>、<code>/vol1/media</code>。<br>留空将使用应用私有数据目录（其他应用无法访问，不推荐）。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_media_dir",
+              "label": "媒体库目录（电影/剧集）",
+              "placeholder": "/vol1/media"
+            },
+            {
+              "type": "text",
+              "field": "wizard_download_dir",
+              "label": "下载目录（与下载工具保持一致）",
+              "placeholder": "/vol1/downloads"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "msf",
@@ -2591,9 +4192,28 @@
         "arm"
       ],
       "updated_at": "2026-12-30T08:04:04Z",
-      "download_count": 15697,
+      "download_count": 15719,
       "app_type": "native",
-      "category": "network"
+      "category": "network",
+      "install_wizard": [
+        {
+          "stepTitle": "使用说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "MSF 是 MosDNS + Mihomo DNS 分流、透明代理和组件管理面板。安装后通过 <code>http://&lt;fnOS主机IP&gt;:7777</code> 打开 WebUI，并按初始化向导完成配置。"
+            },
+            {
+              "type": "tips",
+              "helpText": "MSF 初始化后会按配置管理 MosDNS、Mihomo、nftables、ip rule / ip route，并可能监听 DNS 53 等系统端口；本包按上游 fnOS FPK 要求以 root 权限运行。"
+            },
+            {
+              "type": "tips",
+              "helpText": "如需让局域网客户端使用 DNS 分流 / Fake-IP / 透明代理，请按上游路由器接入文档在主路由配置 DNS 和静态路由。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "n8n",
@@ -2614,7 +4234,18 @@
       "updated_at": "2026-12-31T08:04:01Z",
       "download_count": 6595,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "n8n 是工作流自动化工具。首次访问 Web UI 即可创建工作流。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "nanobot",
@@ -2635,7 +4266,8 @@
       "updated_at": "2026-12-15T08:02:59Z",
       "download_count": 18247,
       "app_type": "docker",
-      "category": "ai"
+      "category": "ai",
+      "install_wizard": []
     },
     {
       "slug": "navidrome",
@@ -2654,9 +4286,10 @@
         "arm"
       ],
       "updated_at": "2026-12-23T08:04:59Z",
-      "download_count": 19328,
+      "download_count": 19355,
       "app_type": "native",
-      "category": "media"
+      "category": "media",
+      "install_wizard": []
     },
     {
       "slug": "netbird",
@@ -2678,7 +4311,28 @@
       "download_count": 10806,
       "app_type": "docker",
       "category": "network",
-      "post_install_note": "NetBird 客户端容器使用 host 网络模式运行。"
+      "post_install_note": "NetBird 客户端容器使用 host 网络模式运行。",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "NetBird 以客户端模式运行，适用于将 NAS 节点加入 NetBird 私有网络。<br><br>该容器使用 host 网络模式，不提供独立端口映射。"
+            },
+            {
+              "type": "tips",
+              "helpText": "如已在 NetBird 管理后台创建 Setup Key，可在安装时填写。留空也可，后续可手动编辑 docker/.env。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_setup_key",
+              "label": "NetBird Setup Key（可选）",
+              "placeholder": "setupkey-xxxxxxxxxxxxxxxx"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "netdata",
@@ -2699,7 +4353,18 @@
       "updated_at": "2026-12-30T08:04:29Z",
       "download_count": 13472,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Netdata 是实时系统监控工具，安装后即可查看 NAS 运行状态。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "next-ai-draw-io",
@@ -2720,7 +4385,26 @@
       "updated_at": "2026-12-31T08:03:53Z",
       "download_count": 2897,
       "app_type": "docker",
-      "category": "ai"
+      "category": "ai",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Next AI Draw.io 是基于大语言模型的 draw.io 图表生成与编辑工具。默认按 OpenAI 兼容接口配置：填写 API Key、Base URL 和模型后即可使用。也可在安装后通过容器环境变量改用 Anthropic、Google、DeepSeek、OpenRouter、Ollama 等上游支持的提供商。"
+            },
+            {
+              "type": "tips",
+              "helpText": "<b>⚠️ 镜像拉取说明（中国大陆用户注意）：</b><br>本应用镜像托管在 <b>GitHub Container Registry (ghcr.io)</b>：<br><code>ghcr.io/dayuanjiang/next-ai-draw-io:latest</code><br><br>Docker「镜像加速器」通常仅对 Docker Hub（docker.io）生效，<b>对 ghcr.io ⛔ 不生效</b>。如拉取失败（manifest unknown / 拉取超时），请确保 NAS 能直连 ghcr.io（可配置网络代理），或在终端执行 <code>docker pull ghcr.io/dayuanjiang/next-ai-draw-io:latest</code> 测试连通性。"
+            },
+            {
+              "type": "tips",
+              "helpText": "如未设置访问密码，任何能访问该页面的用户都可能消耗你的模型额度。建议填写访问密码。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "nextcloud",
@@ -2741,7 +4425,32 @@
       "updated_at": "2026-12-13T18:45:07Z",
       "download_count": 11790,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "基本说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Nextcloud 是开源私有云存储平台，支持文件同步、在线文档协作和日历联系人管理。<br><br>应用包含 3 个服务容器（Nextcloud、MariaDB、Redis），首次启动需要较长时间拉取镜像。"
+            }
+          ]
+        },
+        {
+          "stepTitle": "目录设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "请填写 NAS 上的绝对路径（如 <code>/vol1/nextcloud</code>）。<br>留空则使用应用默认数据目录。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_data_dir",
+              "label": "数据存储目录"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "nginx",
@@ -2760,9 +4469,10 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:15Z",
-      "download_count": 33201,
+      "download_count": 33227,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "nginx-proxy-manager",
@@ -2783,7 +4493,18 @@
       "updated_at": "2026-12-13T18:44:54Z",
       "download_count": 8351,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Nginx Proxy Manager 是图形化反向代理。默认管理员: admin@example.com / changeme，首次登录后请立即修改。默认端口：管理面板 81、HTTP 代理 880、HTTPS 代理 4443。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "nginx-ui",
@@ -2804,7 +4525,8 @@
       "updated_at": "2026-12-31T08:04:22Z",
       "download_count": 15318,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "nginx-web",
@@ -2825,7 +4547,8 @@
       "updated_at": "2026-12-13T18:43:18Z",
       "download_count": 6022,
       "app_type": "native",
-      "category": "network"
+      "category": "network",
+      "install_wizard": []
     },
     {
       "slug": "niupic",
@@ -2843,9 +4566,57 @@
         "x86"
       ],
       "updated_at": "2026-12-13T18:44:03Z",
-      "download_count": 8318,
+      "download_count": 8324,
       "app_type": "native",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "应用配置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "欢迎安装 NiuPic！装好后从桌面「牛图库」图标打开（统一网关）。需要浏览器直接访问时，使用 http://<NAS 地址>:<下方端口>/。多人可各自用访问口令登录。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_app_port",
+              "label": "网页访问端口",
+              "initValue": "15002",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入网页访问端口"
+                },
+                {
+                  "pattern": "^(102[4-9]|10[3-9][0-9]|1[1-9][0-9]{2}|[2-9][0-9]{3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$",
+                  "message": "端口范围 1024-65535"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stepTitle": "使用说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "<div style=\"text-align: center; padding: 20px 0;\"><div style=\"font-size: 32px; color: #ff4d00; font-weight: 900; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);\">⚠️ <strong>重要提示</strong></div><div style=\"font-size: 18px; color: #666; margin-top: 10px;\">使用前请仔细阅读以下说明</div></div>"
+            },
+            {
+              "type": "tips",
+              "helpText": "<div style=\"text-align: center; background: #fff1f0; border: 1px solid #ffa39e; border-radius: 8px; padding: 16px; margin: 20px 0;\"><div style=\"font-size: 18px; font-weight: bold; color: #cf1322; margin-bottom: 8px;\"><strong>🔐 第一步：授权文件夹（必须配置）</strong></div><div style=\"font-size: 14px; color: #666;\">装好后到「应用中心 → NiuPic → 应用设置 → <strong>可访问文件夹</strong>」，把要当素材库的目录加进来，权限选<strong>读写</strong></div><div style=\"font-size: 14px; color: #cf1322; margin-top: 8px;\">👉 授权之前 NiuPic 看不到任何文件夹，也无法添加素材库</div></div>"
+            },
+            {
+              "type": "tips",
+              "helpText": "<div style=\"text-align: center; background: #fff8e6; border: 1px solid #ffe58f; border-radius: 8px; padding: 16px; margin: 20px 0;\"><div style=\"font-size: 18px; font-weight: bold; color: #d48806; margin-bottom: 8px;\"><strong>📁 第二步：添加素材库</strong></div><div style=\"font-size: 14px; color: #666;\">打开 NiuPic，在左侧选「+ 添加新素材库」</div><div style=\"font-size: 14px; color: #666; margin-top: 6px;\">上一步授权过的文件夹会<strong>直接列出来供选择</strong>，不需要输入任何路径</div><div style=\"font-size: 14px; color: #666; margin-top: 6px;\">选好之后 NiuPic 会自动开始扫描并建立索引</div></div>"
+            },
+            {
+              "type": "tips",
+              "helpText": "<div style=\"text-align: center; background: #f6ffed; border: 1px solid #b7eb8f; border-radius: 8px; padding: 16px; margin: 20px 0;\"><div style=\"font-size: 18px; font-weight: bold; color: #389e0d; margin-bottom: 8px;\"><strong>📖 更多帮助</strong></div><div style=\"font-size: 14px; color: #666;\">详细使用教程和常见问题解答，请访问官网</div><div style=\"margin-top: 8px;\"><a target=\"_blank\" href=\"https://github.com/LiuFudi\" style=\"font-size: 16px; color: #1890ff;\">https://github.com/LiuFudi</a></div></div>"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "node-red",
@@ -2866,7 +4637,18 @@
       "updated_at": "2026-12-19T08:03:55Z",
       "download_count": 13327,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Node-RED 是可视化工作流工具。首次访问即可开始创建自动化流程。与 Home Assistant 搭配使用效果更佳。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "ntfy",
@@ -2887,7 +4669,8 @@
       "updated_at": "2026-12-31T08:04:28Z",
       "download_count": 25085,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "nvidia-driver",
@@ -2907,7 +4690,8 @@
       "updated_at": "2026-12-15T08:03:06Z",
       "download_count": 13489,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "obsidian",
@@ -2928,7 +4712,8 @@
       "updated_at": "2026-12-28T08:04:13Z",
       "download_count": 9001,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": []
     },
     {
       "slug": "ofterm",
@@ -2949,7 +4734,26 @@
       "updated_at": "2026-12-13T18:46:01Z",
       "download_count": 14381,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装 OFTerm",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "OFTerm 是一个终端应用，需要通过飞牛 fnOS 账号认证后使用。"
+            },
+            {
+              "type": "tips",
+              "helpText": "应用以当前 fnOS 登录用户身份启动本地 Shell；需要管理员权限时由用户在 Shell 内使用 sudo。"
+            },
+            {
+              "type": "tips",
+              "helpText": "终端具有较高权限，请勿在其中执行来源不明的命令。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "oh-my-sage",
@@ -2971,7 +4775,58 @@
       "download_count": 75,
       "app_type": "docker",
       "category": "system",
-      "post_install_note": "请回到 Oh My Sage 桌面客户端，点击「服务已启动，设置访问密码」。3790 端口供客户端连接，无网页管理界面。仅在可信局域网使用。"
+      "post_install_note": "请回到 Oh My Sage 桌面客户端，点击「服务已启动，设置访问密码」。3790 端口供客户端连接，无网页管理界面。仅在可信局域网使用。",
+      "install_wizard": [
+        {
+          "stepTitle": "配置 Oh My Sage 局域网服务",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "请先下载 <a href=\"https://github.com/allocnode/oh-my-sage/releases\" target=\"_blank\" rel=\"noopener noreferrer\">Oh My Sage 桌面客户端</a>。在桌面端选择「安装到 NAS」→「导入 Compose 文件」，填写相同的 NAS 地址和服务端口 3790。保存文件后展开「查看一次性配对码」，将生成的配对码填到此处。安装启动后，回到桌面端选择「服务已启动，设置访问密码」。"
+            },
+            {
+              "type": "tips",
+              "helpText": "桌面客户端通过明文 HTTP 连接服务。只在可信的局域网使用，禁止将端口转发到公网。请保管好配对码与含该配对码的 Compose 文件。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_oh_my_sage_nas_ip",
+              "label": "NAS 私有 IPv4 地址",
+              "helpText": "填写桌面客户端可访问的 NAS 地址，例如 192.168.1.10。不含协议或端口。",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请填写 NAS 的私有局域网 IPv4 地址"
+                },
+                {
+                  "pattern": "^(10\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])|172\\.(1[6-9]|2[0-9]|3[01])|192\\.168)\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$",
+                  "message": "请输入 10.x.x.x、172.16–31.x.x 或 192.168.x.x 格式的 IPv4 地址"
+                }
+              ]
+            },
+            {
+              "type": "password",
+              "field": "wizard_oh_my_sage_pair_code",
+              "label": "一次性配对码",
+              "helpText": "填写为本次安装新生成的 36 字符小写随机 UUID v4，可从桌面客户端复制。每次安装使用新码。",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请填写本次安装生成的配对码"
+                },
+                {
+                  "min": 36,
+                  "message": "配对码为 36 个字符"
+                },
+                {
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+                  "message": "请输入 36 字符小写随机 UUID v4，保留连字符"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "ollama",
@@ -2992,7 +4847,22 @@
       "updated_at": "2026-12-25T08:04:43Z",
       "download_count": 5642,
       "app_type": "docker",
-      "category": "ai"
+      "category": "ai",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Ollama 是本地 AI 模型运行引擎。安装后通过命令行或 Open WebUI 管理模型。API 地址: http://NAS_IP:11434"
+            },
+            {
+              "type": "tips",
+              "helpText": "Ollama 默认仅提供 API 服务，不包含 Web 管理界面。建议同时安装 Open WebUI 进行可视化交互。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "ombi",
@@ -3013,7 +4883,18 @@
       "updated_at": "2026-12-13T18:45:16Z",
       "download_count": 7393,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Ombi 用于管理媒体请求。配置后用户可自助请求添加影片到媒体库。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "open-webui",
@@ -3034,7 +4915,18 @@
       "updated_at": "2026-12-19T08:04:16Z",
       "download_count": 13166,
       "app_type": "docker",
-      "category": "ai"
+      "category": "ai",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Open WebUI 是 AI 聊天界面。如已安装 Ollama，将自动连接本地大模型服务。首次访问创建管理员账号。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "openfamily",
@@ -3056,7 +4948,18 @@
       "download_count": 125,
       "app_type": "docker",
       "category": "content",
-      "post_install_note": "在可信局域网打开 OpenFamily，注册账户并创建家庭。在「家庭」中邀请成员，分享免登录展示链接前核对其可见信息。"
+      "post_install_note": "在可信局域网打开 OpenFamily，注册账户并创建家庭。在「家庭」中邀请成员，分享免登录展示链接前核对其可见信息。",
+      "install_wizard": [
+        {
+          "stepTitle": "创建家庭",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "在可信局域网打开 OpenFamily（默认端口 13001），等待数据库初始化后注册账户并创建家庭。可在「家庭」中邀请成员。分享免登录展示链接前，请先核对链接可见的家庭信息。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "openlist",
@@ -3077,7 +4980,26 @@
       "updated_at": "2026-12-13T18:45:30Z",
       "download_count": 15545,
       "app_type": "native",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "登录信息",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "OpenList（AList 社区分支）是文件列表 / WebDAV 程序，支持挂载阿里云盘、百度网盘、OneDrive、Cloudreve 等多种存储后端。"
+            },
+            {
+              "type": "tips",
+              "helpText": "<b>默认账号：</b><code>admin</code><br><b>初始密码：</b>程序在<b>首次启动时随机生成</b>，并<b>仅在启动日志中打印一次</b>，无法事后查询（数据库中只保留哈希）。"
+            },
+            {
+              "type": "tips",
+              "helpText": "<b>查看初始密码（仅首次启动有效）：</b><br>SSH 登录飞牛 NAS 后执行：<br><code>grep -i 'initial password' /vol1/@appdata/openlist/openlist.log</code><br><br><b>忘记密码 / 想自定义密码：</b><br>1. 在飞牛「应用中心」停止 OpenList<br>2. SSH 执行下面任一命令：<br>　• 重置为随机密码：<code>/var/apps/openlist/openlist admin random --data /vol1/@appdata/openlist</code><br>　• 设置自定义密码：<code>/var/apps/openlist/openlist admin set 你的新密码 --data /vol1/@appdata/openlist</code><br>3. 重新启动 OpenList，使用新密码登录"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "opensurge",
@@ -3098,7 +5020,66 @@
       "updated_at": "2026-12-13T18:44:56Z",
       "download_count": 7718,
       "app_type": "docker",
-      "category": "network"
+      "category": "network",
+      "install_wizard": [
+        {
+          "stepTitle": "OpenSurge 网关配置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "OpenSurge 以旁路由方式工作。网卡名 / 局域网 IP 已预填占位值；<b>若你未修改</b>，安装时会按飞牛网络设置同源数据自动探测（优先 NetworkManager / <code>nmcli</code>，其次 <code>ip</code> 路由）并替换。<b>若你改过</b>，则以你填写的为准。<br>可在「系统设置 → 网络设置」或终端 <code>nmcli device status</code> 确认。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_port",
+              "label": "Web GUI 端口",
+              "initValue": "61767",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请填写端口号"
+                },
+                {
+                  "pattern": "^([1-9][0-9]{2,4})$",
+                  "message": "端口必须是 100-65535 之间的数字"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "field": "wizard_interface",
+              "label": "网关网卡名",
+              "initValue": "eth0",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请填写网卡名"
+                },
+                {
+                  "pattern": "^[A-Za-z0-9._-]+$",
+                  "message": "网卡名只能包含字母、数字、点、下划线和短横线"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "field": "wizard_lan_ip",
+              "label": "NAS 局域网 IPv4",
+              "initValue": "192.168.1.20",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请填写 NAS 的局域网 IP"
+                },
+                {
+                  "pattern": "^([0-9]{1,3}\\.){3}[0-9]{1,3}$",
+                  "message": "请填写合法的 IPv4 地址"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "paperless-ngx",
@@ -3119,7 +5100,8 @@
       "updated_at": "2026-12-22T08:04:29Z",
       "download_count": 6845,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": []
     },
     {
       "slug": "peerbanhelper",
@@ -3140,7 +5122,8 @@
       "updated_at": "2026-12-23T08:05:00Z",
       "download_count": 12097,
       "app_type": "docker",
-      "category": "download"
+      "category": "download",
+      "install_wizard": []
     },
     {
       "slug": "penpot",
@@ -3161,7 +5144,8 @@
       "updated_at": "2026-12-30T08:04:12Z",
       "download_count": 10959,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "photoprism",
@@ -3182,7 +5166,8 @@
       "updated_at": "2026-12-24T08:04:08Z",
       "download_count": 11432,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": []
     },
     {
       "slug": "picoclaw",
@@ -3201,9 +5186,10 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:20Z",
-      "download_count": 12103,
+      "download_count": 12117,
       "app_type": "native",
-      "category": "ai"
+      "category": "ai",
+      "install_wizard": []
     },
     {
       "slug": "pihole",
@@ -3224,7 +5210,24 @@
       "updated_at": "2026-12-21T08:04:23Z",
       "download_count": 10170,
       "app_type": "docker",
-      "category": "network"
+      "category": "network",
+      "install_wizard": [
+        {
+          "stepTitle": "Pi-hole 设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Pi-hole 是全网广告拦截工具。<br><b>注意：</b>Pi-hole 需要使用端口 53 (DNS)。请确保您的 NAS 没有其他 DNS 服务占用该端口。"
+            },
+            {
+              "type": "password",
+              "field": "wizard_password",
+              "label": "管理员密码",
+              "placeholder": "设置 Web UI 登录密码"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "plex",
@@ -3245,7 +5248,8 @@
       "updated_at": "2026-12-13T18:46:21Z",
       "download_count": 15820,
       "app_type": "native",
-      "category": "media"
+      "category": "media",
+      "install_wizard": []
     },
     {
       "slug": "pocket-id",
@@ -3266,7 +5270,8 @@
       "updated_at": "2026-12-31T08:04:17Z",
       "download_count": 12842,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "prometheus",
@@ -3285,9 +5290,10 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:57Z",
-      "download_count": 18196,
+      "download_count": 18210,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "prowlarr",
@@ -3308,7 +5314,8 @@
       "updated_at": "2026-12-21T08:04:37Z",
       "download_count": 15487,
       "app_type": "native",
-      "category": "automation"
+      "category": "automation",
+      "install_wizard": []
     },
     {
       "slug": "pushme-server",
@@ -3329,7 +5336,56 @@
       "updated_at": "2026-12-13T18:45:51Z",
       "download_count": 7284,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "服务配置",
+          "items": [
+            {
+              "type": "text",
+              "field": "wizard_panel_port",
+              "label": "面板端口",
+              "initValue": "3010",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入端口号"
+                },
+                {
+                  "pattern": "^[0-9]+$",
+                  "message": "端口号必须是数字"
+                },
+                {
+                  "min": 1,
+                  "max": 65535,
+                  "message": "端口号范围 1-65535"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "field": "wizard_service_port",
+              "label": "服务端口",
+              "initValue": "3100",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入端口号"
+                },
+                {
+                  "pattern": "^[0-9]+$",
+                  "message": "端口号必须是数字"
+                },
+                {
+                  "min": 1,
+                  "max": 65535,
+                  "message": "端口号范围 1-65535"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "puter",
@@ -3350,7 +5406,18 @@
       "updated_at": "2026-12-13T18:46:08Z",
       "download_count": 8697,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Puter 是开源云桌面环境，在浏览器中提供完整的桌面体验。<br>首次启动需要拉取 Docker 镜像，请耐心等待。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "qbittorrent",
@@ -3369,9 +5436,10 @@
         "arm"
       ],
       "updated_at": "2026-12-25T08:05:03Z",
-      "download_count": 21003,
+      "download_count": 21030,
       "app_type": "native",
-      "category": "download"
+      "category": "download",
+      "install_wizard": []
     },
     {
       "slug": "qinglong",
@@ -3392,7 +5460,18 @@
       "updated_at": "2026-12-20T08:04:09Z",
       "download_count": 13449,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "青龙 (QingLong) 是支持 Python/JavaScript/Shell/TypeScript 的定时任务管理面板。<br><br>首次访问 Web 界面将引导您完成初始管理员账号设置。<br><br>访问 http://your-nas-ip:${TRIM_SERVICE_PORT} 即可开始使用。<br><br>核心功能：<br>- 内置 cron 定时任务调度 + PM2 进程管理<br>- 在线脚本编辑、运行日志查看、依赖管理<br>- 数据持久化目录：<code>/ql/data</code><br><br>更多文档详见 <a href='https://github.com/whyour/qinglong' target='_blank'>官方仓库</a>。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "qwenpaw",
@@ -3413,7 +5492,8 @@
       "updated_at": "2026-12-25T08:04:41Z",
       "download_count": 17121,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "radarr",
@@ -3434,7 +5514,8 @@
       "updated_at": "2026-12-21T08:04:22Z",
       "download_count": 14883,
       "app_type": "native",
-      "category": "automation"
+      "category": "automation",
+      "install_wizard": []
     },
     {
       "slug": "rclone",
@@ -3453,9 +5534,10 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:56Z",
-      "download_count": 21577,
+      "download_count": 21584,
       "app_type": "native",
-      "category": "download"
+      "category": "download",
+      "install_wizard": []
     },
     {
       "slug": "reactive-resume",
@@ -3476,7 +5558,22 @@
       "updated_at": "2026-12-28T08:04:14Z",
       "download_count": 13136,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Reactive Resume 是在线简历制作工具。首次访问注册账号即可开始制作简历。"
+            },
+            {
+              "type": "tips",
+              "helpText": "应用包含 3 个服务容器（Web、PostgreSQL、Chrome），首次启动需要拉取镜像并初始化数据库。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "readarr",
@@ -3495,9 +5592,10 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:20Z",
-      "download_count": 1650,
+      "download_count": 1663,
       "app_type": "native",
-      "category": "automation"
+      "category": "automation",
+      "install_wizard": []
     },
     {
       "slug": "rocketchat",
@@ -3518,7 +5616,18 @@
       "updated_at": "2026-12-23T08:04:57Z",
       "download_count": 12364,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Rocket.Chat 是开源团队协作通讯平台，支持即时消息、音视频通话和文件共享。<br><br>应用包含 2 个服务容器（Rocket.Chat、MongoDB），首次启动需要较长时间拉取镜像。<br>MongoDB 会自动配置为副本集模式。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "rustdesk-server",
@@ -3537,9 +5646,10 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:11Z",
-      "download_count": 9074,
+      "download_count": 9083,
       "app_type": "native",
-      "category": "network"
+      "category": "network",
+      "install_wizard": []
     },
     {
       "slug": "sabnzbd",
@@ -3560,7 +5670,18 @@
       "updated_at": "2026-12-31T08:04:18Z",
       "download_count": 14448,
       "app_type": "docker",
-      "category": "download"
+      "category": "download",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "SABnzbd 是 Usenet 下载客户端。首次访问完成快速设置向导。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "sakurafrp",
@@ -3582,7 +5703,47 @@
       "download_count": 8001,
       "app_type": "docker",
       "category": "network",
-      "post_install_note": "SakuraFrp 容器使用 host 网络模式运行。首次安装后，请通过远程管理面板创建并启动隧道。"
+      "post_install_note": "SakuraFrp 容器使用 host 网络模式运行。首次安装后，请通过远程管理面板创建并启动隧道。",
+      "install_wizard": [
+        {
+          "stepTitle": "SakuraFrp 配置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "SakuraFrp 是免费内网穿透服务。<br>请先在 <a href='https://www.natfrp.com/user/' target='_blank'>SakuraFrp 管理面板</a> 获取访问密钥。"
+            },
+            {
+              "type": "password",
+              "field": "wizard_natfrp_token",
+              "label": "访问密钥 (Access Token)",
+              "placeholder": "从 SakuraFrp 管理面板获取",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请填写访问密钥"
+                }
+              ]
+            },
+            {
+              "type": "password",
+              "field": "wizard_natfrp_remote",
+              "label": "远程管理密码",
+              "placeholder": "至少 8 位字符",
+              "initValue": "",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请设置远程管理密码"
+                },
+                {
+                  "min": 8,
+                  "message": "密码至少 8 位"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "sakuramedia",
@@ -3603,7 +5764,64 @@
       "updated_at": "2026-12-31T10:11:56Z",
       "download_count": 0,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "SakuraMedia 设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "SakuraMedia 是面向成人影片（JAV / NSFW）的私人影库。登录账号为 <b>account</b>，请在下方设置初始密码。<br>桌面与移动客户端可从 <a href=\"https://github.com/tinypinglite/sakuramedia/releases/latest\" target=\"_blank\">GitHub Releases</a> 下载，也可直接使用网页版。"
+            },
+            {
+              "type": "password",
+              "field": "wizard_sakuramedia_password",
+              "label": "初始密码",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请设置初始密码"
+                },
+                {
+                  "pattern": "^[A-Za-z0-9_.@!#%+=-]{8,64}$",
+                  "message": "请输入 8–64 位字母、数字或 _.@!#%+=- 字符"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "field": "wizard_media_path",
+              "label": "媒体目录（可选）",
+              "rules": [
+                {
+                  "pattern": "^(/vol[0-9]+/[^:]+)?$",
+                  "message": "请填写存储空间内的文件夹，例如 /vol1/1000/影片"
+                }
+              ]
+            },
+            {
+              "type": "tips",
+              "helpText": "留空时使用文件管理中的「应用文件 → SakuraMedia」。填写其他目录时，请先在文件管理中为 sakuramedia 用户授予该目录的权限：只读扫描需要读取权限，托管入库还需要写入权限。应用内的路径为 <code>/mnt</code>。"
+            },
+            {
+              "type": "radio",
+              "field": "wizard_sakuramedia_telemetry",
+              "label": "匿名遥测",
+              "initValue": "false",
+              "options": [
+                {
+                  "label": "关闭",
+                  "value": "false"
+                },
+                {
+                  "label": "开启，向上游开发者发送版本、运行环境和媒体库数量统计",
+                  "value": "true"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "screencast",
@@ -3624,7 +5842,18 @@
       "updated_at": "2026-12-31T10:12:11Z",
       "download_count": 0,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "ScreenCast 说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "安装后请立即打开管理后台设置管理员密码，首次访问者可以完成初始化。<br>大屏播放页 <code>/player</code> 及已上传的素材无需登录即可访问，请勿上传敏感内容，也不要将端口直接暴露到公网。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "seafile",
@@ -3645,7 +5874,104 @@
       "updated_at": "2026-12-28T08:04:13Z",
       "download_count": 13182,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "基本说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Seafile 是开源文件同步与共享平台。本安装包按官方 Docker 部署 Seafile、MariaDB 和 Memcached 共 3 个容器，仅将 Web 服务映射到主机端口 <code>8002</code>。"
+            },
+            {
+              "type": "tips",
+              "helpText": "Seafile 镜像 <code>seafileltd/seafile-mc</code> 当前提供 amd64 与 arm64 manifest，本应用支持 x86 和 arm 双架构。首次启动会初始化数据库和管理员账号，可能需要数分钟。"
+            }
+          ]
+        },
+        {
+          "stepTitle": "管理员与访问地址",
+          "items": [
+            {
+              "type": "text",
+              "field": "wizard_admin_email",
+              "label": "管理员邮箱",
+              "initValue": "admin@example.com",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入管理员邮箱"
+                }
+              ]
+            },
+            {
+              "type": "password",
+              "field": "wizard_admin_password",
+              "label": "管理员密码",
+              "initValue": "seafile_admin_please_change",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入管理员密码"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "field": "wizard_server_hostname",
+              "label": "访问域名或 NAS-IP:端口",
+              "initValue": "localhost:8002",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入访问地址，例如 192.168.1.10:8002"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stepTitle": "数据库与密钥",
+          "items": [
+            {
+              "type": "password",
+              "field": "wizard_mysql_root_password",
+              "label": "MariaDB root 密码",
+              "initValue": "seafile_root_please_change",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入 MariaDB root 密码"
+                }
+              ]
+            },
+            {
+              "type": "password",
+              "field": "wizard_mysql_password",
+              "label": "Seafile 数据库密码",
+              "initValue": "seafile_db_please_change",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入 Seafile 数据库密码"
+                }
+              ]
+            },
+            {
+              "type": "password",
+              "field": "wizard_jwt_private_key",
+              "label": "JWT 私钥（至少 32 位）",
+              "initValue": "fnos_seafile_jwt_private_key_change_me_0123456789",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入 JWT 私钥"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "seerr",
@@ -3666,7 +5992,18 @@
       "updated_at": "2026-12-13T18:45:23Z",
       "download_count": 8958,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Seerr 是 Overseerr 的社区分支。首次访问时需配置媒体服务器连接。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "sitewatcher",
@@ -3687,7 +6024,34 @@
       "updated_at": "2026-12-13T19:12:49Z",
       "download_count": 7583,
       "app_type": "docker",
-      "category": "network"
+      "category": "network",
+      "install_wizard": [
+        {
+          "stepTitle": "SiteWatcher 访问地址",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "填写浏览器访问 SiteWatcher 时使用的 NAS 地址。应用启动后，在飞牛 Docker 的 sitewatcher 容器中打开交互终端，运行 sitewatcher setup 创建首个账号。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_sitewatcher_host",
+              "label": "NAS 主机名或 IP",
+              "placeholder": "nas.example.com 或 192.168.1.10",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入浏览器实际使用的 NAS 地址"
+                },
+                {
+                  "pattern": "^([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*|\\[[A-Fa-f0-9.]*:[A-Fa-f0-9:.]*\\])$",
+                  "message": "请输入单个主机名、IPv4 或带方括号的 IPv6 地址，省略协议、端口和路径"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "siyuan",
@@ -3708,7 +6072,30 @@
       "updated_at": "2026-12-25T08:04:30Z",
       "download_count": 14303,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": [
+        {
+          "stepTitle": "SiYuan 访问口令",
+          "items": [
+            {
+              "type": "password",
+              "field": "wizard_access_code",
+              "label": "浏览器访问口令",
+              "initValue": "siyuan",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入访问口令"
+                },
+                {
+                  "min": 6,
+                  "message": "口令至少 6 位"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "skysend",
@@ -3730,7 +6117,34 @@
       "download_count": 109,
       "app_type": "docker",
       "category": "content",
-      "post_install_note": "安装时填写浏览器访问的 HTTPS 根地址，将 HTTPS 反向代理转发到 NAS 的 13004 端口。请使用填写的 HTTPS 地址上传和分享文件。"
+      "post_install_note": "安装时填写浏览器访问的 HTTPS 根地址，将 HTTPS 反向代理转发到 NAS 的 13004 端口。请使用填写的 HTTPS 地址上传和分享文件。",
+      "install_wizard": [
+        {
+          "stepTitle": "设置 SkySend 的 HTTPS 地址",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "先为 SkySend 准备带有效证书的 HTTPS 反向代理，将其转发到 NAS 的 13004 端口。请使用下方填写的地址上传、下载和生成分享链接。13004 是 HTTP 后端端口，请仅允许代理和受信任的管理设备访问。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_base_url",
+              "label": "浏览器访问的 HTTPS 根地址",
+              "initValue": "",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入实际使用的 HTTPS 地址"
+                },
+                {
+                  "pattern": "^https://([A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?|\\[[0-9A-Fa-f:.]+\\])(:[1-9][0-9]{0,4})?/?$",
+                  "message": "请输入类似 https://send.example.com 的根地址"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "smartdns",
@@ -3749,9 +6163,10 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:44:22Z",
-      "download_count": 17532,
+      "download_count": 17541,
       "app_type": "native",
-      "category": "network"
+      "category": "network",
+      "install_wizard": []
     },
     {
       "slug": "sonarr",
@@ -3770,9 +6185,10 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:32Z",
-      "download_count": 854,
+      "download_count": 867,
       "app_type": "native",
-      "category": "automation"
+      "category": "automation",
+      "install_wizard": []
     },
     {
       "slug": "songloft",
@@ -3793,7 +6209,8 @@
       "updated_at": "2026-12-26T08:04:18Z",
       "download_count": 13130,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": []
     },
     {
       "slug": "stirling-pdf",
@@ -3814,7 +6231,8 @@
       "updated_at": "2026-12-25T08:04:49Z",
       "download_count": 8654,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "sub-store",
@@ -3835,7 +6253,18 @@
       "updated_at": "2026-12-30T08:04:17Z",
       "download_count": 5018,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Sub-Store 是订阅链接管理工具，支持订阅聚合、协议转换、自动同步。<br><br>首次安装后访问 http://your-nas-ip:${TRIM_SERVICE_PORT} 即可使用。<br><br>数据存储在 ${TRIM_PKGVAR}/data 目录下，包括订阅、自定义脚本、Gist 同步配置等。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "suggestarr",
@@ -3856,7 +6285,8 @@
       "updated_at": "2026-12-31T08:03:56Z",
       "download_count": 13922,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": []
     },
     {
       "slug": "suiyan-ledger",
@@ -3877,7 +6307,18 @@
       "download_count": 6657,
       "app_type": "native",
       "category": "system",
-      "post_install_note": "从飞牛桌面打开随言记账，首次设置管理员密码和模型服务；需安装官方 Python 3.12 与 Node.js v22。"
+      "post_install_note": "从飞牛桌面打开随言记账，首次设置管理员密码和模型服务；需安装官方 Python 3.12 与 Node.js v22。",
+      "install_wizard": [
+        {
+          "stepTitle": "欢迎使用随言记账",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "随言使用 Python 原生服务，账单、聊天与图表保存在飞牛本机。首次打开请设置管理员密码并配置模型；对话会发送至所配置的模型服务。微信/QQ 渠道需配置官方凭证并完成身份绑定。本包为待真机验收的开发预览。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "sun-panel",
@@ -3896,9 +6337,10 @@
         "arm"
       ],
       "updated_at": "2026-12-29T08:04:31Z",
-      "download_count": 14022,
+      "download_count": 14048,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "sunshine",
@@ -3919,7 +6361,18 @@
       "updated_at": "2026-12-13T18:45:35Z",
       "download_count": 7642,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Sunshine 需要 GPU 支持。配合 Moonlight 客户端使用。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "surface-battery",
@@ -3939,7 +6392,30 @@
       "updated_at": "2026-12-13T18:45:39Z",
       "download_count": 4242,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装确认",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "一个 Surface ACPI 电池驱动模块快捷安装程序，可为 Surface 编译并安装 Surface Aggregator 电池驱动。"
+            },
+            {
+              "type": "tips",
+              "helpText": "驱动模块相关文件由 <a href=\"https://github.com/linux-surface/surface-aggregator-module\" target=\"_blank\" rel=\"noopener noreferrer\">linux-surface/surface-aggregator-module</a> 项目相关贡献者编写，使用 GPL-2.0 许可证发布。"
+            },
+            {
+              "type": "tips",
+              "helpText": "使用本项目前请阅读驱动模块仓库的README确保支持你的设备型号。"
+            },
+            {
+              "type": "tips",
+              "helpText": "安装后请从桌面打开“Surface 电池驱动”，检查依赖后点击“编译并安装驱动”。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "surveyking",
@@ -3960,7 +6436,8 @@
       "updated_at": "2026-12-13T18:45:22Z",
       "download_count": 7793,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "suwayomi",
@@ -3981,7 +6458,8 @@
       "updated_at": "2026-12-13T18:46:12Z",
       "download_count": 8422,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": []
     },
     {
       "slug": "syncthing",
@@ -4000,9 +6478,10 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:45:19Z",
-      "download_count": 13486,
+      "download_count": 13498,
       "app_type": "native",
-      "category": "download"
+      "category": "download",
+      "install_wizard": []
     },
     {
       "slug": "tailscale",
@@ -4021,9 +6500,20 @@
         "arm"
       ],
       "updated_at": "2026-12-15T08:03:03Z",
-      "download_count": 21311,
+      "download_count": 21321,
       "app_type": "docker",
-      "category": "network"
+      "category": "network",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Tailscale 是零配置 VPN。安装后需要通过 docker logs tailscale 查看认证链接，在浏览器中完成登录。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "tautulli",
@@ -4044,7 +6534,18 @@
       "updated_at": "2026-12-13T18:45:37Z",
       "download_count": 10794,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Tautulli 是 Plex 使用统计工具。安装后请在 Web UI 中配置 Plex 服务器连接。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "tinymediamanager",
@@ -4065,7 +6566,32 @@
       "updated_at": "2026-12-13T18:45:34Z",
       "download_count": 11860,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "目录设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "tinyMediaManager 是影视元数据管理工具，支持从 TheMovieDB、IMDb 刮削元数据并自动整理文件。"
+            },
+            {
+              "type": "tips",
+              "helpText": "请填写 NAS 上影视文件所在的绝对路径（如 <code>/vol1/media/movies</code>）。<br>留空则使用应用默认数据目录，安装后可在应用设置中修改。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_movie_dir",
+              "label": "电影目录"
+            },
+            {
+              "type": "text",
+              "field": "wizard_tvshow_dir",
+              "label": "电视剧目录"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "transmission",
@@ -4086,7 +6612,8 @@
       "updated_at": "2026-12-31T08:03:57Z",
       "download_count": 3953,
       "app_type": "docker",
-      "category": "download"
+      "category": "download",
+      "install_wizard": []
     },
     {
       "slug": "transmute",
@@ -4108,7 +6635,18 @@
       "download_count": 109,
       "app_type": "docker",
       "category": "content",
-      "post_install_note": "首次启动后在可信局域网打开网页，先创建管理员账号，再上传文件进行转换或压缩。"
+      "post_install_note": "首次启动后在可信局域网打开网页，先创建管理员账号，再上传文件进行转换或压缩。",
+      "install_wizard": [
+        {
+          "stepTitle": "首次登录 Transmute",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "首次启动后请在可信局域网打开 Transmute（默认端口 3313），在 Create Admin Account 页面填写用户名和至少 8 个字符的密码。第一个账号将成为管理员，请及时完成设置。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "trek",
@@ -4130,7 +6668,18 @@
       "download_count": 97,
       "app_type": "docker",
       "category": "content",
-      "post_install_note": "在飞牛 Docker 的 trek 容器首启日志获取管理员邮箱和随机密码，在可信局域网登录后修改密码。请一并备份 data 中的密钥和 uploads。"
+      "post_install_note": "在飞牛 Docker 的 trek 容器首启日志获取管理员邮箱和随机密码，在可信局域网登录后修改密码。请一并备份 data 中的密钥和 uploads。",
+      "install_wizard": [
+        {
+          "stepTitle": "首次登录 TREK",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "在飞牛 Docker 的 trek 容器首启日志获取管理员邮箱和随机密码。在可信局域网打开 TREK（默认端口 13003），登录后修改密码。备份时同时保留 data 目录中的密钥和 uploads 目录。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "twitchdropsminer",
@@ -4151,7 +6700,30 @@
       "updated_at": "2026-12-31T08:04:35Z",
       "download_count": 14555,
       "app_type": "docker",
-      "category": "automation"
+      "category": "automation",
+      "install_wizard": [
+        {
+          "stepTitle": "时区设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "时区需与家庭网络所在地一致。首次进入网页后完成 Twitch 登录，可在设置中启用网页访问密码。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_timezone",
+              "label": "时区",
+              "initValue": "Asia/Shanghai",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入时区"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "uptime-kuma",
@@ -4172,7 +6744,8 @@
       "updated_at": "2026-12-31T08:04:19Z",
       "download_count": 9111,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "vaultwarden",
@@ -4193,7 +6766,18 @@
       "updated_at": "2026-12-21T08:04:17Z",
       "download_count": 12864,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Vaultwarden 是轻量级 Bitwarden 兼容密码管理服务器。<br>首次访问时需创建管理员账号。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "verysync",
@@ -4212,9 +6796,24 @@
         "arm"
       ],
       "updated_at": "2026-12-13T18:46:08Z",
-      "download_count": 11090,
+      "download_count": 11104,
       "app_type": "native",
-      "category": "download"
+      "category": "download",
+      "install_wizard": [
+        {
+          "stepTitle": "使用说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Verysync（微力同步）是闭源免费文件同步工具。本安装包仅下载并重新打包官方 Linux 二进制，不修改上游程序。"
+            },
+            {
+              "type": "tips",
+              "helpText": "安装完成后打开 Web 管理界面，按向导添加同步目录。应用数据保存在套件数据目录，建议在 Verysync 中选择 NAS 共享目录作为实际同步目录。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "vibenvr",
@@ -4234,7 +6833,85 @@
       "updated_at": "2026-12-28T08:04:02Z",
       "download_count": 7312,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "基本说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "VibeNVR 是一套 AI 网络视频录像机，包含前端、后端、视频引擎和 PostgreSQL 共 4 个容器。Web UI 仅映射到主机端口 <code>8087</code>，其余服务只在 Docker 内部网络访问。"
+            },
+            {
+              "type": "tips",
+              "helpText": "<b>⚠️ 架构限制：</b>VibeNVR 上游镜像当前仅发布 <code>linux/amd64</code>，本安装包仅支持 x86。<br><b>硬件加速：</b>视频引擎会以 privileged 模式挂载 <code>/dev/dri</code>，用于 Intel/AMD VAAPI。请确认 NAS 已启用核显/显卡设备。"
+            }
+          ]
+        },
+        {
+          "stepTitle": "安全设置",
+          "items": [
+            {
+              "type": "password",
+              "field": "wizard_postgres_password",
+              "label": "PostgreSQL 密码",
+              "initValue": "vibenvrpass",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入 PostgreSQL 密码"
+                }
+              ]
+            },
+            {
+              "type": "password",
+              "field": "wizard_secret_key",
+              "label": "后端 SECRET_KEY",
+              "initValue": "vibe_secure_key_9823748923748923_change_in_prod",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入后端 SECRET_KEY"
+                }
+              ]
+            },
+            {
+              "type": "password",
+              "field": "wizard_webhook_secret",
+              "label": "引擎 WEBHOOK_SECRET",
+              "initValue": "vibe_secure_key_9823748923748923_change_in_prod",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请输入 WEBHOOK_SECRET"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stepTitle": "可选高级设置",
+          "items": [
+            {
+              "type": "text",
+              "field": "wizard_hw_accel_type",
+              "label": "硬件加速类型",
+              "initValue": "auto"
+            },
+            {
+              "type": "text",
+              "field": "wizard_cookie_secure",
+              "label": "Cookie Secure",
+              "initValue": "auto"
+            },
+            {
+              "type": "text",
+              "field": "wizard_allowed_origins",
+              "label": "允许的跨域来源（可留空）"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "vikunja",
@@ -4253,9 +6930,10 @@
         "arm"
       ],
       "updated_at": "2026-12-19T08:04:17Z",
-      "download_count": 18668,
+      "download_count": 18696,
       "app_type": "native",
-      "category": "content"
+      "category": "content",
+      "install_wizard": []
     },
     {
       "slug": "visor",
@@ -4276,7 +6954,18 @@
       "updated_at": "2026-12-13T18:45:57Z",
       "download_count": 7792,
       "app_type": "docker",
-      "category": "system"
+      "category": "system",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "<b>Orion Visor</b> 是 dromara 开源的现代化堡垒机平台 + 自动化运维工具，支持 SSH/RDP/VNC 在线终端、文件管理、批量操作、计划任务、主机监控等。<br><br><b>⚠️ 资源要求</b>：本应用是 6 服务 docker 栈（ui + service + mysql + redis + influxdb + guacd），首次启动 ~2-3 分钟，<b>飞牛 NAS 4GB 内存以上推荐</b>。低配机型可能跑不起来。<br><br><b>⚠️ 首次登录</b>：默认账号密码均为 <code>admin/admin</code>。<b>登录后请立即修改</b>。数据库等内部服务密码由本 fpk 自动生成随机值，存储在 <code>${TRIM_PKGVAR}/CREDENTIALS.txt</code>。<br><br><b>镜像源</b>：使用 <code>lijiahangmax/orion-visor-*</code> Docker Hub 多架构镜像。如拉取失败，飞牛 NAS 设置里换 docker 加速源后重装。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "wg-easy",
@@ -4297,7 +6986,29 @@
       "updated_at": "2026-12-13T18:46:19Z",
       "download_count": 8091,
       "app_type": "docker",
-      "category": "network"
+      "category": "network",
+      "install_wizard": [
+        {
+          "stepTitle": "WG-Easy 设置",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "WG-Easy 是 WireGuard VPN 管理界面。<br>需要 NET_ADMIN 权限以管理网络。"
+            },
+            {
+              "type": "text",
+              "field": "wizard_wg_host",
+              "label": "WireGuard 外网地址 (公网 IP 或域名)",
+              "placeholder": "your-public-ip-or-domain"
+            },
+            {
+              "type": "password",
+              "field": "wizard_password",
+              "label": "Web UI 登录密码"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "wikijs",
@@ -4318,7 +7029,8 @@
       "updated_at": "2026-12-13T18:45:14Z",
       "download_count": 7750,
       "app_type": "docker",
-      "category": "content"
+      "category": "content",
+      "install_wizard": []
     },
     {
       "slug": "wizarr",
@@ -4339,7 +7051,18 @@
       "updated_at": "2026-12-22T08:04:29Z",
       "download_count": 12042,
       "app_type": "docker",
-      "category": "media"
+      "category": "media",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "Wizarr 用于管理 Plex/Jellyfin 的用户邀请。首次访问完成初始设置。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "wolgoweb",
@@ -4360,7 +7083,8 @@
       "updated_at": "2026-12-13T18:46:14Z",
       "download_count": 8724,
       "app_type": "native",
-      "category": "system"
+      "category": "system",
+      "install_wizard": []
     },
     {
       "slug": "zeroclaw",
@@ -4379,9 +7103,10 @@
         "arm"
       ],
       "updated_at": "2026-12-14T08:03:01Z",
-      "download_count": 24414,
+      "download_count": 24441,
       "app_type": "native",
-      "category": "ai"
+      "category": "ai",
+      "install_wizard": []
     },
     {
       "slug": "zerotier",
@@ -4402,7 +7127,8 @@
       "updated_at": "2026-12-29T08:04:31Z",
       "download_count": 9736,
       "app_type": "docker",
-      "category": "network"
+      "category": "network",
+      "install_wizard": []
     },
     {
       "slug": "zonefoundry-bridge",
@@ -4424,7 +7150,18 @@
       "download_count": 7738,
       "app_type": "docker",
       "category": "automation",
-      "post_install_note": "ZoneFoundry Bridge 客户端容器使用 host 网络模式运行。首次启动后到容器日志里找一行『Setup code: ZF-XXXX』，在 ZoneFoundry iOS app → 更多 → 桥接 → + → 输入设置码 中填入即可（~5 秒内自动配对完成）。"
+      "post_install_note": "ZoneFoundry Bridge 客户端容器使用 host 网络模式运行。首次启动后到容器日志里找一行『Setup code: ZF-XXXX』，在 ZoneFoundry iOS app → 更多 → 桥接 → + → 输入设置码 中填入即可（~5 秒内自动配对完成）。",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "ZoneFoundry Bridge 装好后会自动连接 wss://relay.zonefoundry.dev/ws，并在局域网内自动发现 Sonos 音箱。<br><br><b>下一步</b>：打开 fnOS 应用列表里 ZoneFoundry Bridge 的「日志」标签，找一条形如「Setup code: <code>ZF-XXXX</code>」的高亮行，把那串码输入到 iOS app → 更多 → 桥接 → 右上 <b>+ → 输入设置码</b>。桥接会在 ~5 秒内自动出现在「在线」列表里。"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
