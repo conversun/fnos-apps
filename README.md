@@ -10,7 +10,7 @@
 
 ## 应用一览
 
-> 💡 推荐先安装 **fnOS Apps** 应用中心，可一键管理以下所有应用的安装与更新。
+> 💡 安装 [fnOS Apps 应用中心](https://github.com/conversun/fnos-apps/releases?q=fnos-apps-store) 后，可查看适合当前 NAS 架构的应用并管理安装与更新。另有 [发现页应用](#发现页应用) 可从原作者处下载。
 
 ### 📦 应用中心
 
@@ -36,6 +36,8 @@
 | <img src="apps/ollama/fnos/ICON.PNG" width="28"> | **Ollama** | `11434` | 本地大语言模型运行引擎 | [官网](https://ollama.com) | [Release][r-ollama] |
 | <img src="apps/maxkb/fnos/ICON.PNG" width="28"> | **MaxKB** | `8083` | AI 知识库问答系统，支持 RAG 和多模型对接 | [GitHub](https://github.com/1Panel-dev/MaxKB) | [Release][r-maxkb] |
 | <img src="apps/qwenpaw/fnos/ICON.PNG" width="28"> | **QwenPaw** | `8088` | AgentScope 团队出品的自托管个人 AI 助手，多通道接入、定时任务与本地模型 | [GitHub](https://github.com/agentscope-ai/QwenPaw) | [Release][r-qwenpaw] |
+| <img src="apps/astrbot/fnos/ICON.PNG" width="28"> | **[AstrBot](apps/astrbot/README.md)** | `6185` | 多平台聊天机器人，支持大语言模型和插件扩展 | [GitHub](https://github.com/AstrBotDevs/AstrBot) | [Release](https://github.com/conversun/fnos-apps/releases?q=astrbot) |
+| <img src="apps/next-ai-draw-io/fnos/ICON.PNG" width="28"> | **[Next AI Draw.io](apps/next-ai-draw-io/README.md)** | `3007` | 通过自然语言生成和编辑 draw.io 图表 | [GitHub](https://github.com/chadkunsman/next-ai-draw-io) | [Release](https://github.com/conversun/fnos-apps/releases?q=next-ai-draw-io) |
 
 ### 🎬 媒体服务
 
@@ -68,13 +70,16 @@
 | <img src="apps/ombi/fnos/ICON.PNG" width="28"> | **Ombi** | `3579` | 媒体请求与用户管理 | [GitHub](https://github.com/Ombi-app/Ombi) | [Release][r-ombi] |
 | <img src="apps/wizarr/fnos/ICON.PNG" width="28"> | **Wizarr** | `5690` | Plex/Jellyfin 用户邀请管理 | [GitHub](https://github.com/wizarrrr/wizarr) | [Release][r-wizarr] |
 | <img src="apps/medusa/fnos/ICON.PNG" width="28"> | **Medusa** | `8081` | 电视剧自动下载管理 | [GitHub](https://github.com/pymedusa/Medusa) | [Release][r-medusa] |
-| <img src="apps/bililive-go/fnos/ICON.PNG" width="28"> | **Bililive-go** | `8680` | 多平台直播录制工具，支持 Bilibili、斗鱼、虎牙等 | [GitHub](https://github.com/hr3lxphr6j/bililive-go) | [Release][r-bililive-go] |
+| <img src="apps/bililive-go/fnos/ICON.PNG" width="28"> | **Bililive-go** | `8680` | 多平台直播录制工具，支持 Bilibili、斗鱼、虎牙等 | [GitHub](https://github.com/hr3lxphr6j/bililive-go) | [Release](https://github.com/conversun/fnos-apps/releases?q=bililive-go) |
 | <img src="apps/handbrake/fnos/ICON.PNG" width="28"> | **HandBrake** | `5800` | 开源视频转码工具，支持 GPU 硬件加速 | [GitHub](https://github.com/jlesage/docker-handbrake) | [Release][r-handbrake] |
 | <img src="apps/suwayomi/fnos/ICON.PNG" width="28"> | **Suwayomi** | `4567` | 免费开源漫画阅读服务器，支持多来源扩展 | [GitHub](https://github.com/Suwayomi/Suwayomi-Server) | [Release][r-suwayomi] |
 | <img src="apps/lyranest/fnos/ICON.PNG" width="28"> | **LyraNest** | `8080` | 律巢音乐：自托管多端音乐服务，共享曲库/歌单/播放队列，支持歌词偏移与离线下载 | [GitHub](https://github.com/WHWgogogo/LyraNest) | [Release][r-lyranest] |
 | <img src="apps/miair-next/fnos/ICON.PNG" width="28"> | **MiAir Next** | `8300` | 将小米小爱音箱转换为 DLNA 渲染器与 AirPlay 接收器，含 Web 管理后台 | [GitHub](https://github.com/deerwan/miair-next) | [Release][r-miair-next] |
 | <img src="apps/fntv-plus/fnos/ICON.PNG" width="28"> | **Fntv-Plus** | `22350` | 飞牛影视网页端增强（官方 fpk 直通）：海报墙/B站弹幕/豆瓣·Trakt 同步/跳片头，反代注入、卸载还原 | [GitHub](https://github.com/YDMY007/Fntv-Plus-fpk) | [Release][r-fntv-plus] |
 | <img src="apps/foldergram/fnos/ICON.PNG" width="28"> | **[Foldergram](apps/foldergram/README.md)** | `4141` | 使用只读照片目录浏览本地相册和视频，支持接入 Immich | [GitHub](https://github.com/foldergram/foldergram) | [Release](https://github.com/conversun/fnos-apps/releases?q=foldergram) |
+| <img src="apps/melody-hub/fnos/ICON.PNG" width="28"> | **[MelodyHub](apps/melody-hub/README.md)** | `3006` | 聚合音乐搜索、下载与歌曲管理（仅 x86） | [GitHub](https://github.com/gefl24/melody-hub) | [Release](https://github.com/conversun/fnos-apps/releases?q=melody-hub) |
+| <img src="apps/songloft/fnos/ICON.PNG" width="28"> | **[Songloft](apps/songloft/README.md)** | `58091` | 管理本地音乐并通过浏览器播放 | [GitHub](https://github.com/songloft-org/songloft) | [Release](https://github.com/conversun/fnos-apps/releases?q=songloft) |
+| <img src="apps/vibenvr/fnos/ICON.PNG" width="28"> | **[VibeNVR](apps/vibenvr/README.md)** | `8087` | 管理网络摄像头与录像，支持硬件加速转码（仅 x86） | [GitHub](https://github.com/spupuz/VibeNVR) | [Release](https://github.com/conversun/fnos-apps/releases?q=vibenvr) |
 
 ### ⬇️ 下载工具
 
@@ -95,6 +100,7 @@
 | <img src="apps/peerbanhelper/fnos/ICON.PNG" width="28"> | **PeerBanHelper** | `9898` | BT 客户端异常连接识别与封禁，双架构 Docker，使用宿主网络 | [GitHub](https://github.com/PBH-BTN/PeerBanHelper) | [Release][r-peerbanhelper] |
 | <img src="apps/sabnzbd/fnos/ICON.PNG" width="28"> | **SABnzbd** | `8780` | Usenet 下载客户端 | [官网](https://sabnzbd.org) | [Release][r-sabnzbd] |
 | <img src="apps/copyparty/fnos/ICON.PNG" width="28"> | **CopyParty** | `3923` | 便携文件共享服务器 | [GitHub](https://github.com/9001/copyparty) | [Release][r-copyparty] |
+| <img src="apps/verysync/fnos/ICON.PNG" width="28"> | **[Verysync](apps/verysync/README.md)** | `8666` | 微力同步，支持多设备文件同步 | [官网](https://www.verysync.com/) | [Release](https://github.com/conversun/fnos-apps/releases?q=verysync) |
 
 ### 📚 内容管理
 
@@ -111,9 +117,9 @@
 | <img src="apps/openlist/fnos/ICON.PNG" width="28"> | **OpenList** | `5244` | 文件列表/WebDAV | [GitHub](https://github.com/OpenListTeam/OpenList) | [Release][r-openlist] |
 | <img src="apps/kodbox/fnos/ICON.PNG" width="28"> | **KodBox** | `8500` | 私有云存储/在线文档协作 | [官网](https://kodcloud.com) | [Release][r-kodbox] |
 | <img src="apps/chinesesubfinder/fnos/ICON.PNG" width="28"> | **ChineseSubFinder** | `19035` | 中文字幕自动下载 | [GitHub](https://github.com/ChineseSubFinder/ChineseSubFinder) | [Release][r-csf] |
-| <img src="apps/freshrss/fnos/ICON.PNG" width="28"> | **FreshRSS** | `8082` | 自托管 RSS 阅读器 | [官网](https://freshrss.org) | [Release][r-freshrss] |
-| <img src="apps/miniflux/fnos/ICON.PNG" width="28"> | **Miniflux** | `8084` | 极简 RSS 阅读器 | [官网](https://miniflux.app) | [Release][r-miniflux] |
-| <img src="apps/linkwarden/fnos/ICON.PNG" width="28"> | **Linkwarden** | `3005` | 协作式书签管理 | [官网](https://linkwarden.app) | [Release][r-linkwarden] |
+| <img src="apps/freshrss/fnos/ICON.PNG" width="28"> | **FreshRSS** | `8180` | 自托管 RSS 阅读器 | [官网](https://freshrss.org) | [Release][r-freshrss] |
+| <img src="apps/miniflux/fnos/ICON.PNG" width="28"> | **Miniflux** | `8190` | 极简 RSS 阅读器 | [官网](https://miniflux.app) | [Release][r-miniflux] |
+| <img src="apps/linkwarden/fnos/ICON.PNG" width="28"> | **Linkwarden** | `3050` | 协作式书签管理 | [官网](https://linkwarden.app) | [Release][r-linkwarden] |
 | <img src="apps/wikijs/fnos/ICON.PNG" width="28"> | **Wiki.js** | `3110` | 现代化 Wiki 引擎 | [官网](https://js.wiki) | [Release][r-wikijs] |
 | <img src="apps/mealie/fnos/ICON.PNG" width="28"> | **Mealie** | `9925` | 食谱管理与膳食计划 | [官网](https://mealie.io) | [Release][r-mealie] |
 | <img src="apps/paperless-ngx/fnos/ICON.PNG" width="28"> | **Paperless-ngx** | `8000` | 文档数字化管理，OCR 支持 | [官网](https://docs.paperless-ngx.com) | [Release][r-paperless] |
@@ -129,6 +135,16 @@
 | <img src="apps/trek/fnos/ICON.PNG" width="28"> | **[TREK](apps/trek/README.md)** | `13003` | 共同规划旅行路线，管理预订、行李清单和费用分摊 | [GitHub](https://github.com/liketrek/TREK) | [Release](https://github.com/conversun/fnos-apps/releases?q=trek) |
 | <img src="apps/skysend/fnos/ICON.PNG" width="28"> | **[SkySend](apps/skysend/README.md)** | `13004` | 加密分享文件与便笺，支持回传链接和到期清理，需配置 HTTPS | [GitHub](https://github.com/Skyfay/SkySend) | [Release](https://github.com/conversun/fnos-apps/releases?q=skysend) |
 | <img src="apps/transmute/fnos/ICON.PNG" width="28"> | **[Transmute](apps/transmute/README.md)** | `3313` | 在局域网转换和压缩图片、音视频、文档与字幕 | [GitHub](https://github.com/transmute-app/transmute) | [Release](https://github.com/conversun/fnos-apps/releases?q=transmute) |
+| <img src="apps/calibre-web/fnos/ICON.PNG" width="28"> | **[Calibre-Web](apps/calibre-web/README.md)** | `8083` | 浏览和管理 Calibre 电子书库，支持在线阅读 | [GitHub](https://github.com/janeczku/calibre-web) | [Release](https://github.com/conversun/fnos-apps/releases?q=calibre-web) |
+| <img src="apps/docsify/fnos/ICON.PNG" width="28"> | **[Docsify](apps/docsify/README.md)** | `4001` | 从 Markdown 文件生成文档网站 | [GitHub](https://github.com/docsifyjs/docsify) | [Release](https://github.com/conversun/fnos-apps/releases?q=docsify) |
+| <img src="apps/feigram/fnos/ICON.PNG" width="28"> | **[Feigram](apps/feigram/README.md)** | `3088` | 非官方 Telegram 网页客户端，支持多账号与媒体预览 | [GitHub](https://github.com/g-star1024/Feigram-Public) | [Release](https://github.com/conversun/fnos-apps/releases?q=feigram) |
+| <img src="apps/fileview/fnos/ICON.PNG" width="28"> | **[Fileview](apps/fileview/README.md)** | `9000` | 在线预览 Office、PDF、OFD、CAD 和代码文件 | [GitHub](https://github.com/basemetas/fileview) | [Release](https://github.com/conversun/fnos-apps/releases?q=fileview) |
+| <img src="apps/mail-archiver/fnos/ICON.PNG" width="28"> | **[Mail Archiver](apps/mail-archiver/README.md)** | `5008` | 归档、搜索和导出 IMAP 与 Microsoft 365 邮件 | [GitHub](https://github.com/s1t5/mail-archiver) | [Release](https://github.com/conversun/fnos-apps/releases?q=mail-archiver) |
+| <img src="apps/memos/fnos/ICON.PNG" width="28"> | **[Memos](apps/memos/README.md)** | `5230` | 支持 Markdown 的轻量笔记服务 | [官网](https://www.usememos.com) | [Release](https://github.com/conversun/fnos-apps/releases?q=memos) |
+| <img src="apps/nextcloud/fnos/ICON.PNG" width="28"> | **[Nextcloud](apps/nextcloud/README.md)** | `8082` | 私有云文件同步、文档协作、日历与联系人管理 | [官网](https://nextcloud.com) | [Release](https://github.com/conversun/fnos-apps/releases?q=nextcloud) |
+| <img src="apps/obsidian/fnos/ICON.PNG" width="28"> | **[Obsidian](apps/obsidian/README.md)** | `8080` | 在浏览器使用 Obsidian 管理个人知识库 | [官网](https://obsidian.md) | [Release](https://github.com/conversun/fnos-apps/releases?q=obsidian) |
+| <img src="apps/puter/fnos/ICON.PNG" width="28"> | **[Puter](apps/puter/README.md)** | `4100` | 浏览器中的云桌面，支持文件管理与应用运行 | [官网](https://puter.com) | [Release](https://github.com/conversun/fnos-apps/releases?q=puter) |
+| <img src="apps/seafile/fnos/ICON.PNG" width="28"> | **[Seafile](apps/seafile/README.md)** | `8002` | 多设备文件同步与共享 | [GitHub](https://github.com/haiwen/seafile-docker) | [Release](https://github.com/conversun/fnos-apps/releases?q=seafile) |
 
 ### 🎵 媒体自动化
 
@@ -142,6 +158,7 @@
 | <img src="apps/prowlarr/fnos/ICON.PNG" width="28"> | **Prowlarr** | `9696` | 索引器管理，整合 Sonarr/Radarr 等 | [官网](https://prowlarr.com) | [Release][r-prowlarr] |
 | <img src="apps/bazarr/fnos/ICON.PNG" width="28"> | **Bazarr** | `6767` | 字幕自动下载管理 | [官网](https://www.bazarr.media) | [Release][r-bazarr] |
 | <img src="apps/jackett/fnos/ICON.PNG" width="28"> | **Jackett** | `9117` | Torrent 索引器代理，Prowlarr 替代 | [GitHub](https://github.com/Jackett/Jackett) | [Release][r-jackett] |
+| <img src="apps/suggestarr/fnos/ICON.PNG" width="28"> | **[SuggestArr](apps/suggestarr/README.md)** | `5007` | 根据观看记录向 Seerr 或 Jellyseerr 请求相似影片 | [GitHub](https://github.com/giuseppe99barchetta/SuggestArr) | [Release](https://github.com/conversun/fnos-apps/releases?q=suggestarr) |
 
 ### 🔧 系统工具
 
@@ -157,7 +174,7 @@
 | <img src="apps/certimate/fnos/ICON.PNG" width="28"> | **Certimate** | `8090` | SSL 证书管理 | [GitHub](https://github.com/certimate-go/certimate) | [Release][r-certimate] |
 | <img src="apps/vaultwarden/fnos/ICON.PNG" width="28"> | **Vaultwarden** | `8880` | 密码管理（Bitwarden 兼容） | [GitHub](https://github.com/dani-garcia/vaultwarden) | [Release][r-vw] |
 | <img src="apps/nginx/fnos/ICON.PNG" width="28"> | **Nginx** | `8888` | HTTP 服务与反向代理 | [官网](https://nginx.org) | [Release][r-nginx] |
-| <img src="apps/nginx-ui/fnos/ICON.PNG" width="28"> | **Nginx UI** | `9000` | Nginx 可视化管理面板，内置 Nginx 引擎 | [GitHub](https://github.com/0xJacky/nginx-ui) | [Release][r-nginx-ui] |
+| <img src="apps/nginx-ui/fnos/ICON.PNG" width="28"> | **Nginx UI** | `8889` | Nginx 可视化管理面板，内置 Nginx 引擎 | [GitHub](https://github.com/0xJacky/nginx-ui) | [Release][r-nginx-ui] |
 | <img src="apps/gotify/fnos/ICON.PNG" width="28"> | **Gotify** | `8070` | 自托管推送通知服务 | [官网](https://gotify.net) | [Release][r-gotify] |
 | <img src="apps/pocket-id/fnos/ICON.PNG" width="28"> | **Pocket ID** | `1411` | 轻量 OIDC/Passkey 单点登录，为自托管应用统一免密登录 | [GitHub](https://github.com/pocket-id/pocket-id) | [Release][r-pocket-id] |
 | <img src="apps/ddns-go/fnos/ICON.PNG" width="28"> | **DDNS-GO** | `9876` | 动态 DNS 解析客户端 | [GitHub](https://github.com/jeessy2/ddns-go) | [Release][r-ddnsgo] |
@@ -165,7 +182,7 @@
 | <img src="apps/adguardhome/fnos/ICON.PNG" width="28"> | **AdGuardHome** | `3080` | 全网广告拦截与 DNS 管理 | [官网](https://adguard.com/adguard-home/overview.html) | [Release][r-adguardhome] |
 | <img src="apps/uptime-kuma/fnos/ICON.PNG" width="28"> | **Uptime Kuma** | `3001` | 自托管服务监控 | [GitHub](https://github.com/louislam/uptime-kuma) | [Release][r-uptimekuma] |
 | <img src="apps/beszel/fnos/ICON.PNG" width="28"> | **Beszel** | `18090` | 轻量级服务器监控 | [GitHub](https://github.com/henrygd/beszel) | [Release][r-beszel] |
-| <img src="apps/filebrowser/fnos/ICON.PNG" width="28"> | **FileBrowser** | `8089` | Web 文件管理器 | [官网](https://filebrowser.org) | [Release][r-filebrowser] |
+| <img src="apps/filebrowser/fnos/ICON.PNG" width="28"> | **FileBrowser** | `8082` | Web 文件管理器 | [官网](https://filebrowser.org) | [Release][r-filebrowser] |
 | <img src="apps/stirling-pdf/fnos/ICON.PNG" width="28"> | **Stirling-PDF** | `18080` | 自托管 PDF 工具箱 | [官网](https://stirlingpdf.io) | [Release][r-stirlingpdf] |
 | <img src="apps/actual-budget/fnos/ICON.PNG" width="28"> | **Actual Budget** | `5006` | 自托管个人财务管理 | [官网](https://actualbudget.org) | [Release][r-actual] |
 | <img src="apps/homebox/fnos/ICON.PNG" width="28"> | **Homebox** | `7745` | 家庭物品资产管理与库存：位置/标签/保修归档 | [GitHub](https://github.com/sysadminsmedia/homebox) | [Release][r-homebox] |
@@ -191,9 +208,9 @@
 | <img src="apps/node-red/fnos/ICON.PNG" width="28"> | **Node-RED** | `1880` | 可视化流程自动化工具 | [官网](https://nodered.org) | [Release][r-nodered] |
 | <img src="apps/forgejo/fnos/ICON.PNG" width="28"> | **Forgejo** | `3005` | 社区驱动的 Git 代码托管 | [官网](https://forgejo.org) | [Release][r-forgejo] |
 | <img src="apps/clamav/fnos/ICON.PNG" width="28"> | **ClamAV** | `3310` | 开源杀毒引擎 | [官网](https://www.clamav.net) | [Release][r-clamav] |
-| <img src="apps/ezbookkeeping/fnos/ICON.PNG" width="28"> | **EZBookkeeping** | `8580` | 轻量级个人记账应用，支持多币种、多账户和预算管理 | [GitHub](https://github.com/mayswind/ezbookkeeping) | [Release][r-ezbookkeeping] |
-| <img src="apps/penpot/fnos/ICON.PNG" width="28"> | **Penpot** | `9001` | 开源设计和原型工具，Figma 的自托管替代方案 | [官网](https://penpot.app) | [Release][r-penpot] |
-| <img src="apps/surveyking/fnos/ICON.PNG" width="28"> | **SurveyKing** | `1991` | 开源问卷调查和在线考试系统，支持多种题型、逻辑跳转和数据导出 | [官网](https://github.com/anji-plus/survey) | [Release][r-surveyking] |
+| <img src="apps/ezbookkeeping/fnos/ICON.PNG" width="28"> | **EZBookkeeping** | `8580` | 轻量级个人记账应用，支持多币种、多账户和预算管理 | [GitHub](https://github.com/mayswind/ezbookkeeping) | [Release](https://github.com/conversun/fnos-apps/releases?q=ezbookkeeping) |
+| <img src="apps/penpot/fnos/ICON.PNG" width="28"> | **Penpot** | `9001` | 开源设计和原型工具，Figma 的自托管替代方案 | [官网](https://penpot.app) | [Release](https://github.com/conversun/fnos-apps/releases?q=penpot) |
+| <img src="apps/surveyking/fnos/ICON.PNG" width="28"> | **SurveyKing** | `1991` | 开源问卷调查和在线考试系统，支持多种题型、逻辑跳转和数据导出 | [官网](https://github.com/anji-plus/survey) | [Release](https://github.com/conversun/fnos-apps/releases?q=surveyking) |
 | <img src="apps/nvidia-driver/fnos/ICON.PNG" width="28"> | **NVIDIA Driver** | — | NVIDIA GPU 驱动（R580 LTS）+ nvidia-container-toolkit，仅 x86 | [官网](https://www.nvidia.com/drivers) | [Release][r-nvidia-driver] |
 | <img src="apps/arcane/fnos/ICON.PNG" width="28"> | **Arcane** | `3552` | 现代化 Docker 管理界面，可视化管理容器、镜像、Compose 项目与存储卷 | [GitHub](https://github.com/getarcaneapp/arcane) | [Release][r-arcane] |
 | <img src="apps/surface-battery/fnos/ICON.PNG" width="28"> | **Surface 电池驱动** | — | Microsoft Surface 电池驱动（Surface Aggregator），应用内按需编译安装，仅 x86 | [GitHub](https://github.com/xiowo/fnos_surface_battery_driver) | [Release][r-surface-battery] |
@@ -203,6 +220,15 @@
 | <img src="apps/backrest/fnos/ICON.PNG" width="28"> | **[Backrest](apps/backrest/README.md)** | `19898` | 通过网页管理 restic 备份计划、浏览快照和恢复文件 | [GitHub](https://github.com/garethgeorge/backrest) | [Release](https://github.com/conversun/fnos-apps/releases?q=backrest) |
 | <img src="apps/databasement/fnos/ICON.PNG" width="28"> | **[Databasement](apps/databasement/README.md)** | `2226` | 为多种数据库安排定时备份、保留策略和跨服务器恢复 | [GitHub](https://github.com/David-Crty/databasement) | [Release](https://github.com/conversun/fnos-apps/releases?q=databasement) |
 | <img src="apps/iosbackup/fnos/ICON.PNG" width="28"> | **[iOS Backup](apps/iosbackup/README.md)** | `19000` | 通过 USB 配对后在局域网备份 iPhone 和 iPad，需特权容器和主机网络，实验性恢复默认关闭 | [GitHub](https://github.com/razeencheng/iosbackup) | [Release](https://github.com/conversun/fnos-apps/releases?q=iosbackup) |
+| <img src="apps/clouddrive2/fnos/ICON.PNG" width="28"> | **[CloudDrive2](apps/clouddrive2/README.md)** | `19798` | 挂载并管理多个网盘 | [官网](https://www.clouddrive2.com/) | [Release](https://github.com/conversun/fnos-apps/releases?q=clouddrive2) |
+| <img src="apps/coolercontrol/fnos/ICON.PNG" width="28"> | **[CoolerControl](apps/coolercontrol/README.md)** | `11987` | 监控风扇与散热设备，调整散热策略 | [GitHub](https://github.com/codifryed/coolercontrol) | [Release](https://github.com/conversun/fnos-apps/releases?q=coolercontrol) |
+| <img src="apps/daidai-panel/fnos/ICON.PNG" width="28"> | **[Daidai Panel](apps/daidai-panel/README.md)** | `5701` | 管理定时任务和脚本 | [GitHub](https://github.com/linzixuanzz/daidai-panel) | [Release](https://github.com/conversun/fnos-apps/releases?q=daidai-panel) |
+| <img src="apps/komari/fnos/ICON.PNG" width="28"> | **[Komari](apps/komari/README.md)** | `25774` | 通过采集端汇总多台服务器的运行状态 | [GitHub](https://github.com/komari-monitor/komari) | [Release](https://github.com/conversun/fnos-apps/releases?q=komari) |
+| <img src="apps/qinglong/fnos/ICON.PNG" width="28"> | **[QingLong](apps/qinglong/README.md)** | `5700` | 管理 Python、JavaScript、Shell 和 TypeScript 定时任务 | [GitHub](https://github.com/whyour/qinglong) | [Release](https://github.com/conversun/fnos-apps/releases?q=qinglong) |
+| <img src="apps/rocketchat/fnos/ICON.PNG" width="28"> | **[Rocket.Chat](apps/rocketchat/README.md)** | `3003` | 团队即时通信、音视频通话与文件共享 | [官网](https://rocket.chat) | [Release](https://github.com/conversun/fnos-apps/releases?q=rocketchat) |
+| <img src="apps/suiyan-ledger/fnos/ICON.PNG" width="28"> | **[随言记账](apps/suiyan-ledger/README.md)** | 飞牛网关 | 对话记账，支持多账本和账单图表（仅 x86） | [GitHub](https://github.com/yanghy949/suiyan-ledger) | [Release](https://github.com/conversun/fnos-apps/releases?q=suiyan-ledger) |
+| <img src="apps/visor/fnos/ICON.PNG" width="28"> | **[Visor](apps/visor/README.md)** | `1081` | 堡垒机与运维平台，支持 SSH、RDP、VNC 和文件管理 | [GitHub](https://github.com/dromara/orion-visor) | [Release](https://github.com/conversun/fnos-apps/releases?q=visor) |
+| <img src="apps/zonefoundry-bridge/fnos/ICON.PNG" width="28"> | **[ZoneFoundry Bridge](apps/zonefoundry-bridge/README.md)** | `18790` | 将家中 Sonos 设备连接到 ZoneFoundry 云端中继 | [官网](https://zonefoundry.dev) | [Release](https://github.com/conversun/fnos-apps/releases?q=zonefoundry-bridge) |
 
 ### 🌐 网络工具
 
@@ -210,7 +236,7 @@
 |:---:|---|---:|---|:---:|:---:|
 | <img src="apps/sitewatcher/fnos/ICON.PNG" width="28"> | **SiteWatcher** | `8080` | 监控网站可用性、响应时间及证书和域名到期时间 | [GitHub](https://github.com/NikKurkov/sitewatcher) | [Release](https://github.com/conversun/fnos-apps/releases?q=sitewatcher) |
 | <img src="apps/mijascope/fnos/ICON.PNG" width="28"> | **MijaScope** | `8080` | 只读数据库看板与 SQL 查询工具，首次访问创建管理员 | [GitHub](https://github.com/XJOC/mijhar) | [Release](https://github.com/conversun/fnos-apps/releases?q=mijascope) |
-| <img src="apps/aellus/fnos/ICON.PNG" width="28"> | **Aellus** | `8000` | 局域网文件互传：浏览器访问即传即取，按设备归档、免配置 | [GitHub](https://github.com/YGQ8988/Aellus) | [Release][r-aellus] |
+| <img src="apps/aellus/fnos/ICON.PNG" width="28"> | **Aellus** | `5115` | 局域网文件互传：浏览器访问即传即取，按设备归档、免配置 | [GitHub](https://github.com/YGQ8988/Aellus) | [Release][r-aellus] |
 | <img src="apps/flaresolverr/fnos/ICON.PNG" width="28"> | **FlareSolverr** | `8191` | 浏览器会话与网页请求 API，双架构 Docker，内置 Chromium | [GitHub](https://github.com/FlareSolverr/FlareSolverr) | [Release][r-flaresolverr] |
 | <img src="apps/dynv6/fnos/ICON.PNG" width="28"> | **Dynv6 管家** | `8092` | 动态域名与 ACME 证书管理，官方双架构 FPK；首次使用创建本地管理员 | [GitHub](https://github.com/wabisabi926/dynv6) | [Release][r-dynv6] |
 | <img src="apps/smartdns/fnos/ICON.PNG" width="28"> | **SmartDNS** | `6580` | 本地 DNS 加速与优选 | [GitHub](https://github.com/pymumu/smartdns) | [Release][r-smartdns] |
@@ -220,12 +246,16 @@
 | <img src="apps/headscale/fnos/ICON.PNG" width="28"> | **Headscale** | `8480` | Tailscale 自托管控制服务器 | [GitHub](https://github.com/juanfont/headscale) | [Release][r-headscale] |
 | <img src="apps/netbird/fnos/ICON.PNG" width="28"> | **NetBird** | `8820` | Zero Trust VPN 平台 | [官网](https://netbird.io) | [Release][r-netbird] |
 | <img src="apps/tailscale/fnos/ICON.PNG" width="28"> | **Tailscale** | `8088` | Mesh VPN 客户端 | [官网](https://tailscale.com) | [Release][r-tailscale] |
-| <img src="apps/cloudflared/fnos/ICON.PNG" width="28"> | **Cloudflare Tunnel** | `14333` | Cloudflare 内网穿透隧道，通过 Web 界面管理 Tunnel Token 配置 | [GitHub](https://github.com/WisdomSky/Cloudflared-web) | [Release][r-cloudflared] |
-| <img src="apps/easytier/fnos/ICON.PNG" width="28"> | **EasyTier** | `11210` | 简单安全的去中心化异地组网方案，支持 Web 管理和子网代理 | [GitHub](https://github.com/EasyTier/EasyTier) | [Release][r-easytier] |
+| <img src="apps/cloudflared/fnos/ICON.PNG" width="28"> | **Cloudflare Tunnel** | `14333` | Cloudflare 内网穿透隧道，通过 Web 界面管理 Tunnel Token 配置 | [GitHub](https://github.com/WisdomSky/Cloudflared-web) | [Release](https://github.com/conversun/fnos-apps/releases?q=cloudflared) |
+| <img src="apps/easytier/fnos/ICON.PNG" width="28"> | **EasyTier** | `11210` | 简单安全的去中心化异地组网方案，支持 Web 管理和子网代理 | [GitHub](https://github.com/EasyTier/EasyTier) | [Release](https://github.com/conversun/fnos-apps/releases?q=easytier) |
 | <img src="apps/mihomo/fnos/ICON.PNG" width="28"> | **Mihomo** | `9097` | Clash.Meta 内核 + MetaCubeXD dashboard，含开箱即用配置模板、TUN 模式与 LAN 混合代理 | [GitHub](https://github.com/MetaCubeX/mihomo) | [Release][r-mihomo] |
 | <img src="apps/opensurge/fnos/ICON.PNG" width="28"> | **OpenSurge** | `61767` | 旁路由透明代理网关（mihomo + dnsmasq + nftables），TUN 模式与按设备分流（另用 7890/53） | [GitHub](https://github.com/funchs/opensurge-fnos) | [Release][r-opensurge] |
 | <img src="apps/clash-for-fnos/fnos/ICON.PNG" width="28"> | **Clash for fnos** | `桌面` | fnOS 桌面原生 Clash/Mihomo 管理器（官方 fpk 直通），节点/订阅/规则/连接/TUN 一站管理 | [GitHub](https://github.com/chenpingonline/Clash-for-fnos) | [Release][r-clash-for-fnos] |
 | <img src="apps/nginx-web/fnos/ICON.PNG" width="28"> | **nginx-web** | `桌面` | fnOS 桌面版 Nginx 管理器（官方 fpk 直通），反代/转发/SSL 证书/访问统计 | [GitHub](https://github.com/chenpingonline/nginx-web-fnos) | [Release][r-nginx-web] |
+| <img src="apps/msf/fnos/ICON.PNG" width="28"> | **[MSF](apps/msf/README.md)** | `7777` | 管理 MosDNS 与 Mihomo 的 DNS 分流和透明代理 | [GitHub](https://github.com/scoltzero/msf) | [Release](https://github.com/conversun/fnos-apps/releases?q=msf) |
+| <img src="apps/sakurafrp/fnos/ICON.PNG" width="28"> | **[SakuraFrp](apps/sakurafrp/README.md)** | `7102` | 樱花内网穿透客户端，支持端口映射 | [官网](https://www.natfrp.com) | [Release](https://github.com/conversun/fnos-apps/releases?q=sakurafrp) |
+| <img src="apps/sub-store/fnos/ICON.PNG" width="28"> | **[Sub-Store](apps/sub-store/README.md)** | `3001` | 管理和转换不同客户端的订阅链接 | [GitHub](https://github.com/sub-store-org/Sub-Store) | [Release](https://github.com/conversun/fnos-apps/releases?q=sub-store) |
+| <img src="apps/zerotier/fnos/ICON.PNG" width="28"> | **[ZeroTier](apps/zerotier/README.md)** | `3008` | 通过 ZTNET 网页管理自托管 ZeroTier 控制器和虚拟局域网 | [GitHub](https://github.com/sinamics/ztnet) | [Release](https://github.com/conversun/fnos-apps/releases?q=zerotier) |
 
 ### 🌐 浏览器
 
@@ -233,6 +263,17 @@
 |:---:|---|---:|---|:---:|:---:|
 | <img src="apps/firefox/fnos/ICON.PNG" width="28"> | **Firefox** | `5801` | 远程浏览器，支持中文 | [GitHub](https://github.com/jlesage/docker-firefox) | [Release][r-firefox] |
 | <img src="apps/chromium/fnos/ICON.PNG" width="28"> | **Chromium** | `5802` | 远程浏览器，支持中文 | [GitHub](https://github.com/jlesage/docker-chromium) | [Release][r-chromium] |
+
+## 发现页应用
+
+商店「发现」页提供原作者的下载链接。打开「查看来源」，选择与 NAS 架构匹配的 `.fpk`，再通过飞牛应用中心手动安装。完整列表见 [recommended.json](recommended.json)，这些推荐不计入上方的应用总数。
+
+| 应用 | 用途 | 安装前须知 |
+|---|---|---|
+| [Fast Note Sync](https://github.com/haierkeys/fast-note-sync-service/releases/latest) | Obsidian 笔记与附件同步 | 同步需要直连 WebSocket，FN Connect 网页中转不适用 |
+| [MiBee NVR](https://github.com/Mi-Bee-Studio/MiBeeNvr/releases/latest) | 摄像头录像与回放 | 原生版请选择 `mibee-nvr-native` 开头的安装包 |
+| [Terma](https://github.com/zmide/Terma/releases/latest) | 网页终端与远程桌面 | 依赖 Node.js 22，同一实例内的连接凭据不按飞牛账号隔离 |
+| [Rental](https://github.com/TechFunWay/rental/releases/latest) | 租约、抄表与账单管理 | 支持飞牛登录，请限制租户资料与备份的访问权限 |
 
 ## 反馈与请求
 
@@ -306,7 +347,6 @@ fnos-apps/
 ## 安全与透明
 
 - 本仓库仅下载并重打包官方发布内容，不修改上游业务逻辑
-- 当前应用均按非 root 用户运行（提升默认安全性）
 - 构建脚本、CI 流程与发布记录均公开可审计
 
 <!-- Release Links -->
