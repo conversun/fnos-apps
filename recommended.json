@@ -22,7 +22,8 @@
           "x86": {
             "url": "https://github.com/liumingye/fnos_fpk/releases/download/v1.0.1/BiliSync.fpk",
             "sha256": "30f63e137cba08eb9e940fa5c218cb8b1dc9b267deecf6523b8cf443be621467",
-            "size": 47358
+            "size": 47358,
+            "install_wizard": []
           }
         }
       }
@@ -49,7 +50,8 @@
           "x86": {
             "url": "https://github.com/liumingye/fnos_fpk/releases/download/v1.0.2/QDToday.fpk",
             "sha256": "1c386a25b8b4c6449d9573c20725391d1867d1d04322c10d721fa764c6617066",
-            "size": 32839
+            "size": 32839,
+            "install_wizard": []
           }
         }
       }
@@ -76,7 +78,147 @@
           "x86": {
             "url": "https://github.com/UCKETX/qreader-fnos/releases/download/3.3.3/read.fpk",
             "sha256": "4df0283c25905e5897c38291d8f4061e988bda16847b343098267719d7f23e78",
-            "size": 38055
+            "size": 38055,
+            "install_wizard": [
+              {
+                "stepTitle": "创建管理员账号",
+                "items": [
+                  {
+                    "type": "text",
+                    "field": "qreader_admin_username",
+                    "label": "管理员用户名",
+                    "initValue": "admin",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入管理员用户名"
+                      },
+                      {
+                        "pattern": "^[a-zA-Z0-9_]+$",
+                        "message": "用户名只能包含字母、数字和下划线"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "password",
+                    "field": "qreader_admin_password",
+                    "label": "管理员密码",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入管理员密码"
+                      },
+                      {
+                        "min": 8,
+                        "message": "密码长度不能少于8位"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "stepTitle": "用户设置",
+                "items": [
+                  {
+                    "type": "switch",
+                    "field": "qreader_user_allowchange",
+                    "label": "允许自助修改权限",
+                    "initValue": "true"
+                  },
+                  {
+                    "type": "switch",
+                    "field": "qreader_user_allowuptxt",
+                    "label": "允许上传txt",
+                    "initValue": "true"
+                  },
+                  {
+                    "type": "switch",
+                    "field": "qreader_user_allowcache",
+                    "label": "允许添加缓存",
+                    "initValue": "true"
+                  },
+                  {
+                    "type": "switch",
+                    "field": "qreader_user_allowimg",
+                    "label": "使用图片解密",
+                    "initValue": "true"
+                  },
+                  {
+                    "type": "switch",
+                    "field": "qreader_user_allowcheck",
+                    "label": "允许检验书源",
+                    "initValue": "true"
+                  },
+                  {
+                    "type": "radio",
+                    "field": "qreader_user_source",
+                    "label": "允许修改书源",
+                    "initValue": "0",
+                    "options": [
+                      {
+                        "label": "不允许",
+                        "value": "0"
+                      },
+                      {
+                        "label": "允许",
+                        "value": "1"
+                      },
+                      {
+                        "label": "独立书源",
+                        "value": "2"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "field": "qreader_user_maxsource",
+                    "label": "最大书源数量",
+                    "initValue": "0",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入最大书源数量"
+                      },
+                      {
+                        "pattern": "^[0-9]+$",
+                        "message": "最大书源数量只能包含数字"
+                      }
+                    ],
+                    "helpText": "0 表示不限制"
+                  },
+                  {
+                    "type": "text",
+                    "field": "qreader_user_timeout",
+                    "label": "10分钟内触发多少次timeout禁用书源",
+                    "initValue": "0",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入10分钟内触发多少次timeout禁用书源"
+                      },
+                      {
+                        "pattern": "^[0-9]+$",
+                        "message": "10分钟内触发多少次timeout禁用书源只能包含数字"
+                      },
+                      {
+                        "min": 0,
+                        "message": "10分钟内触发多少次timeout禁用书源不能小于0"
+                      }
+                    ],
+                    "helpText": "0 表示不限制"
+                  }
+                ]
+              },
+              {
+                "stepTitle": "注意事项",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "⚠️提示：安装失败时请检查 Docker 站点的连接性，镜像下载失败请配置镜像代理。"
+                  }
+                ]
+              }
+            ]
           }
         }
       }
@@ -102,7 +244,8 @@
           "x86": {
             "url": "https://github.com/UCKETX/iventoy/releases/download/1.0.20/iventoy.fpk",
             "sha256": "1b760f6cc80a063806a9b14bd6d89aed2108ecc7db2d6742fbc4540426f81fe9",
-            "size": 13393853
+            "size": 13393853,
+            "install_wizard": []
           }
         }
       }
@@ -130,12 +273,110 @@
           "arm": {
             "url": "https://github.com/jianyun8023/fnos-alloy/releases/download/v1.23.0/grafana.alloy_1.23.0_arm.fpk",
             "sha256": "71f0b368c3ffee5a4c10bd41e7504506104f3901d4b03c62fe6174bebc42612d",
-            "size": 132549799
+            "size": 132549799,
+            "install_wizard": [
+              {
+                "stepTitle": "Loki 服务配置",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "欢迎使用 Grafana Alloy！请配置日志发送目标。"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_loki_url",
+                    "label": "Loki Push URL",
+                    "initValue": "http://localhost:3100/loki/api/v1/push",
+                    "description": "Loki 服务的日志推送端点地址",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入 Loki URL"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "switch",
+                    "field": "wizard_auth_enabled",
+                    "label": "启用认证"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_hostname",
+                    "label": "主机名",
+                    "initValue": "fnos",
+                    "description": "用于标识当前设备",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入主机名"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "switch",
+                    "field": "wizard_disable_reporting",
+                    "label": "禁用匿名使用统计上报",
+                    "initValue": "true",
+                    "description": "Alloy 默认会上报匿名使用统计，建议保持关闭"
+                  }
+                ]
+              }
+            ]
           },
           "x86": {
             "url": "https://github.com/jianyun8023/fnos-alloy/releases/download/v1.23.0/grafana.alloy_1.23.0_x86.fpk",
             "sha256": "4ba68333b33f4d0764e66c057eff08ed3fb359b2737f3751a38907d251be8d49",
-            "size": 146898085
+            "size": 146898085,
+            "install_wizard": [
+              {
+                "stepTitle": "Loki 服务配置",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "欢迎使用 Grafana Alloy！请配置日志发送目标。"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_loki_url",
+                    "label": "Loki Push URL",
+                    "initValue": "http://localhost:3100/loki/api/v1/push",
+                    "description": "Loki 服务的日志推送端点地址",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入 Loki URL"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "switch",
+                    "field": "wizard_auth_enabled",
+                    "label": "启用认证"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_hostname",
+                    "label": "主机名",
+                    "initValue": "fnos",
+                    "description": "用于标识当前设备",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入主机名"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "switch",
+                    "field": "wizard_disable_reporting",
+                    "label": "禁用匿名使用统计上报",
+                    "initValue": "true",
+                    "description": "Alloy 默认会上报匿名使用统计，建议保持关闭"
+                  }
+                ]
+              }
+            ]
           }
         }
       }
@@ -162,12 +403,172 @@
           "arm": {
             "url": "https://github.com/jianyun8023/fnos-scrutiny-collector/releases/download/v2.5.0/starosdev.scrutiny.collector_2.5.0_arm.fpk",
             "sha256": "8f9410e6189e5d0deccf04e5e1cd16cb4f48ddb7d37a9c1d1175a9b606a13865",
-            "size": 9734662
+            "size": 9734662,
+            "install_wizard": [
+              {
+                "stepTitle": "Scrutiny 服务配置",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "欢迎使用 Scrutiny Collector！本应用定时采集硬盘 S.M.A.R.T 健康数据，发送到 Scrutiny Web 服务。<br><br><b>前置要求：</b>系统需安装 smartmontools（含 smartctl v7+）。<br><b>注意：</b>需要有一个运行中的 Scrutiny Web 服务来接收数据。"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_api_endpoint",
+                    "label": "Scrutiny API 地址",
+                    "initValue": "http://localhost:8080",
+                    "description": "Scrutiny Web 服务的 API 地址",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入 Scrutiny API 地址"
+                      },
+                      {
+                        "pattern": "^https?://",
+                        "message": "地址必须以 http:// 或 https:// 开头"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_host_id",
+                    "label": "Host ID",
+                    "initValue": "fnOS",
+                    "description": "当前设备的标识名，用于在 Scrutiny 面板中区分不同主机",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入 Host ID"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "select",
+                    "field": "wizard_cron_interval",
+                    "label": "采集间隔",
+                    "initValue": "15",
+                    "description": "硬盘 S.M.A.R.T 数据采集频率",
+                    "options": [
+                      {
+                        "label": "每 15 分钟",
+                        "value": "15"
+                      },
+                      {
+                        "label": "每 30 分钟",
+                        "value": "30"
+                      },
+                      {
+                        "label": "每 1 小时",
+                        "value": "60"
+                      },
+                      {
+                        "label": "每 6 小时",
+                        "value": "360"
+                      },
+                      {
+                        "label": "每 12 小时",
+                        "value": "720"
+                      },
+                      {
+                        "label": "每 24 小时",
+                        "value": "1440"
+                      }
+                    ],
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请选择采集间隔"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           "x86": {
             "url": "https://github.com/jianyun8023/fnos-scrutiny-collector/releases/download/v2.5.0/starosdev.scrutiny.collector_2.5.0_x86.fpk",
             "sha256": "705ffc33d490e2d929773025e42cec03e02c0efb4542ef3330abc404e3660cff",
-            "size": 10661368
+            "size": 10661368,
+            "install_wizard": [
+              {
+                "stepTitle": "Scrutiny 服务配置",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "欢迎使用 Scrutiny Collector！本应用定时采集硬盘 S.M.A.R.T 健康数据，发送到 Scrutiny Web 服务。<br><br><b>前置要求：</b>系统需安装 smartmontools（含 smartctl v7+）。<br><b>注意：</b>需要有一个运行中的 Scrutiny Web 服务来接收数据。"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_api_endpoint",
+                    "label": "Scrutiny API 地址",
+                    "initValue": "http://localhost:8080",
+                    "description": "Scrutiny Web 服务的 API 地址",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入 Scrutiny API 地址"
+                      },
+                      {
+                        "pattern": "^https?://",
+                        "message": "地址必须以 http:// 或 https:// 开头"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_host_id",
+                    "label": "Host ID",
+                    "initValue": "fnOS",
+                    "description": "当前设备的标识名，用于在 Scrutiny 面板中区分不同主机",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入 Host ID"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "select",
+                    "field": "wizard_cron_interval",
+                    "label": "采集间隔",
+                    "initValue": "15",
+                    "description": "硬盘 S.M.A.R.T 数据采集频率",
+                    "options": [
+                      {
+                        "label": "每 15 分钟",
+                        "value": "15"
+                      },
+                      {
+                        "label": "每 30 分钟",
+                        "value": "30"
+                      },
+                      {
+                        "label": "每 1 小时",
+                        "value": "60"
+                      },
+                      {
+                        "label": "每 6 小时",
+                        "value": "360"
+                      },
+                      {
+                        "label": "每 12 小时",
+                        "value": "720"
+                      },
+                      {
+                        "label": "每 24 小时",
+                        "value": "1440"
+                      }
+                    ],
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请选择采集间隔"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         }
       }
@@ -194,12 +595,42 @@
           "arm": {
             "url": "https://github.com/zyh-htu/hp-lite-for-fnOS/releases/download/hp-lite-for-fnOS/hp-lite-6.0-arm64.fpk",
             "sha256": "15a3a9cbd5a9ba4a31ec80fe721802ed49757cec8d6f9c50a58a7b8c2024b1c0",
-            "size": 8359051
+            "size": 8359051,
+            "install_wizard": [
+              {
+                "stepTitle": "欢迎使用",
+                "items": [
+                  {
+                    "type": "password",
+                    "field": "code",
+                    "label": "请输入连接码",
+                    "rules": [],
+                    "options": [],
+                    "initValue": ""
+                  }
+                ]
+              }
+            ]
           },
           "x86": {
             "url": "https://github.com/zyh-htu/hp-lite-for-fnOS/releases/download/hp-lite-for-fnOS/hp-lite-6.0-amd64.fpk",
             "sha256": "9caaa186c69b7b341dd17fe275c61e57731ca2612f92a4e1bc82eba79ae5e8f6",
-            "size": 8953603
+            "size": 8953603,
+            "install_wizard": [
+              {
+                "stepTitle": "欢迎使用",
+                "items": [
+                  {
+                    "type": "password",
+                    "field": "code",
+                    "label": "请输入连接码",
+                    "rules": [],
+                    "options": [],
+                    "initValue": ""
+                  }
+                ]
+              }
+            ]
           }
         }
       }
@@ -225,7 +656,8 @@
           "x86": {
             "url": "https://github.com/hugiot/pansou-fpk/releases/download/v2.0.0/pansou.fpk",
             "sha256": "d48627fa17bdbbe3eb7d49e8370cdfbbc8105ca4dd02e44c4482880523b4ff94",
-            "size": 7761923
+            "size": 7761923,
+            "install_wizard": []
           }
         }
       }
@@ -262,12 +694,152 @@
           "arm": {
             "url": "https://github.com/sushazhi/fnos-transmission/releases/download/v4.1.5-1/Transmission-SeedArk-4.1.5-1-arm64.fpk",
             "sha256": "b71e8f2f5896c273930bc1beeab8314188f1ec5fc7c388b1502d0829f2fca65e",
-            "size": 15970629
+            "size": 15970629,
+            "install_wizard": [
+              {
+                "stepTitle": "🚀 公网 IPv6 监听",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "✨ <b>轻量级 BitTorrent 下载工具：</b>支持磁力链接、种子文件、DHT/PEX/LSD；已接入 fnOS 统一网关免密登录，安装后从桌面图标打开即可（装过旧版 transmission 会自动迁移原任务与设置）"
+                  },
+                  {
+                    "type": "tips",
+                    "helpText": "🛡️ <b>默认关闭：</b>按 fnOS 应用商店上架审核要求，默认关闭公网 IPv6 监听，避免 51414/TCP、51414/UDP、6771/UDP 端口直接暴露在公网 IPv6。关闭时 IPv6 仅绑定本机回环地址 ::1 并关闭 LPD，IPv4 下载/做种不受影响"
+                  },
+                  {
+                    "type": "radio",
+                    "field": "wizard_ipv6_public",
+                    "label": "公网 IPv6 监听",
+                    "initValue": "off",
+                    "options": [
+                      {
+                        "label": "关闭（默认，推荐）- 符合商店审核默认安全要求",
+                        "value": "off"
+                      },
+                      {
+                        "label": "开启 - 允许公网 IPv6 监听（PT 等需要 IPv6 公网连接时选择，有安全风险）",
+                        "value": "on"
+                      }
+                    ],
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请选择是否开启公网 IPv6 监听"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tips",
+                    "helpText": "🎯 <b>PT 用户建议开启：</b>PT 站点或种子通常支持 IPv6，开启后可获得 IPv6 入站 Peer 连接，做种与下载连通性更好（IPv6-only 站点必须开启）。默认关闭仅为满足商店审核的默认安全要求，不影响您按需主动开启"
+                  },
+                  {
+                    "type": "tips",
+                    "helpText": "⚠️ <b>安全风险：</b>开启后 Transmission 会在所有 IPv6 网卡上监听 51414/TCP、51414/UDP（Peer 连接 / uTP / DHT）以及 6771/UDP（LPD 本地节点发现），公网 IPv6 可达的主机可直接连接本应用。建议在路由器或防火墙中限制来源地址；安装后可在 应用设置 中随时修改"
+                  }
+                ]
+              },
+              {
+                "stepTitle": "📁 下载保存目录",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "✅ <b>默认目录：</b>应用数据目录下的 downloads 文件夹，启动时自动创建并已授权访问，直接下一步即可"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_save_path",
+                    "label": "下载保存目录",
+                    "initValue": "/vol1/@appshare/transmission/downloads/",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入下载保存目录"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tips",
+                    "helpText": "💡 下载文件将保存到此目录；安装后可在应用页面内使用飞牛文件选择器修改"
+                  }
+                ]
+              }
+            ]
           },
           "x86": {
             "url": "https://github.com/sushazhi/fnos-transmission/releases/download/v4.1.5-1/Transmission-SeedArk-4.1.5-1-amd64.fpk",
             "sha256": "1d18181d82e8a9784f6906283c4681919abc443858120de4a6bfe7bd470f1818",
-            "size": 16781913
+            "size": 16781913,
+            "install_wizard": [
+              {
+                "stepTitle": "🚀 公网 IPv6 监听",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "✨ <b>轻量级 BitTorrent 下载工具：</b>支持磁力链接、种子文件、DHT/PEX/LSD；已接入 fnOS 统一网关免密登录，安装后从桌面图标打开即可（装过旧版 transmission 会自动迁移原任务与设置）"
+                  },
+                  {
+                    "type": "tips",
+                    "helpText": "🛡️ <b>默认关闭：</b>按 fnOS 应用商店上架审核要求，默认关闭公网 IPv6 监听，避免 51414/TCP、51414/UDP、6771/UDP 端口直接暴露在公网 IPv6。关闭时 IPv6 仅绑定本机回环地址 ::1 并关闭 LPD，IPv4 下载/做种不受影响"
+                  },
+                  {
+                    "type": "radio",
+                    "field": "wizard_ipv6_public",
+                    "label": "公网 IPv6 监听",
+                    "initValue": "off",
+                    "options": [
+                      {
+                        "label": "关闭（默认，推荐）- 符合商店审核默认安全要求",
+                        "value": "off"
+                      },
+                      {
+                        "label": "开启 - 允许公网 IPv6 监听（PT 等需要 IPv6 公网连接时选择，有安全风险）",
+                        "value": "on"
+                      }
+                    ],
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请选择是否开启公网 IPv6 监听"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tips",
+                    "helpText": "🎯 <b>PT 用户建议开启：</b>PT 站点或种子通常支持 IPv6，开启后可获得 IPv6 入站 Peer 连接，做种与下载连通性更好（IPv6-only 站点必须开启）。默认关闭仅为满足商店审核的默认安全要求，不影响您按需主动开启"
+                  },
+                  {
+                    "type": "tips",
+                    "helpText": "⚠️ <b>安全风险：</b>开启后 Transmission 会在所有 IPv6 网卡上监听 51414/TCP、51414/UDP（Peer 连接 / uTP / DHT）以及 6771/UDP（LPD 本地节点发现），公网 IPv6 可达的主机可直接连接本应用。建议在路由器或防火墙中限制来源地址；安装后可在 应用设置 中随时修改"
+                  }
+                ]
+              },
+              {
+                "stepTitle": "📁 下载保存目录",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "✅ <b>默认目录：</b>应用数据目录下的 downloads 文件夹，启动时自动创建并已授权访问，直接下一步即可"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_save_path",
+                    "label": "下载保存目录",
+                    "initValue": "/vol1/@appshare/transmission/downloads/",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入下载保存目录"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tips",
+                    "helpText": "💡 下载文件将保存到此目录；安装后可在应用页面内使用飞牛文件选择器修改"
+                  }
+                ]
+              }
+            ]
           }
         }
       }
@@ -294,7 +866,67 @@
           "arm": {
             "url": "https://github.com/xm0625/docker-xunlei-arm-fpk/releases/download/v1.1.9/docker-xunlei-arm-1.1.9-arm.fpk",
             "sha256": "5591cd89eb07b6b640aa535795c6aa676d780c3d70043da9c2511d6980a30a3d",
-            "size": 57335
+            "size": 57335,
+            "install_wizard": [
+              {
+                "stepTitle": "欢迎使用",
+                "items": [
+                  {
+                    "type": "text",
+                    "field": "docker_xl_hostname",
+                    "label": "迅雷远程控制的名称与此相关，当前设备会显示 `群晖-xxxx`",
+                    "rules": [],
+                    "options": [],
+                    "initValue": "fnOS"
+                  },
+                  {
+                    "type": "text",
+                    "field": "docker_xl_dashboard_username",
+                    "label": "网页访问的用户名",
+                    "rules": [],
+                    "options": [],
+                    "initValue": ""
+                  },
+                  {
+                    "type": "password",
+                    "field": "docker_xl_dashboard_password",
+                    "label": "网页访问的密码",
+                    "rules": [],
+                    "options": [],
+                    "initValue": ""
+                  },
+                  {
+                    "type": "tips",
+                    "field": "wizard_default",
+                    "label": "示例项",
+                    "rules": [],
+                    "options": [],
+                    "helpText": "下载目录默认为:\"文件管理\"->\"应用文件\"->\"docker-xunlei-arm\"->\"TDDownload\""
+                  }
+                ]
+              },
+              {
+                "stepTitle": "高级设置",
+                "items": [
+                  {
+                    "type": "tips",
+                    "field": "docker_xl_dashboard_port",
+                    "label": "设备绑定-服务端口号",
+                    "rules": [],
+                    "options": [],
+                    "helpText": "【如果没有端口冲突就不要修改，直接下一步】"
+                  },
+                  {
+                    "type": "text",
+                    "field": "docker_xl_dashboard_port",
+                    "label": "服务端口号",
+                    "rules": [],
+                    "options": [],
+                    "initValue": "2345"
+                  }
+                ]
+              }
+            ]
           }
         }
       }
@@ -321,7 +953,8 @@
           "x86": {
             "url": "https://github.com/wangZeKaihhhh/f2_web_app/releases/download/v0.2.7/App.Native.f2.fpk",
             "sha256": "2fcb10b61595b0e202e3f7506f82162de18b4d82628c20c4dd21d3eaa02abd8d",
-            "size": 66013156
+            "size": 66013156,
+            "install_wizard": []
           }
         }
       }
@@ -358,12 +991,14 @@
           "arm": {
             "url": "https://github.com/IamAyang233/fnos-openvpn-client/releases/download/v0.1.10/openvpn-client_0.1.10_arm.fpk",
             "sha256": "ec790f2c04a8d763ba72982a4ad44c0664d89c25fd2281f7dd5874d6e3fadbe8",
-            "size": 10745999
+            "size": 10745999,
+            "install_wizard": []
           },
           "x86": {
             "url": "https://github.com/IamAyang233/fnos-openvpn-client/releases/download/v0.1.10/openvpn-client_0.1.10_x86.fpk",
             "sha256": "90b7c86d70335d89d577d900cbff156d41acc0fee88a22188bbe1a010c3b30c2",
-            "size": 19453879
+            "size": 19453879,
+            "install_wizard": []
           }
         }
       }
@@ -391,12 +1026,58 @@
           "arm": {
             "url": "https://github.com/ybd156/Fnos-Zerotier/releases/download/v2.1.1/ztmesh-all.fpk",
             "sha256": "f7b3061c3fe80af3b06b0c29cd29e4e18dafca93b275b3cd7f86c679b4ac1194",
-            "size": 14888573
+            "size": 14888573,
+            "install_wizard": [
+              {
+                "stepTitle": "ZeroTier异地组网-虚拟局域网 安装",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "安装完成后 ZeroTier 服务会自动启动，并从飞牛应用中心打开管理界面。你可以现在就填写要加入的虚拟网络 ID（16 位十六进制），也可以稍后在应用界面中添加；网络 ID 可在 ZeroTier 官网 my.zerotier.com 的 Network 页面找到。"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_network_id",
+                    "label": "要加入的网络 ID（可留空）",
+                    "initValue": "",
+                    "rules": [
+                      {
+                        "pattern": "^([0-9a-fA-F]{16})?$",
+                        "message": "网络 ID 必须是 16 位十六进制字符，或者留空"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           "x86": {
             "url": "https://github.com/ybd156/Fnos-Zerotier/releases/download/v2.1.1/ztmesh-all.fpk",
             "sha256": "f7b3061c3fe80af3b06b0c29cd29e4e18dafca93b275b3cd7f86c679b4ac1194",
-            "size": 14888573
+            "size": 14888573,
+            "install_wizard": [
+              {
+                "stepTitle": "ZeroTier异地组网-虚拟局域网 安装",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "安装完成后 ZeroTier 服务会自动启动，并从飞牛应用中心打开管理界面。你可以现在就填写要加入的虚拟网络 ID（16 位十六进制），也可以稍后在应用界面中添加；网络 ID 可在 ZeroTier 官网 my.zerotier.com 的 Network 页面找到。"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_network_id",
+                    "label": "要加入的网络 ID（可留空）",
+                    "initValue": "",
+                    "rules": [
+                      {
+                        "pattern": "^([0-9a-fA-F]{16})?$",
+                        "message": "网络 ID 必须是 16 位十六进制字符，或者留空"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         }
       }
@@ -424,12 +1105,278 @@
           "arm": {
             "url": "https://github.com/huiikeung/fnsoar/releases/download/v1.1.0/fnSoar1.1.0-arm64.fpk",
             "sha256": "d1d9bb811b240ae349acd7b77e96eca4358caa055990f76c321b0baabe941453",
-            "size": 38654779
+            "size": 38654779,
+            "install_wizard": [
+              {
+                "stepTitle": "欢迎安装 fnSoar",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "fnSoar 是一个基于 Mihomo(Clash Meta)内核的代理工具，内置Mihomo引擎+metacubexd/zashboard 双管理面板，支持TUN 模式、规则引擎、DNS分流等功能。安装完成后，通过 http://&lt;NAS IP&gt;:9098访问Zashboard(默认板)或 http://&lt;NAS IP&gt;:9097访问MetaCubeX。"
+                  }
+                ]
+              },
+              {
+                "stepTitle": "端口配置",
+                "items": [
+                  {
+                    "type": "text",
+                    "field": "mixed_port",
+                    "label": "混合端口 (Mixed Port)",
+                    "initValue": "7890",
+                    "placeholder": "默认 7890，留空使用默认值",
+                    "rules": [
+                      {
+                        "pattern": "^$|^(1[0-9]{4}|[1-9][0-9]{0,3}|[1-5][0-9]{0,4})$",
+                        "message": "请输入 1-65535 之间的数字或留空"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "field": "external_port",
+                    "label": "控制面板端口 (External Controller)",
+                    "initValue": "9090",
+                    "placeholder": "默认 9090，留空使用默认值",
+                    "rules": [
+                      {
+                        "pattern": "^$|^(1[0-9]{4}|[1-9][0-9]{0,3}|[1-5][0-9]{0,4})$",
+                        "message": "请输入 1-65535 之间的数字或留空"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "field": "zashboard_port",
+                    "label": "Zashboard 面板端口",
+                    "initValue": "9098",
+                    "placeholder": "默认 9098，留空使用默认值",
+                    "rules": [
+                      {
+                        "pattern": "^$|^(1[0-9]{4}|[1-9][0-9]{0,3}|[1-5][0-9]{0,4})$",
+                        "message": "请输入 1-65535 之间的数字或留空"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "field": "metacubexd_port",
+                    "label": "MetaCubeX 面板端口",
+                    "initValue": "9097",
+                    "placeholder": "默认 9097，留空使用默认值",
+                    "rules": [
+                      {
+                        "pattern": "^$|^(1[0-9]{4}|[1-9][0-9]{0,3}|[1-5][0-9]{0,4})$",
+                        "message": "请输入 1-65535 之间的数字或留空"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "stepTitle": "代理订阅",
+                "items": [
+                  {
+                    "type": "text",
+                    "field": "sub_link",
+                    "label": "代理订阅链接 (Clash Meta 格式)",
+                    "initValue": "",
+                    "placeholder": "例如：https://example.com/sub?token=xxx&clash",
+                    "rules": [
+                      {
+                        "pattern": "^$|https://.+",
+                        "message": "请输入有效的 https 链接或留空"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "field": "sub_interval",
+                    "label": "订阅更新间隔 (秒)",
+                    "initValue": "86400",
+                    "placeholder": "默认 86400 (24小时)",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入更新间隔"
+                      },
+                      {
+                        "pattern": "^[0-9]+$",
+                        "message": "请输入数字"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "stepTitle": "DNS 配置",
+                "items": [
+                  {
+                    "type": "switch",
+                    "field": "dns_enable",
+                    "label": "启用 DNS 服务",
+                    "initValue": "true"
+                  },
+                  {
+                    "type": "switch",
+                    "field": "fakeip_enable",
+                    "label": "启用 Fake-IP 模式",
+                    "initValue": "true"
+                  },
+                  {
+                    "type": "text",
+                    "field": "dns_server",
+                    "label": "DNS 服务器 (IPv4, 换行分隔)",
+                    "initValue": "",
+                    "placeholder": "输入 DNS 服务器地址，每行一个"
+                  },
+                  {
+                    "type": "switch",
+                    "field": "tun_enable",
+                    "label": "启用 TUN 模式",
+                    "initValue": "false"
+                  }
+                ]
+              }
+            ]
           },
           "x86": {
             "url": "https://github.com/huiikeung/fnsoar/releases/download/v1.1.0/fnSoar1.1.0-amd64.fpk",
             "sha256": "b8e674887cb2ea1b113982ff971173525e7e0a8d9f7050b14f6d56891106e49a",
-            "size": 40567387
+            "size": 40567387,
+            "install_wizard": [
+              {
+                "stepTitle": "欢迎安装 fnSoar",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "fnSoar 是一个基于 Mihomo(Clash Meta)内核的代理工具，内置Mihomo引擎+metacubexd/zashboard 双管理面板，支持TUN 模式、规则引擎、DNS分流等功能。安装完成后，通过 http://&lt;NAS IP&gt;:9098访问Zashboard(默认板)或 http://&lt;NAS IP&gt;:9097访问MetaCubeX。"
+                  }
+                ]
+              },
+              {
+                "stepTitle": "端口配置",
+                "items": [
+                  {
+                    "type": "text",
+                    "field": "mixed_port",
+                    "label": "混合端口 (Mixed Port)",
+                    "initValue": "7890",
+                    "placeholder": "默认 7890，留空使用默认值",
+                    "rules": [
+                      {
+                        "pattern": "^$|^(1[0-9]{4}|[1-9][0-9]{0,3}|[1-5][0-9]{0,4})$",
+                        "message": "请输入 1-65535 之间的数字或留空"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "field": "external_port",
+                    "label": "控制面板端口 (External Controller)",
+                    "initValue": "9090",
+                    "placeholder": "默认 9090，留空使用默认值",
+                    "rules": [
+                      {
+                        "pattern": "^$|^(1[0-9]{4}|[1-9][0-9]{0,3}|[1-5][0-9]{0,4})$",
+                        "message": "请输入 1-65535 之间的数字或留空"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "field": "zashboard_port",
+                    "label": "Zashboard 面板端口",
+                    "initValue": "9098",
+                    "placeholder": "默认 9098，留空使用默认值",
+                    "rules": [
+                      {
+                        "pattern": "^$|^(1[0-9]{4}|[1-9][0-9]{0,3}|[1-5][0-9]{0,4})$",
+                        "message": "请输入 1-65535 之间的数字或留空"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "field": "metacubexd_port",
+                    "label": "MetaCubeX 面板端口",
+                    "initValue": "9097",
+                    "placeholder": "默认 9097，留空使用默认值",
+                    "rules": [
+                      {
+                        "pattern": "^$|^(1[0-9]{4}|[1-9][0-9]{0,3}|[1-5][0-9]{0,4})$",
+                        "message": "请输入 1-65535 之间的数字或留空"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "stepTitle": "代理订阅",
+                "items": [
+                  {
+                    "type": "text",
+                    "field": "sub_link",
+                    "label": "代理订阅链接 (Clash Meta 格式)",
+                    "initValue": "",
+                    "placeholder": "例如：https://example.com/sub?token=xxx&clash",
+                    "rules": [
+                      {
+                        "pattern": "^$|https://.+",
+                        "message": "请输入有效的 https 链接或留空"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "field": "sub_interval",
+                    "label": "订阅更新间隔 (秒)",
+                    "initValue": "86400",
+                    "placeholder": "默认 86400 (24小时)",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入更新间隔"
+                      },
+                      {
+                        "pattern": "^[0-9]+$",
+                        "message": "请输入数字"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "stepTitle": "DNS 配置",
+                "items": [
+                  {
+                    "type": "switch",
+                    "field": "dns_enable",
+                    "label": "启用 DNS 服务",
+                    "initValue": "true"
+                  },
+                  {
+                    "type": "switch",
+                    "field": "fakeip_enable",
+                    "label": "启用 Fake-IP 模式",
+                    "initValue": "true"
+                  },
+                  {
+                    "type": "text",
+                    "field": "dns_server",
+                    "label": "DNS 服务器 (IPv4, 换行分隔)",
+                    "initValue": "",
+                    "placeholder": "输入 DNS 服务器地址，每行一个"
+                  },
+                  {
+                    "type": "switch",
+                    "field": "tun_enable",
+                    "label": "启用 TUN 模式",
+                    "initValue": "false"
+                  }
+                ]
+              }
+            ]
           }
         }
       }
@@ -456,12 +1403,96 @@
           "arm": {
             "url": "https://github.com/HANSHOJIN/FN-OPENCODE/releases/download/v2.6.7-1/OpenCode-fnOS-2.6.7-1-arm64.fpk",
             "sha256": "a307595897eacec3947a03598701ddda9ead753a022a740b5f0d84e9badaf7d7",
-            "size": 140569817
+            "size": 140569817,
+            "install_wizard": [
+              {
+                "items": [
+                  {
+                    "rules": [
+                      {
+                        "message": "请输入端口",
+                        "required": true
+                      },
+                      {
+                        "message": "端口为 1024–65535",
+                        "pattern": "^[0-9]{4,5}$"
+                      }
+                    ],
+                    "label": "服务端口",
+                    "initValue": "4096",
+                    "field": "wizard_port",
+                    "type": "text"
+                  },
+                  {
+                    "rules": [
+                      {
+                        "message": "请设置 Web 密码",
+                        "required": true
+                      },
+                      {
+                        "message": "至少 12 个字符",
+                        "min": 12
+                      }
+                    ],
+                    "label": "Web 密码（至少 12 个字符）",
+                    "field": "wizard_password",
+                    "type": "password"
+                  },
+                  {
+                    "helpText": "项目共享目录：OpenCode/projects。模型与 API Key 在 OpenCode 界面内配置。此 Web 账号可访问应用的全部会话与项目；请仅分享给可信用户。",
+                    "type": "tips"
+                  }
+                ],
+                "stepTitle": "OpenCode 服务设置"
+              }
+            ]
           },
           "x86": {
             "url": "https://github.com/HANSHOJIN/FN-OPENCODE/releases/download/v2.6.7-1/OpenCode-fnOS-2.6.7-1-x86_64.fpk",
             "sha256": "d46a55f49f546853ad9970e4cbf02cc54706c85258de6f02971077ecd28d72e9",
-            "size": 142637048
+            "size": 142637048,
+            "install_wizard": [
+              {
+                "items": [
+                  {
+                    "rules": [
+                      {
+                        "message": "请输入端口",
+                        "required": true
+                      },
+                      {
+                        "message": "端口为 1024–65535",
+                        "pattern": "^[0-9]{4,5}$"
+                      }
+                    ],
+                    "label": "服务端口",
+                    "initValue": "4096",
+                    "field": "wizard_port",
+                    "type": "text"
+                  },
+                  {
+                    "rules": [
+                      {
+                        "message": "请设置 Web 密码",
+                        "required": true
+                      },
+                      {
+                        "message": "至少 12 个字符",
+                        "min": 12
+                      }
+                    ],
+                    "label": "Web 密码（至少 12 个字符）",
+                    "field": "wizard_password",
+                    "type": "password"
+                  },
+                  {
+                    "helpText": "项目共享目录：OpenCode/projects。模型与 API Key 在 OpenCode 界面内配置。此 Web 账号可访问应用的全部会话与项目；请仅分享给可信用户。",
+                    "type": "tips"
+                  }
+                ],
+                "stepTitle": "OpenCode 服务设置"
+              }
+            ]
           }
         }
       }
@@ -488,12 +1519,14 @@
           "arm": {
             "url": "https://github.com/chenpingonline/quark-for-fnos/releases/download/v0.1.24/QuarkDrive_0.1.24_arm64.fpk",
             "sha256": "427267b7fb3a25180b87a6f95ff700127f68b2cb9b665b459a78e4a82306e906",
-            "size": 5998854
+            "size": 5998854,
+            "install_wizard": []
           },
           "x86": {
             "url": "https://github.com/chenpingonline/quark-for-fnos/releases/download/v0.1.24/QuarkDrive_0.1.24_x86_64.fpk",
             "sha256": "a4fd3809ec134b890c1c610e6441db1b0a276642ea8686d056d1b2d0cf24b4b8",
-            "size": 6581509
+            "size": 6581509,
+            "install_wizard": []
           }
         }
       }
@@ -521,12 +1554,306 @@
           "arm": {
             "url": "https://github.com/a10463981/rustfs-fnos/releases/download/v1.0.4-4/rustfs-fnos-1.0.4-4-all.fpk",
             "sha256": "c766ff9dd2144fae94bf1c9f10dc8150bf6c5f6ed84d4525e8a770f151facada",
-            "size": 98684
+            "size": 98684,
+            "install_wizard": [
+              {
+                "stepTitle": "管理员账号密码",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "下面两个就是你以后登录 RustFS 用的账号与密码（Access Key / Secret Key）：网页控制台用它登录，S3 客户端（备份软件、媒体库等）也用它连接。请现在就填一个自己记得住的，并抄到密码管理器里。忘记密码不要紧——以后可以在「应用中心 → RustFS → 设置」里直接改。"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_access_key",
+                    "label": "管理员账号（Access Key）",
+                    "initValue": "admin",
+                    "rules": [
+                      {
+                        "pattern": "^$|^[A-Za-z0-9._-]{3,32}$",
+                        "message": "只能包含字母、数字、点、下划线、连字符；3–32 个字符；不能包含斜杠 /。例如 admin 或 backup-admin"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "password",
+                    "field": "wizard_secret_key",
+                    "label": "管理员密码（Secret Key）",
+                    "initValue": "",
+                    "rules": [
+                      {
+                        "pattern": "^$|^[A-Za-z0-9._~!@#$%^&*()+=-]{8,64}$",
+                        "message": "至少 8 个字符（建议 12 位以上），可使用字母、数字与常见符号，不能有空格与斜杠。请不要用你的飞牛登录密码。"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tips",
+                    "helpText": "提示：账号和密码都要填或都留空。留空时安装程序会自动生成一组随机凭据，并把「账号 + 密码」显示在安装结果的日志里（只显示这一次）。为免找起来麻烦，建议直接在这里填好。"
+                  }
+                ]
+              },
+              {
+                "stepTitle": "数据存放位置",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "数据默认存放在应用自己的数据目录里，安装时不需要选。装好后如果你想放到自己的存储空间，可在「应用中心 → 本应用 → 设置」里改——那里会写清两步怎么做（先授权目录，再改路径）。"
+                  }
+                ]
+              },
+              {
+                "stepTitle": "端口与运行参数",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "下面两个端口都可以改：S3 API 端口是其它应用 / S3 客户端连接的端口；Web 控制台端口是浏览器打开管理界面的端口。改完请记下来——接 S3 的软件要照着填。两个端口不能相同，也不能被别的程序占用。"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_api_port",
+                    "label": "S3 API 端口（宿主侧，其它应用/S3 客户端连这个）",
+                    "initValue": "9200",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请填写 S3 API 端口"
+                      },
+                      {
+                        "pattern": "^(1[0-9]{3}|[2-9][0-9]{3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$",
+                        "message": "端口需为 1000–65535 之间的整数；被占用时安装会失败并提示占用进程"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_console_port",
+                    "label": "Web 控制台端口（宿主侧）",
+                    "initValue": "9201",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请填写控制台端口"
+                      },
+                      {
+                        "pattern": "^(1[0-9]{3}|[2-9][0-9]{3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$",
+                        "message": "端口需为 1000–65535 之间的整数"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "select",
+                    "field": "wizard_log_level",
+                    "label": "日志级别",
+                    "initValue": "error",
+                    "options": [
+                      {
+                        "label": "error（推荐，最省空间）",
+                        "value": "error"
+                      },
+                      {
+                        "label": "warn",
+                        "value": "warn"
+                      },
+                      {
+                        "label": "info",
+                        "value": "info"
+                      },
+                      {
+                        "label": "debug",
+                        "value": "debug"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "switch",
+                    "field": "wizard_console_enable",
+                    "label": "启用 Web 控制台",
+                    "initValue": "true"
+                  },
+                  {
+                    "type": "tips",
+                    "helpText": "「允许访问的来源」是给「窗口内打开」用的：在 fnOS 窗口里登录时，浏览器会从你访问 NAS 的地址（例如 http://192.168.1.10:5666）直接向 S3 API 端口发请求，S3 侧必须允许这个来源，否则登录会失败。**留空 = 允许所有来源**（最省事，安全性略低）；想更严格就填你实际的访问地址。"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_cors_origins",
+                    "label": "允许访问的来源（留空 = 允许所有，更宽松）",
+                    "initValue": "",
+                    "rules": [
+                      {
+                        "pattern": "^$|^\\*$|^https?://[A-Za-z0-9.-]+(:[0-9]+)?(,[ \\t]*https?://[A-Za-z0-9.-]+(:[0-9]+)?)*$",
+                        "message": "填你平时访问这台 NAS 的地址，例如 http://192.168.1.10:5666；多个用逗号分隔。留空表示允许所有来源。"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_data_subdir",
+                    "label": "数据子目录名（高级，通常不用改）",
+                    "initValue": "data",
+                    "rules": [
+                      {
+                        "pattern": "^$|^[a-z0-9][a-z0-9_-]{0,31}$",
+                        "message": "只允许小写字母、数字、下划线与连字符，长度 1–32，且以字母或数字开头"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           "x86": {
             "url": "https://github.com/a10463981/rustfs-fnos/releases/download/v1.0.4-4/rustfs-fnos-1.0.4-4-all.fpk",
             "sha256": "c766ff9dd2144fae94bf1c9f10dc8150bf6c5f6ed84d4525e8a770f151facada",
-            "size": 98684
+            "size": 98684,
+            "install_wizard": [
+              {
+                "stepTitle": "管理员账号密码",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "下面两个就是你以后登录 RustFS 用的账号与密码（Access Key / Secret Key）：网页控制台用它登录，S3 客户端（备份软件、媒体库等）也用它连接。请现在就填一个自己记得住的，并抄到密码管理器里。忘记密码不要紧——以后可以在「应用中心 → RustFS → 设置」里直接改。"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_access_key",
+                    "label": "管理员账号（Access Key）",
+                    "initValue": "admin",
+                    "rules": [
+                      {
+                        "pattern": "^$|^[A-Za-z0-9._-]{3,32}$",
+                        "message": "只能包含字母、数字、点、下划线、连字符；3–32 个字符；不能包含斜杠 /。例如 admin 或 backup-admin"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "password",
+                    "field": "wizard_secret_key",
+                    "label": "管理员密码（Secret Key）",
+                    "initValue": "",
+                    "rules": [
+                      {
+                        "pattern": "^$|^[A-Za-z0-9._~!@#$%^&*()+=-]{8,64}$",
+                        "message": "至少 8 个字符（建议 12 位以上），可使用字母、数字与常见符号，不能有空格与斜杠。请不要用你的飞牛登录密码。"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tips",
+                    "helpText": "提示：账号和密码都要填或都留空。留空时安装程序会自动生成一组随机凭据，并把「账号 + 密码」显示在安装结果的日志里（只显示这一次）。为免找起来麻烦，建议直接在这里填好。"
+                  }
+                ]
+              },
+              {
+                "stepTitle": "数据存放位置",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "数据默认存放在应用自己的数据目录里，安装时不需要选。装好后如果你想放到自己的存储空间，可在「应用中心 → 本应用 → 设置」里改——那里会写清两步怎么做（先授权目录，再改路径）。"
+                  }
+                ]
+              },
+              {
+                "stepTitle": "端口与运行参数",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "下面两个端口都可以改：S3 API 端口是其它应用 / S3 客户端连接的端口；Web 控制台端口是浏览器打开管理界面的端口。改完请记下来——接 S3 的软件要照着填。两个端口不能相同，也不能被别的程序占用。"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_api_port",
+                    "label": "S3 API 端口（宿主侧，其它应用/S3 客户端连这个）",
+                    "initValue": "9200",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请填写 S3 API 端口"
+                      },
+                      {
+                        "pattern": "^(1[0-9]{3}|[2-9][0-9]{3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$",
+                        "message": "端口需为 1000–65535 之间的整数；被占用时安装会失败并提示占用进程"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_console_port",
+                    "label": "Web 控制台端口（宿主侧）",
+                    "initValue": "9201",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请填写控制台端口"
+                      },
+                      {
+                        "pattern": "^(1[0-9]{3}|[2-9][0-9]{3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$",
+                        "message": "端口需为 1000–65535 之间的整数"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "select",
+                    "field": "wizard_log_level",
+                    "label": "日志级别",
+                    "initValue": "error",
+                    "options": [
+                      {
+                        "label": "error（推荐，最省空间）",
+                        "value": "error"
+                      },
+                      {
+                        "label": "warn",
+                        "value": "warn"
+                      },
+                      {
+                        "label": "info",
+                        "value": "info"
+                      },
+                      {
+                        "label": "debug",
+                        "value": "debug"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "switch",
+                    "field": "wizard_console_enable",
+                    "label": "启用 Web 控制台",
+                    "initValue": "true"
+                  },
+                  {
+                    "type": "tips",
+                    "helpText": "「允许访问的来源」是给「窗口内打开」用的：在 fnOS 窗口里登录时，浏览器会从你访问 NAS 的地址（例如 http://192.168.1.10:5666）直接向 S3 API 端口发请求，S3 侧必须允许这个来源，否则登录会失败。**留空 = 允许所有来源**（最省事，安全性略低）；想更严格就填你实际的访问地址。"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_cors_origins",
+                    "label": "允许访问的来源（留空 = 允许所有，更宽松）",
+                    "initValue": "",
+                    "rules": [
+                      {
+                        "pattern": "^$|^\\*$|^https?://[A-Za-z0-9.-]+(:[0-9]+)?(,[ \\t]*https?://[A-Za-z0-9.-]+(:[0-9]+)?)*$",
+                        "message": "填你平时访问这台 NAS 的地址，例如 http://192.168.1.10:5666；多个用逗号分隔。留空表示允许所有来源。"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_data_subdir",
+                    "label": "数据子目录名（高级，通常不用改）",
+                    "initValue": "data",
+                    "rules": [
+                      {
+                        "pattern": "^$|^[a-z0-9][a-z0-9_-]{0,31}$",
+                        "message": "只允许小写字母、数字、下划线与连字符，长度 1–32，且以字母或数字开头"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         }
       }
@@ -554,12 +1881,58 @@
           "arm": {
             "url": "https://github.com/mwh1987/fnos-teleagent/releases/download/v3.4.0/teleagent.fpk",
             "sha256": "a314c79592beb60e7dc591e8d358ac7246647a0e6a9f3108fd73a1a69a447fa0",
-            "size": 114594
+            "size": 114594,
+            "install_wizard": [
+              {
+                "stepTitle": "Web 访问端口设置",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "默认 Web 端口为 5800。如与其他应用冲突，可修改为您所需的空闲端口。"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_port",
+                    "label": "Web 端口",
+                    "initValue": "5800",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入端口号（推荐 5800）"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           "x86": {
             "url": "https://github.com/mwh1987/fnos-teleagent/releases/download/v3.4.0/teleagent.fpk",
             "sha256": "a314c79592beb60e7dc591e8d358ac7246647a0e6a9f3108fd73a1a69a447fa0",
-            "size": 114594
+            "size": 114594,
+            "install_wizard": [
+              {
+                "stepTitle": "Web 访问端口设置",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "默认 Web 端口为 5800。如与其他应用冲突，可修改为您所需的空闲端口。"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_port",
+                    "label": "Web 端口",
+                    "initValue": "5800",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入端口号（推荐 5800）"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         }
       }
@@ -587,12 +1960,14 @@
           "arm": {
             "url": "https://github.com/wangwanjie/gately/releases/download/v0.8.3/gately_0.8.3_fnos_arm.fpk",
             "sha256": "f85436a6e88a09c827a3bbe8117eaf0f981d27083ce8e4fad046f4b1a3d47034",
-            "size": 19515898
+            "size": 19515898,
+            "install_wizard": []
           },
           "x86": {
             "url": "https://github.com/wangwanjie/gately/releases/download/v0.8.3/gately_0.8.3_fnos_x86.fpk",
             "sha256": "cd4040e9a17690366d3a64f611a21ba2a5ab0aeb1f2364d8e36dbbbd929616b6",
-            "size": 20921354
+            "size": 20921354,
+            "install_wizard": []
           }
         }
       }
@@ -619,12 +1994,14 @@
           "arm": {
             "url": "https://github.com/charce526/fnos-docker-launchpad/releases/download/v1.0.0/fnos-docker-launchpad-1.0.0-arm.fpk",
             "sha256": "e7cfa8bd097ee23f25b0bae02d3772fc7e701c4f36e68fcc09624540bd2eab32",
-            "size": 7633793
+            "size": 7633793,
+            "install_wizard": []
           },
           "x86": {
             "url": "https://github.com/charce526/fnos-docker-launchpad/releases/download/v1.0.0/fnos-docker-launchpad-1.0.0-x86.fpk",
             "sha256": "3573830c7c18e4ef1460798fa3e768a7842a1a94d53723add0d98823399c35cb",
-            "size": 8009003
+            "size": 8009003,
+            "install_wizard": []
           }
         }
       }
@@ -651,12 +2028,14 @@
           "arm": {
             "url": "https://github.com/wabisabi525/FnSmartZIP/releases/download/v2.1.1/FnSmartZIP_2.1.1_arm64.fpk",
             "sha256": "836babcf90b246f542424491b5f3fa16f2ffee9e6867a7d920c2d35920b514f6",
-            "size": 2189433
+            "size": 2189433,
+            "install_wizard": []
           },
           "x86": {
             "url": "https://github.com/wabisabi525/FnSmartZIP/releases/download/v2.1.1/FnSmartZIP_2.1.1_x86_64.fpk",
             "sha256": "5bb19d9211bb9866276e22ef44f0f68d6ba5eccb005bad5af74f7dbeb0f4a46a",
-            "size": 2356146
+            "size": 2356146,
+            "install_wizard": []
           }
         }
       }
@@ -684,12 +2063,14 @@
           "arm": {
             "url": "https://github.com/HWYWL/fn-openwrt-manager/releases/download/v1.3.1/fn-openwrt-manager.fpk",
             "sha256": "a285d12d36314457cb7e43a42d33b3fc367b19c94ec93d4f3d3cc9e49ec3b3c4",
-            "size": 386016
+            "size": 386016,
+            "install_wizard": []
           },
           "x86": {
             "url": "https://github.com/HWYWL/fn-openwrt-manager/releases/download/v1.3.1/fn-openwrt-manager.fpk",
             "sha256": "a285d12d36314457cb7e43a42d33b3fc367b19c94ec93d4f3d3cc9e49ec3b3c4",
-            "size": 386016
+            "size": 386016,
+            "install_wizard": []
           }
         }
       }
@@ -716,12 +2097,14 @@
           "arm": {
             "url": "https://github.com/HWYWL/Storage-Health/releases/download/v1.0.4/Storage-Health-1.0.4.fpk",
             "sha256": "d096f8594dc2a5a4dd07c45b7ba2db673ad1c30203ade427a921e18ac279f0b2",
-            "size": 203776
+            "size": 203776,
+            "install_wizard": []
           },
           "x86": {
             "url": "https://github.com/HWYWL/Storage-Health/releases/download/v1.0.4/Storage-Health-1.0.4.fpk",
             "sha256": "d096f8594dc2a5a4dd07c45b7ba2db673ad1c30203ade427a921e18ac279f0b2",
-            "size": 203776
+            "size": 203776,
+            "install_wizard": []
           }
         }
       }
@@ -749,12 +2132,14 @@
           "arm": {
             "url": "https://github.com/HWYWL/Open-Games/releases/download/v1.4.4/Open-Games.fpk",
             "sha256": "be6d1e55aac240360af1fda1b89a38aafac46e1f2434e3348a4a90f2bb8eeaa1",
-            "size": 6007678
+            "size": 6007678,
+            "install_wizard": []
           },
           "x86": {
             "url": "https://github.com/HWYWL/Open-Games/releases/download/v1.4.4/Open-Games.fpk",
             "sha256": "be6d1e55aac240360af1fda1b89a38aafac46e1f2434e3348a4a90f2bb8eeaa1",
-            "size": 6007678
+            "size": 6007678,
+            "install_wizard": []
           }
         }
       }
@@ -791,12 +2176,14 @@
           "arm": {
             "url": "https://github.com/haierkeys/fast-note-sync-service/releases/download/3.7.2/fast-note-sync-service-3.7.2-fnOS-arm.fpk",
             "sha256": "224160c8b582006376c0f271ab4ed03631d73dab9ab3af81e9e9426a8376f191",
-            "size": 63258355
+            "size": 63258355,
+            "install_wizard": []
           },
           "x86": {
             "url": "https://github.com/haierkeys/fast-note-sync-service/releases/download/3.7.2/fast-note-sync-service-3.7.2-fnOS-x86.fpk",
             "sha256": "8b8c73cada1c449c0ff6527ded376b5bd8bb9fbe32b25dbe506e2cc19b8d18bb",
-            "size": 65794461
+            "size": 65794461,
+            "install_wizard": []
           }
         }
       }
@@ -824,12 +2211,14 @@
           "arm": {
             "url": "https://github.com/Mi-Bee-Studio/MiBeeNvr/releases/download/v0.17.1/mibee-nvr-native_0.17.1_aarch64.fpk",
             "sha256": "64f292bc29bc857ebdd3a269cdfd13c29441ae4c6b36f70dbca189beb3305661",
-            "size": 18996356
+            "size": 18996356,
+            "install_wizard": []
           },
           "x86": {
             "url": "https://github.com/Mi-Bee-Studio/MiBeeNvr/releases/download/v0.17.1/mibee-nvr-native_0.17.1_x86.fpk",
             "sha256": "40fc1e78cb27ab25c492d9112dfb683414dfc9f253bc12a291ff0da16292d87f",
-            "size": 20748276
+            "size": 20748276,
+            "install_wizard": []
           }
         }
       }
@@ -857,12 +2246,94 @@
           "arm": {
             "url": "https://github.com/zmide/Terma/releases/download/v1.8.8/Terma-1.8.8-fnos-arm64.fpk",
             "sha256": "e5d6930ad321003de18deee57e4208e842757507fb8101a842ff8c4f3b4f4b8f",
-            "size": 50496786
+            "size": 50496786,
+            "install_wizard": [
+              {
+                "stepTitle": "Terma",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "Terma runs on port 8088 as a dedicated application user. Set a Web password before the first start. Desktop-only features and scheduled SFTP sync are unavailable. / Terma 使用 8088 端口和专用应用用户。请设置首次 Web 登录密码；桌面专属功能与定时同步暂不可用。"
+                  },
+                  {
+                    "type": "password",
+                    "field": "wizard_web_password",
+                    "label": "Web password / Web 登录密码",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "Please enter a Web password / 请设置 Web 登录密码"
+                      },
+                      {
+                        "min": 12,
+                        "message": "Use at least 12 characters / 至少使用 12 个字符"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "password",
+                    "field": "wizard_web_password_confirm",
+                    "label": "Confirm Web password / 确认 Web 登录密码",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "Confirm your Web password / 请再次输入 Web 登录密码"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tips",
+                    "helpText": "This is a separate Terma password; no username is required. Reinstalling with retained data uses the password entered here; upgrades keep the current password. After installation, use Application Center → Terma → Application Settings to reset it or change listen addresses and allowed domains. / 这是 Terma 独立的密码，无需用户名。保留数据重装时使用本次填写的密码，正常升级保留原密码。安装后可在“应用中心 → Terma → 应用设置”中重置密码、调整监听地址和允许的访问域名。"
+                  }
+                ]
+              }
+            ]
           },
           "x86": {
             "url": "https://github.com/zmide/Terma/releases/download/v1.8.8/Terma-1.8.8-fnos-x64.fpk",
             "sha256": "9b25d0b56a7d86f38d4166da0544ae2fb27d65bbadabe5696e6f6a00ff68b878",
-            "size": 50532755
+            "size": 50532755,
+            "install_wizard": [
+              {
+                "stepTitle": "Terma",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "Terma runs on port 8088 as a dedicated application user. Set a Web password before the first start. Desktop-only features and scheduled SFTP sync are unavailable. / Terma 使用 8088 端口和专用应用用户。请设置首次 Web 登录密码；桌面专属功能与定时同步暂不可用。"
+                  },
+                  {
+                    "type": "password",
+                    "field": "wizard_web_password",
+                    "label": "Web password / Web 登录密码",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "Please enter a Web password / 请设置 Web 登录密码"
+                      },
+                      {
+                        "min": 12,
+                        "message": "Use at least 12 characters / 至少使用 12 个字符"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "password",
+                    "field": "wizard_web_password_confirm",
+                    "label": "Confirm Web password / 确认 Web 登录密码",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "Confirm your Web password / 请再次输入 Web 登录密码"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tips",
+                    "helpText": "This is a separate Terma password; no username is required. Reinstalling with retained data uses the password entered here; upgrades keep the current password. After installation, use Application Center → Terma → Application Settings to reset it or change listen addresses and allowed domains. / 这是 Terma 独立的密码，无需用户名。保留数据重装时使用本次填写的密码，正常升级保留原密码。安装后可在“应用中心 → Terma → 应用设置”中重置密码、调整监听地址和允许的访问域名。"
+                  }
+                ]
+              }
+            ]
           }
         }
       }
@@ -890,12 +2361,66 @@
           "arm": {
             "url": "https://github.com/TechFunWay/rental/releases/download/v0.18.3/techfunway-rental_v0.18.3_arm64.fpk",
             "sha256": "72653a321298ccd0e35583d8b48c804fdb79267e8a34206761c9d5c47b2ae649",
-            "size": 23600598
+            "size": 23600598,
+            "install_wizard": [
+              {
+                "stepTitle": "安装 租房管理",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "租房管理系统：房源、租户、月度抄表账单、收费单据与导入导出，适合房东/公寓/工厂宿舍管理员使用。安装完成后，首次访问并注册的用户将成为管理员。运行数据（数据库、上传文件、日志）保存在应用数据目录中。"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_service_port",
+                    "label": "服务端口（1024-65535）",
+                    "initValue": "8910",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入端口号"
+                      },
+                      {
+                        "pattern": "^[0-9]{4,5}$",
+                        "message": "请输入 1024-65535 之间的端口号"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           "x86": {
             "url": "https://github.com/TechFunWay/rental/releases/download/v0.18.3/techfunway-rental_v0.18.3_x86.fpk",
             "sha256": "47c58b7d8fb76ed19c00516cf83a908174bc6f39071cb60ea5683f3bee5f60d4",
-            "size": 25405413
+            "size": 25405413,
+            "install_wizard": [
+              {
+                "stepTitle": "安装 租房管理",
+                "items": [
+                  {
+                    "type": "tips",
+                    "helpText": "租房管理系统：房源、租户、月度抄表账单、收费单据与导入导出，适合房东/公寓/工厂宿舍管理员使用。安装完成后，首次访问并注册的用户将成为管理员。运行数据（数据库、上传文件、日志）保存在应用数据目录中。"
+                  },
+                  {
+                    "type": "text",
+                    "field": "wizard_service_port",
+                    "label": "服务端口（1024-65535）",
+                    "initValue": "8910",
+                    "rules": [
+                      {
+                        "required": true,
+                        "message": "请输入端口号"
+                      },
+                      {
+                        "pattern": "^[0-9]{4,5}$",
+                        "message": "请输入 1024-65535 之间的端口号"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         }
       }
