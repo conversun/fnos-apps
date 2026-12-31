@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T09:53:05Z",
+  "generated_at": "2026-12-31T09:53:35Z",
   "source": {
     "name": "conversun/fnos-apps",
     "url": "https://github.com/conversun/fnos-apps"
@@ -1214,9 +1214,9 @@
       "file_prefix": "fnos-apps-store",
       "display_name": "fnOS Apps",
       "description": "fnOS第三方应用中心，支持一键安装、更新和卸载来自conversun/fnos-apps的所有应用。",
-      "version": "1.9.17",
-      "fpk_version": "1.9.17",
-      "release_tag": "fnos-apps-store/v1.9.17",
+      "version": "1.9.18",
+      "fpk_version": "1.9.18",
+      "release_tag": "fnos-apps-store/v1.9.18",
       "service_port": 0,
       "homepage_url": "https://github.com/conversun/fnos-store",
       "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/fnos-apps-store/fnos/ICON_256.PNG",
@@ -1224,7 +1224,7 @@
         "x86",
         "arm"
       ],
-      "updated_at": "2026-12-31T03:04:07Z",
+      "updated_at": "2026-12-31T09:53:14Z",
       "download_count": 21583,
       "app_type": "native",
       "category": "store"
