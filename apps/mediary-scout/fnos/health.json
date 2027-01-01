@@ -1,0 +1,4 @@
+{
+    "type": "skip",
+    "note": "FPK 测试容器不运行 Docker。飞牛上由 Compose 分别通过 pg_isready 和 /api/health 检查数据库与巡影。"
+}

@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: ${DOCKER_MIRROR}docker.io/library/postgres:16-alpine
+    container_name: mediary-scout-postgres
+    environment:
+      POSTGRES_DB: mediatrack
+      POSTGRES_USER: mediatrack
+      POSTGRES_PASSWORD: "${wizard_mediary_db_password:?PostgreSQL password required}"
+    volumes:
+      - "${TRIM_PKGVAR:?}/postgres:/var/lib/postgresql/data"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mediatrack -d mediatrack"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  web:
+    image: ${DOCKER_MIRROR}ghcr.io/fancydirty/mediary-scout:v${VERSION}
+    container_name: mediary-scout
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${TRIM_SERVICE_PORT:-3300}:3000"
+    environment:
+      TZ: Asia/Shanghai
+      MEDIA_TRACK_POSTGRES_URL: "postgres://mediatrack:${wizard_mediary_db_password:?PostgreSQL password required}@postgres:5432/mediatrack"
+      MEDIA_TRACK_SEARCH_PROVIDER: tmdb
+      MEDIA_TRACK_WORKFLOW_ADAPTER: connector
+      MEDIA_TRACK_EXA_MCP: "1"
+      MEDIA_TRACK_STORAGE_ADAPTER: "115"
+      MEDIA_TRACK_AGENT_ADAPTER: vercel-ai
+      MEDIA_TRACK_DEMO_SEED: "0"
+      MEDIA_TRACK_DATA_DIR: /app/data
+      MEDIA_TRACK_REMOTE_ACCESS: "1"
+      MEDIA_TRACK_TAILNET: "1"
+    volumes:
+      - "${TRIM_PKGVAR:?}/data:/app/data"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped

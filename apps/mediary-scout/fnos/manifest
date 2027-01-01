@@ -1,0 +1,15 @@
+appname         = mediary-scout
+version         = 0.0.0
+display_name    = 巡影 Mediary
+platform        = x86
+maintainer      = fancydirty
+maintainer_url  = https://github.com/fancydirty/mediary-scout
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = mediary-scout.Application
+service_port    = 3300
+checkport       = true
+desc            = 将多个网盘中的电影、剧集和番剧整理成私人片库，支持按季追更、AI 助手和 Emby 兼容播放器直连。
+source          = thirdparty
+checksum        =

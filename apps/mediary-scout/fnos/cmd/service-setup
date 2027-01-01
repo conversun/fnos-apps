@@ -1,0 +1,5 @@
+#!/bin/bash
+
+service_preinst() {
+    mkdir -p "${TRIM_PKGVAR:?}/postgres" "${TRIM_PKGVAR:?}/data" || error_exit "无法创建巡影应用数据目录"
+}

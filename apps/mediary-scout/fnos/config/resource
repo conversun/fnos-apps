@@ -1,0 +1,13 @@
+{
+    "port-config": {
+        "protocol-file": "MediaryScout.sc"
+    },
+    "docker-project": {
+        "projects": [
+            {
+                "name": "mediary-scout",
+                "path": "docker"
+            }
+        ]
+    }
+}
