@@ -1,0 +1,14 @@
+{
+    ".url": {
+        "mediary-scout.Application": {
+            "title": "巡影 Mediary",
+            "desc": "打开巡影私人片库",
+            "icon": "images/{0}.png",
+            "type": "url",
+            "port": "3300",
+            "protocol": "http",
+            "url": "/",
+            "allUsers": true
+        }
+    }
+}

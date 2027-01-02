@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# fnOS manages the Compose project. Both containers must be running.
+case "$1" in
+    start|stop) exit 0 ;;
+    status)
+        for container in mediary-scout-postgres mediary-scout; do
+            [ "$(docker inspect --format '{{.State.Running}}' "$container" 2>/dev/null)" = true ] || exit 3
+        done
+        exit 0
+        ;;
+    *) exit 1 ;;
+esac
