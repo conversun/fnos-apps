@@ -1,10 +1,10 @@
 # PROJECT KNOWLEDGE BASE
 
-**Updated:** 2026-12-31
+**Updated:** 2027-01-02
 
 ## OVERVIEW
 
-Monorepo packaging **207** third-party apps as `.fpk` installers for fnOS NAS. Pure bash — downloads
+Monorepo packaging **214** third-party apps as `.fpk` installers for fnOS NAS. Pure bash — downloads
 upstream release artifacts (or references upstream Docker images), merges them with a shared lifecycle
 framework, and emits `.fpk` tarballs. Daily CI tracks upstream versions and publishes per-app GitHub
 releases; `apps.json` is regenerated from those releases and is what the app store reads.
@@ -13,8 +13,8 @@ Two packaging modes:
 
 | Mode | Count | Shape |
 |---|---:|---|
-| **Docker** | 131 | `apps/<slug>/fnos/docker/docker-compose.yaml` references the upstream image |
-| **Native** | 79 | upstream binary repackaged into `app.tgz` or original upstream FPK |
+| **Docker** | 134 | `apps/<slug>/fnos/docker/docker-compose.yaml` references the upstream image |
+| **Native** | 80 | upstream binary repackaged into `app.tgz` or original upstream FPK |
 
 ## STRUCTURE
 
@@ -91,7 +91,7 @@ fnos-apps/
 - **DO NOT create per-app build scripts in `scripts/ci/`** — use `scripts/apps/<slug>/build.sh`.
 - **DO NOT create per-app workflow files** — `build-apps.yml` auto-discovers from `apps/`.
 
-### Three packaging bugs that reached users — do not repeat them
+### Packaging bugs already hit — do not repeat them
 
 1. **Version substitution must use this exact sed.** Anything else risks corrupting the compose file:
    ```bash
@@ -119,6 +119,11 @@ fnos-apps/
    ```
    (Exception: images that re-read credentials from a file on the data volume at start, e.g. jlesage/*.)
    See issue #146.
+
+4. **`install_init` cannot write app data.** It runs as the package user before fnOS creates
+   `/volN/@appdata/<app>`, so `mkdir "$TRIM_PKGVAR/..."` fails with `Permission denied` and the install rolls
+   back (daemon code 10237). `install_callback` is too late for Docker apps. Generate secrets and
+   subdirectories inside the container on first start, see `apps/mediary-scout/fnos/docker/start-postgres.sh`.
 
 ## TESTING
 

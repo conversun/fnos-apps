@@ -3,18 +3,26 @@ services:
     image: ${DOCKER_MIRROR}docker.io/library/postgres:16-alpine
     user: "${TRIM_UID:?}:${TRIM_GID:?}"
     container_name: mediary-scout-postgres
+    # fnOS runs install hooks before the app user can write its data directory,
+    # so this container creates the directories and secrets on first start.
+    entrypoint: ["/bin/sh", "/usr/local/bin/fnos-mediary-postgres"]
     environment:
       POSTGRES_DB: mediatrack
       POSTGRES_USER: mediatrack
-      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      POSTGRES_PASSWORD_FILE: /appdata/credentials/db_password
+      PGDATA: /appdata/postgres
     volumes:
-      - "${TRIM_PKGVAR:?}/credentials/db_password:/run/secrets/db_password:ro"
-      - "${TRIM_PKGVAR:?}/postgres:/var/lib/postgresql/data"
+      - "${TRIM_PKGVAR:?}:/appdata"
+      - "./start-postgres.sh:/usr/local/bin/fnos-mediary-postgres:ro"
+    tmpfs:
+      # The image declares this path as a volume; PGDATA lives in /appdata.
+      - /var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U mediatrack -d mediatrack"]
       interval: 5s
       timeout: 3s
       retries: 12
+      start_period: 60s
     restart: unless-stopped
 
   web:
@@ -30,8 +38,8 @@ services:
       - /bin/sh
       - -ec
       - |
-        db_password="$$(cat /run/secrets/db_password)"
-        MEDIA_TRACK_WORKER_SECRET="$$(cat /run/secrets/worker_secret)"
+        db_password="$$(cat /appdata/credentials/db_password)"
+        MEDIA_TRACK_WORKER_SECRET="$$(cat /appdata/credentials/worker_secret)"
         test -n "$$db_password" && test -n "$$MEDIA_TRACK_WORKER_SECRET" || exit 1
         export MEDIA_TRACK_WORKER_SECRET
         export MEDIA_TRACK_POSTGRES_URL="postgres://mediatrack:$$db_password@postgres:5432/mediatrack"
@@ -44,12 +52,11 @@ services:
       MEDIA_TRACK_STORAGE_ADAPTER: "115"
       MEDIA_TRACK_AGENT_ADAPTER: vercel-ai
       MEDIA_TRACK_DEMO_SEED: "0"
-      MEDIA_TRACK_DATA_DIR: /app/data
+      MEDIA_TRACK_DATA_DIR: /appdata/data
       MEDIA_TRACK_REMOTE_ACCESS: "1"
       MEDIA_TRACK_TAILNET: "1"
     volumes:
-      - "${TRIM_PKGVAR:?}/credentials:/run/secrets:ro"
-      - "${TRIM_PKGVAR:?}/data:/app/data"
+      - "${TRIM_PKGVAR:?}:/appdata"
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 30s
