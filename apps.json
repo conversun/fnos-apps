@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T03:55:29Z",
+  "generated_at": "2027-01-02T04:09:37Z",
   "source": {
     "name": "conversun/fnos-apps",
     "url": "https://github.com/conversun/fnos-apps"
@@ -750,7 +750,7 @@
         "arm"
       ],
       "updated_at": "2026-12-23T08:04:37Z",
-      "download_count": 14561,
+      "download_count": 14562,
       "app_type": "docker",
       "category": "browser",
       "install_wizard": [
@@ -3759,6 +3759,39 @@
       "install_wizard": []
     },
     {
+      "slug": "mediary-scout",
+      "appname": "mediary-scout",
+      "file_prefix": "mediary-scout",
+      "display_name": "巡影 Mediary",
+      "description": "将多个网盘中的电影、剧集和番剧整理成私人片库，支持按季追更、AI 助手和 Emby 兼容播放器直连。",
+      "version": "2027.01.01",
+      "fpk_version": "2027.01.01",
+      "release_tag": "mediary-scout/v2027.01.01",
+      "service_port": 3300,
+      "homepage_url": "https://github.com/fancydirty/mediary-scout",
+      "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/mediary-scout/fnos/ICON_256.PNG",
+      "platforms": [
+        "x86",
+        "arm"
+      ],
+      "updated_at": "2027-01-02T04:09:12Z",
+      "download_count": 0,
+      "app_type": "docker",
+      "category": "media",
+      "post_install_note": "从飞牛桌面打开巡影，在设置中连接自己的网盘。首次启动需等待数据库初始化。",
+      "install_wizard": [
+        {
+          "stepTitle": "安装巡影 Mediary",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "首次启动需等待数据库初始化。同一局域网内的设备无需登录即可打开管理页面，请只在可信网络中使用，勿将端口直接暴露到公网。从飞牛桌面打开巡影后，到设置中连接网盘。"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slug": "medusa",
       "appname": "medusa",
       "file_prefix": "medusa",
@@ -5230,6 +5263,39 @@
       ]
     },
     {
+      "slug": "pixivbiu",
+      "appname": "pixivbiu",
+      "file_prefix": "pixivbiu",
+      "display_name": "PixivBiu",
+      "description": "Pixiv 插画浏览与下载工具，支持搜索、排行榜、收藏筛选、原图批量下载、动图转换和定时下载。",
+      "version": "3.3.0",
+      "fpk_version": "3.3.0",
+      "release_tag": "pixivbiu/v3.3.0",
+      "service_port": 4002,
+      "homepage_url": "https://github.com/txperl/PixivBiu",
+      "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/pixivbiu/fnos/ICON_256.PNG",
+      "platforms": [
+        "x86",
+        "arm"
+      ],
+      "updated_at": "2027-01-02T04:08:56Z",
+      "download_count": 0,
+      "app_type": "docker",
+      "category": "content",
+      "post_install_note": "从飞牛桌面打开后按提示登录 Pixiv。作品保存在「应用文件 → PixivBiu」。需要代理时在 PixivBiu 设置中填写。",
+      "install_wizard": [
+        {
+          "stepTitle": "安装 PixivBiu",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "PixivBiu 本身没有访问密码。登录 Pixiv 后，同一局域网内能打开该页面的设备都可以使用这个账号，请只在可信网络中使用，勿将端口直接暴露到公网。"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slug": "plex",
       "appname": "plexmediaserver",
       "file_prefix": "plexmediaserver",
@@ -5824,6 +5890,39 @@
       ]
     },
     {
+      "slug": "scmax-relay",
+      "appname": "ScmaxRelay",
+      "file_prefix": "scmax-relay",
+      "display_name": "Server酱中转",
+      "description": "把飞牛系统通知转发到 Server酱 Max，支持飞书、钉钉和企业微信机器人格式，通过飞牛管理员身份管理（官方 FPK 直通）。",
+      "version": "1.5.2",
+      "fpk_version": "1.5.2",
+      "release_tag": "scmax-relay/v1.5.2",
+      "service_port": 8787,
+      "homepage_url": "https://github.com/xtc6688/scmax-relay",
+      "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/scmax-relay/fnos/ICON_256.PNG",
+      "platforms": [
+        "x86",
+        "arm"
+      ],
+      "updated_at": "2027-01-02T04:08:56Z",
+      "download_count": 0,
+      "app_type": "native",
+      "category": "automation",
+      "post_install_note": "从飞牛桌面打开，填写 Server酱 Max 的 SendKey，再把页面顶部的 Webhook 地址添加到飞牛系统通知。",
+      "install_wizard": [
+        {
+          "stepTitle": "安装说明",
+          "items": [
+            {
+              "type": "tips",
+              "helpText": "本应用会把飞牛的系统通知转发到 Server酱 Max（微信）。\\n\\n· 管理页面不设口令：只有飞牛管理员身份可以打开，从桌面图标进入即可。\\n· 推送地址中的路径令牌会在本次安装时独立随机生成，不复用任何默认值。\\n\\n安装完成后：\\n1. 桌面打开「Server酱中转」，填写 Server酱 Max 的 SendKey。\\n2. 系统设置 → 系统通知 → 通知设置 → 新增 Webhook 机器人：类型选「其他机器人」（没有就选「飞书机器人」），地址复制页面顶部那一行，密钥留空。\\n3. 点「发送测试」验证。"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slug": "screencast",
       "appname": "screencast",
       "file_prefix": "screencast",
@@ -6233,6 +6332,55 @@
       "app_type": "docker",
       "category": "system",
       "install_wizard": []
+    },
+    {
+      "slug": "streamvault",
+      "appname": "streamvault",
+      "file_prefix": "streamvault",
+      "display_name": "星舷录播",
+      "description": "直播录制工作台，支持开播监控、自动录制与分片、录像管理、FFmpeg 压制、弹幕字幕处理和 OpenList 云归档。",
+      "version": "1.1.6",
+      "fpk_version": "1.1.6",
+      "release_tag": "streamvault/v1.1.6",
+      "service_port": 8765,
+      "homepage_url": "https://github.com/sadsaio/StreamVault",
+      "icon_url": "https://raw.githubusercontent.com/conversun/fnos-apps/main/apps/streamvault/fnos/ICON_256.PNG",
+      "platforms": [
+        "x86",
+        "arm"
+      ],
+      "updated_at": "2027-01-02T04:08:57Z",
+      "download_count": 0,
+      "app_type": "docker",
+      "category": "media",
+      "post_install_note": "使用账号 admin 和安装时设置的密码登录。录像保存在「应用文件 → StreamVault」。",
+      "install_wizard": [
+        {
+          "stepTitle": "设置星舷录播管理员密码",
+          "items": [
+            {
+              "type": "password",
+              "field": "wizard_streamvault_password",
+              "label": "管理员密码",
+              "helpText": "登录账号为 admin。仅用于首次安装，之后可在「设置 → NAS 访问保护」中修改。",
+              "rules": [
+                {
+                  "required": true,
+                  "message": "请设置管理员密码"
+                },
+                {
+                  "pattern": "^[A-Za-z0-9_.@!%+=~-]{12,64}$",
+                  "message": "请输入 12–64 位字母、数字或 _.@!%+=~- 字符"
+                }
+              ]
+            },
+            {
+              "type": "tips",
+              "helpText": "录像保存在「应用文件 → StreamVault」，长时间录制请预留足够空间。如果已用 Docker 自行部署过 StreamVault，请先停止并移除名为 streamvault 的容器。"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "sub-store",
