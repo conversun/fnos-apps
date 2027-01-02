@@ -1,0 +1,16 @@
+appname         = ScmaxRelay
+version         = 1.5.2
+display_name    = Server酱中转
+platform        = x86
+maintainer      = xtc6688
+maintainer_url  = https://github.com/xtc6688/scmax-relay
+distributor     = xtc6688
+distributor_url = https://github.com/xtc6688/scmax-relay
+desktop_uidir   = ui
+desktop_applaunchname = ScmaxRelay.Application
+service_port    = 8787
+os_min_version  = 1.2.1000
+checkport       = false
+desc            = 把飞牛系统通知转发到 Server酱 Max，支持飞书、钉钉和企业微信机器人格式，通过飞牛管理员身份管理（官方 FPK 直通）。
+source          = thirdparty
+checksum        =

@@ -1,0 +1,27 @@
+[
+    {
+        "stepTitle": "卸载 PixivBiu",
+        "items": [
+            {
+                "type": "tips",
+                "helpText": "永久删除会清除登录信息、设置和任务记录。「应用文件 → PixivBiu」中的文件请先自行备份。"
+            },
+            {
+                "type": "radio",
+                "field": "wizard_delete_data",
+                "label": "应用数据",
+                "initValue": "false",
+                "options": [
+                    {
+                        "label": "保留应用数据供重新安装使用",
+                        "value": "false"
+                    },
+                    {
+                        "label": "永久删除应用数据",
+                        "value": "true"
+                    }
+                ]
+            }
+        ]
+    }
+]

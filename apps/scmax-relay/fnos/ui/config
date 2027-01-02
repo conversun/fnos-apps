@@ -1,0 +1,14 @@
+{
+    ".url": {
+        "ScmaxRelay.Application": {
+            "title": "Server酱中转",
+            "icon": "images/icon-{0}.png",
+            "type": "iframe",
+            "protocol": "",
+            "gatewayPrefix": "/app/ScmaxRelay",
+            "gatewaySocket": "app.sock",
+            "url": "/app/ScmaxRelay/",
+            "allUsers": false
+        }
+    }
+}

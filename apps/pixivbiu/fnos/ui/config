@@ -1,0 +1,14 @@
+{
+    ".url": {
+        "pixivbiu.Application": {
+            "title": "PixivBiu",
+            "desc": "Pixiv 浏览与下载工具",
+            "icon": "images/{0}.png",
+            "type": "url",
+            "port": "4002",
+            "protocol": "http",
+            "url": "/",
+            "allUsers": false
+        }
+    }
+}

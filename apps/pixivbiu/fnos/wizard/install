@@ -1,0 +1,11 @@
+[
+    {
+        "stepTitle": "安装 PixivBiu",
+        "items": [
+            {
+                "type": "tips",
+                "helpText": "PixivBiu 本身没有访问密码。登录 Pixiv 后，同一局域网内能打开该页面的设备都可以使用这个账号，请只在可信网络中使用，勿将端口直接暴露到公网。"
+            }
+        ]
+    }
+]

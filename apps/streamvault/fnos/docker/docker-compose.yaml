@@ -1,0 +1,23 @@
+services:
+  streamvault:
+    image: ${DOCKER_MIRROR}ghcr.io/sadsaio/streamvault:nas-${VERSION}
+    container_name: streamvault
+    user: "${TRIM_UID:?}:${TRIM_GID:?}"
+    command: ["/bin/sh", "/usr/local/bin/fnos-streamvault-start"]
+    stop_grace_period: 30s
+    ports:
+      - "${TRIM_SERVICE_PORT:-8765}:8765"
+    volumes:
+      - "${TRIM_PKGVAR:?}:/data"
+      - "/var/apps/streamvault/shares/StreamVault:/recordings"
+      - "./start.sh:/usr/local/bin/fnos-streamvault-start:ro"
+    environment:
+      TZ: Asia/Shanghai
+      HOME: /data
+      STREAMVAULT_AUTH: required
+      FNOS_ADMIN_PASSWORD: "${wizard_streamvault_password:?StreamVault admin password required}"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped

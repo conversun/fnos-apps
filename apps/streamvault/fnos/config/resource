@@ -1,0 +1,25 @@
+{
+    "port-config": {
+        "protocol-file": "StreamVault.sc"
+    },
+    "data-share": {
+        "shares": [
+            {
+                "name": "StreamVault",
+                "permission": {
+                    "rw": [
+                        "streamvault"
+                    ]
+                }
+            }
+        ]
+    },
+    "docker-project": {
+        "projects": [
+            {
+                "name": "streamvault",
+                "path": "docker"
+            }
+        ]
+    }
+}

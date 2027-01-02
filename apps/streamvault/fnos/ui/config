@@ -1,0 +1,14 @@
+{
+    ".url": {
+        "streamvault.Application": {
+            "title": "星舷录播",
+            "desc": "直播录制与录像管理",
+            "icon": "images/{0}.png",
+            "type": "url",
+            "port": "8765",
+            "protocol": "http",
+            "url": "/",
+            "allUsers": false
+        }
+    }
+}

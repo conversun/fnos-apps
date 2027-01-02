@@ -1,0 +1,14 @@
+appname         = streamvault
+version         = 0.0.0
+display_name    = 星舷录播
+platform        = x86
+maintainer      = sadsaio
+maintainer_url  = https://github.com/sadsaio/StreamVault
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = streamvault.Application
+service_port    = 8765
+desc            = 直播录制工作台，支持开播监控、自动录制与分片、录像管理、FFmpeg 压制、弹幕字幕处理和 OpenList 云归档。
+source          = thirdparty
+checksum        =

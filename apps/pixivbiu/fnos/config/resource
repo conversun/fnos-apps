@@ -1,0 +1,25 @@
+{
+    "port-config": {
+        "protocol-file": "PixivBiu.sc"
+    },
+    "data-share": {
+        "shares": [
+            {
+                "name": "PixivBiu",
+                "permission": {
+                    "rw": [
+                        "pixivbiu"
+                    ]
+                }
+            }
+        ]
+    },
+    "docker-project": {
+        "projects": [
+            {
+                "name": "pixivbiu",
+                "path": "docker"
+            }
+        ]
+    }
+}

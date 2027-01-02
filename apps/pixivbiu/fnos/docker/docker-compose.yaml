@@ -1,0 +1,19 @@
+services:
+  pixivbiu:
+    image: ${DOCKER_MIRROR}ghcr.io/txperl/pixivbiu:${VERSION}
+    container_name: pixivbiu
+    # The image defaults to uid 65532, which cannot write the app's directories.
+    user: "${TRIM_UID:?}:${TRIM_GID:?}"
+    ports:
+      - "${TRIM_SERVICE_PORT:-4002}:4001"
+    volumes:
+      - "${TRIM_PKGVAR:?}:/data"
+      - "/var/apps/pixivbiu/shares/PixivBiu:/downloads"
+    environment:
+      TZ: Asia/Shanghai
+      # Updates are delivered through the fnOS app center.
+      PIXIVBIU_APP_UPDATE_ENABLED: "false"
+    extra_hosts:
+      # Lets the proxy setting reach a proxy running on the NAS itself.
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

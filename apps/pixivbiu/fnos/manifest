@@ -1,0 +1,14 @@
+appname         = pixivbiu
+version         = 0.0.0
+display_name    = PixivBiu
+platform        = x86
+maintainer      = txperl
+maintainer_url  = https://github.com/txperl/PixivBiu
+distributor     = conversun
+distributor_url = https://github.com/conversun/fnos-apps
+desktop_uidir   = ui
+desktop_applaunchname = pixivbiu.Application
+service_port    = 4002
+desc            = Pixiv 插画浏览与下载工具，支持搜索、排行榜、收藏筛选、原图批量下载、动图转换和定时下载。
+source          = thirdparty
+checksum        =

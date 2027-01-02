@@ -1,0 +1,27 @@
+[
+    {
+        "stepTitle": "设置星舷录播管理员密码",
+        "items": [
+            {
+                "type": "password",
+                "field": "wizard_streamvault_password",
+                "label": "管理员密码",
+                "helpText": "登录账号为 admin。仅用于首次安装，之后可在「设置 → NAS 访问保护」中修改。",
+                "rules": [
+                    {
+                        "required": true,
+                        "message": "请设置管理员密码"
+                    },
+                    {
+                        "pattern": "^[A-Za-z0-9_.@!%+=~-]{12,64}$",
+                        "message": "请输入 12–64 位字母、数字或 _.@!%+=~- 字符"
+                    }
+                ]
+            },
+            {
+                "type": "tips",
+                "helpText": "录像保存在「应用文件 → StreamVault」，长时间录制请预留足够空间。如果已用 Docker 自行部署过 StreamVault，请先停止并移除名为 streamvault 的容器。"
+            }
+        ]
+    }
+]

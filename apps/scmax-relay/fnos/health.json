@@ -1,0 +1,6 @@
+{
+    "type": "skip",
+    "note": "官方 FPK 直通；管理页面依赖飞牛统一网关的管理员身份，需在 fnOS 实机验证。",
+    "skip_arch": [],
+    "startup_timeout_seconds": 30
+}
